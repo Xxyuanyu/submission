@@ -1,0 +1,24 @@
+{
+  "schema": "apparatus-edit-report/v1",
+  "source": "figure.svg",
+  "output": "figure_edited.svg",
+  "edits_requested": 1,
+  "edits_applied": 1,
+  "edits_rejected": [],
+  "records": [
+    {
+      "op": "relabel_node",
+      "target": "node-T4",
+      "status": "applied",
+      "value": "最终输出",
+      "changed_bytes": 111
+    }
+  ],
+  "source_sha256": "bb4e3be5bfcb8848fcccd50a867b2759fecbe9b0c6681546b2c94895d73e90db",
+  "output_sha256": "c6edf3f15814aeb4675e04926c46aca8800603c87d38928e3e083bbe838457f6",
+  "changed": true,
+  "bytes_before": 7507,
+  "bytes_after": 7618,
+  "provenance_attrs_kept": true,
+  "text_still_editable": true
+}

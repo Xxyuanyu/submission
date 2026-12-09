@@ -1,0 +1,32 @@
+{
+  "case_id": "case-03",
+  "task": "示例：把阶段划分与前后依赖绘制成技术路线图",
+  "caption": "示例图：四阶段技术路线（非官方案例）",
+  "figure_id": "Example Figure A3",
+  "figure_kind": "technical_route",
+  "material_text": "示例材料（非官方案例，仅用于演示接口）：本研究技术路线分为四个阶段。\n阶段一：文献调研。\n阶段二：方法建立。\n阶段三：样品测试。\n阶段四：结果汇总。\n方法建立依赖于文献调研。样品测试依赖于方法建立。结果汇总依赖于样品测试。最终输出为结果汇总。\n",
+  "stages": [
+    {"id": "Z1", "label": "文献调研", "order": 1},
+    {"id": "Z2", "label": "方法建立", "order": 2},
+    {"id": "Z3", "label": "样品测试", "order": 3},
+    {"id": "Z4", "label": "结果汇总", "order": 4}
+  ],
+  "components": [
+    {"id": "T1", "label": "文献调研", "type": "stage", "zone": "Z1"},
+    {"id": "T2", "label": "方法建立", "type": "stage", "zone": "Z2"},
+    {"id": "T3", "label": "样品测试", "type": "stage", "zone": "Z3"},
+    {"id": "T4", "label": "结果汇总", "type": "stage", "zone": "Z4"}
+  ],
+  "connections": [
+    {"subject": "T2", "object": "T1", "predicate": "depends_on", "evidence": "方法建立依赖于文献调研"},
+    {"subject": "T3", "object": "T2", "predicate": "depends_on", "evidence": "样品测试依赖于方法建立"},
+    {"subject": "T4", "object": "T3", "predicate": "depends_on", "evidence": "结果汇总依赖于样品测试"}
+  ],
+  "edits": [
+    {"op": "relabel_node", "target": "node-T4", "value": "最终输出"}
+  ],
+  "output_contract": [
+    "editable_source", "export", "sources", "change_log", "export_check",
+    "check", "uncertainty", "status", "stages", "zones", "connections", "legend"
+  ]
+}

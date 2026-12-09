@@ -1,0 +1,180 @@
+{
+  "schema": "apparatus-ledger/v1",
+  "case_id": "case-03",
+  "mode": "spec",
+  "zones": [
+    {
+      "key": "Z1",
+      "label": "文献调研",
+      "order": 1,
+      "fill": "#F7F8FA",
+      "declared": true
+    },
+    {
+      "key": "Z2",
+      "label": "方法建立",
+      "order": 2,
+      "fill": "#F7F8FA",
+      "declared": true
+    },
+    {
+      "key": "Z3",
+      "label": "样品测试",
+      "order": 3,
+      "fill": "#F7F8FA",
+      "declared": true
+    },
+    {
+      "key": "Z4",
+      "label": "结果汇总",
+      "order": 4,
+      "fill": "#F7F8FA",
+      "declared": true
+    }
+  ],
+  "steps": [],
+  "entities": [
+    {
+      "id": "T1",
+      "label": "文献调研",
+      "type": "stage",
+      "zone": "Z1",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "文献调研",
+        "char_span": [
+          39,
+          43
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "T2",
+      "label": "方法建立",
+      "type": "stage",
+      "zone": "Z2",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "方法建立",
+        "char_span": [
+          49,
+          53
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "T3",
+      "label": "样品测试",
+      "type": "stage",
+      "zone": "Z3",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "样品测试",
+        "char_span": [
+          59,
+          63
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "T4",
+      "label": "结果汇总",
+      "type": "stage",
+      "zone": "Z4",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "结果汇总",
+        "char_span": [
+          69,
+          73
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "subject": "T2",
+      "object": "T1",
+      "predicate": "depends_on",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "方法建立依赖于文献调研",
+        "char_span": [
+          75,
+          86
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R02",
+      "subject": "T3",
+      "object": "T2",
+      "predicate": "depends_on",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "样品测试依赖于方法建立",
+        "char_span": [
+          87,
+          98
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R03",
+      "subject": "T4",
+      "object": "T3",
+      "predicate": "depends_on",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "结果汇总依赖于样品测试",
+        "char_span": [
+          99,
+          110
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "aliases": [],
+  "notes": [],
+  "counts": {
+    "entities": 4,
+    "relations": 3,
+    "steps": 0,
+    "zones": 4,
+    "material_flows": 0,
+    "connections": 0,
+    "signals": 0,
+    "recycles": 0,
+    "isolated": 0
+  }
+}

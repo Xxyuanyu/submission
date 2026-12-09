@@ -1,0 +1,299 @@
+{
+  "schema": "apparatus-ledger/v1",
+  "case_id": "case-01",
+  "mode": "spec",
+  "zones": [],
+  "steps": [],
+  "entities": [
+    {
+      "id": "C1",
+      "label": "原料罐",
+      "type": "material",
+      "zone": "feed",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "原料罐",
+        "char_span": [
+          29,
+          32
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C2",
+      "label": "蠕动泵",
+      "type": "pump",
+      "zone": "feed",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "蠕动泵",
+        "char_span": [
+          33,
+          36
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C3",
+      "label": "混合器",
+      "type": "component",
+      "zone": "preparation",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "混合器",
+        "char_span": [
+          37,
+          40
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C4",
+      "label": "反应釜",
+      "type": "vessel",
+      "zone": "reaction",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "反应釜",
+        "char_span": [
+          41,
+          44
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C5",
+      "label": "过滤器",
+      "type": "separator",
+      "zone": "separation",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "过滤器",
+        "char_span": [
+          45,
+          48
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C6",
+      "label": "收集瓶",
+      "type": "product",
+      "zone": "collection",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "收集瓶",
+        "char_span": [
+          49,
+          52
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C7",
+      "label": "温控器",
+      "type": "heater",
+      "zone": "control",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "温控器",
+        "char_span": [
+          103,
+          106
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C8",
+      "label": "压力表",
+      "type": "detector",
+      "zone": "control",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "压力表",
+        "char_span": [
+          112,
+          115
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "subject": "C1",
+      "object": "C2",
+      "predicate": "flows_to",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "原料罐流向蠕动泵",
+        "char_span": [
+          56,
+          64
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R02",
+      "subject": "C2",
+      "object": "C3",
+      "predicate": "pumped_into",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "蠕动泵泵入混合器",
+        "char_span": [
+          65,
+          73
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R03",
+      "subject": "C3",
+      "object": "C4",
+      "predicate": "connects_to",
+      "direction": "bidirectional",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "connection",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "混合器连接到反应釜",
+        "char_span": [
+          74,
+          83
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R04",
+      "subject": "C4",
+      "object": "C5",
+      "predicate": "flows_to",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "反应釜流向过滤器",
+        "char_span": [
+          84,
+          92
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R05",
+      "subject": "C5",
+      "object": "C6",
+      "predicate": "flows_to",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "过滤器流向收集瓶",
+        "char_span": [
+          93,
+          101
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R06",
+      "subject": "C7",
+      "object": "C4",
+      "predicate": "heats",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "energy",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "温控器加热反应釜",
+        "char_span": [
+          103,
+          111
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R07",
+      "subject": "C8",
+      "object": "C4",
+      "predicate": "monitors",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "signal",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "压力表监测反应釜",
+        "char_span": [
+          112,
+          120
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "aliases": [],
+  "notes": [],
+  "counts": {
+    "entities": 8,
+    "relations": 7,
+    "steps": 0,
+    "zones": 0,
+    "material_flows": 4,
+    "connections": 1,
+    "signals": 2,
+    "recycles": 0,
+    "isolated": 0
+  }
+}

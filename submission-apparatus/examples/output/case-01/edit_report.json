@@ -1,0 +1,24 @@
+{
+  "schema": "apparatus-edit-report/v1",
+  "source": "figure.svg",
+  "output": "figure_edited.svg",
+  "edits_requested": 1,
+  "edits_applied": 1,
+  "edits_rejected": [],
+  "records": [
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R03",
+      "status": "applied",
+      "value": "管路连接",
+      "changed_bytes": 22
+    }
+  ],
+  "source_sha256": "823b4d0e65200fdef00dc8b0e4816b2782c7380781842f95ceafa05ad5b4517d",
+  "output_sha256": "7a765857383df744aa35a2bb70350a6ca1cd3024b216f365bdaabf83513fdec9",
+  "changed": true,
+  "bytes_before": 15186,
+  "bytes_after": 15216,
+  "provenance_attrs_kept": true,
+  "text_still_editable": true
+}

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="190.00mm" height="341.51mm" viewBox="0 0 190.00 341.51" data-schema="apparatus-svg/v1" data-case="case-01" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="loop" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #16202A; }
+      .step-badge { font-size: 6.2px; font-weight: 700; fill: #FFFFFF; }
+      .edge-label { font-size: 6.3px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .zone-label { font-size: 7px; fill: #6B7480; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">示例图：连续流动反应装置（非官方案例）</text>
+  </g>
+  <g id="layer-zones" class="zones">
+    <g id="band-feed" class="zone-band" data-zone="feed" data-zone-order="0">
+      <rect x="8.00" y="14.00" width="174.00" height="36.56" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="18.20">Feed / source</text>
+    </g>
+    <g id="band-preparation" class="zone-band" data-zone="preparation" data-zone-order="1">
+      <rect x="8.00" y="67.06" width="174.00" height="15.03" fill="#F2F7FD" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="71.26">Preparation</text>
+    </g>
+    <g id="band-reaction" class="zone-band" data-zone="reaction" data-zone-order="2">
+      <rect x="8.00" y="98.59" width="174.00" height="15.03" fill="#FDF6EC" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="102.79">Reaction / process</text>
+    </g>
+    <g id="band-separation" class="zone-band" data-zone="separation" data-zone-order="3">
+      <rect x="8.00" y="130.12" width="174.00" height="15.03" fill="#F8F2FB" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="134.32">Separation</text>
+    </g>
+    <g id="band-collection" class="zone-band" data-zone="collection" data-zone-order="5">
+      <rect x="8.00" y="161.65" width="174.00" height="15.03" fill="#F5F7F5" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="165.85">Collection / outlet</text>
+    </g>
+    <g id="band-control" class="zone-band" data-zone="control" data-zone-order="6">
+      <rect x="8.00" y="193.18" width="174.00" height="15.03" fill="#F7F6FB" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="197.38">Control &amp; monitoring</text>
+    </g>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="C1" data-to="C2" data-predicate="flows_to" data-effect="material_flow" data-glyph="arrow" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 22.53 C 108.00 22.53, 108.00 35.53, 108.00 35.53" fill="none" stroke="#1565C0" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="26.77" text-anchor="middle">flows to</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="C2" data-to="C3" data-predicate="pumped_into" data-effect="material_flow" data-glyph="arrow" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 44.06 C 108.00 44.06, 108.00 67.06, 108.00 67.06" fill="none" stroke="#1565C0" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="53.30" text-anchor="middle">pumped into</text>
+    </g>
+    <g data-condition="管路连接" id="edge-R03" class="edge" data-relation-id="R03" data-from="C3" data-to="C4" data-predicate="connects_to" data-effect="connection" data-glyph="line" data-direction="bidirectional" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 75.59 C 108.00 75.59, 108.00 98.59, 108.00 98.59" fill="none" stroke="#546E7A" stroke-width="1.05"/>
+      <circle cx="108.00" cy="98.59" r="1.1" fill="#546E7A"/>
+      <text class="edge-label" x="101.00" y="84.83" text-anchor="middle">connects to</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="C4" data-to="C5" data-predicate="flows_to" data-effect="material_flow" data-glyph="arrow" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 107.12 C 108.00 107.12, 108.00 130.12, 108.00 130.12" fill="none" stroke="#1565C0" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="116.36" text-anchor="middle">flows to</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="C5" data-to="C6" data-predicate="flows_to" data-effect="material_flow" data-glyph="arrow" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 138.65 C 108.00 138.65, 108.00 161.65, 108.00 161.65" fill="none" stroke="#1565C0" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="147.88" text-anchor="middle">flows to</text>
+    </g>
+    <g id="edge-R06" class="edge" data-relation-id="R06" data-from="C7" data-to="C4" data-predicate="heats" data-effect="energy" data-glyph="dashed" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 87.00 193.18 C 97.50 193.18, 97.50 107.12, 108.00 107.12" fill="none" stroke="#EF6C00" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="90.50" y="147.88" text-anchor="middle">heats</text>
+    </g>
+    <g id="edge-R07" class="edge" data-relation-id="R07" data-from="C8" data-to="C4" data-predicate="monitors" data-effect="signal" data-glyph="dashed" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 129.00 193.18 C 118.50 193.18, 118.50 107.12, 108.00 107.12" fill="none" stroke="#6A1B9A" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="111.50" y="147.88" text-anchor="middle">monitors</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-C1" class="node" data-entity-id="C1" data-type="material" data-zone="feed" data-zone-source="declared" data-step="" data-aliases="" data-label="原料罐">
+      <ellipse class="node-box" cx="108.00" cy="18.27" rx="10.00" ry="4.26" fill="#F1F8E9" stroke="#558B2F" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="19.31">原料罐</tspan></text>
+    </g>
+    <g id="node-C2" class="node" data-entity-id="C2" data-type="pump" data-zone="feed" data-zone-source="declared" data-step="" data-aliases="" data-label="蠕动泵">
+      <ellipse class="node-box" cx="108.00" cy="39.80" rx="10.00" ry="4.26" fill="#DCE9F7" stroke="#0D47A1" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="40.84">蠕动泵</tspan></text>
+    </g>
+    <g id="node-C3" class="node" data-entity-id="C3" data-type="component" data-zone="preparation" data-zone-source="declared" data-step="" data-aliases="" data-label="混合器">
+      <rect class="node-box" x="98.00" y="67.06" width="20.00" height="8.53" rx="0.8" fill="#E3F2FD" stroke="#1565C0" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="72.37">混合器</tspan></text>
+    </g>
+    <g id="node-C4" class="node" data-entity-id="C4" data-type="vessel" data-zone="reaction" data-zone-source="declared" data-step="" data-aliases="" data-label="反应釜">
+      <rect class="node-box" x="98.00" y="98.59" width="20.00" height="8.53" rx="3.2" fill="#E0F7FA" stroke="#00838F" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="103.90">反应釜</tspan></text>
+    </g>
+    <g id="node-C5" class="node" data-entity-id="C5" data-type="separator" data-zone="separation" data-zone-source="declared" data-step="" data-aliases="" data-label="过滤器">
+      <polygon class="node-box" points="102.00,130.12 114.00,130.12 118.00,134.38 114.00,138.65 102.00,138.65 98.00,134.38" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="135.43">过滤器</tspan></text>
+    </g>
+    <g id="node-C6" class="node" data-entity-id="C6" data-type="product" data-zone="collection" data-zone-source="declared" data-step="" data-aliases="" data-label="收集瓶">
+      <rect class="node-box" x="98.00" y="161.65" width="20.00" height="8.53" rx="3.2" fill="#E8F5E9" stroke="#2E7D32" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="166.96">收集瓶</tspan></text>
+    </g>
+    <g id="node-C7" class="node" data-entity-id="C7" data-type="heater" data-zone="control" data-zone-source="declared" data-step="" data-aliases="" data-label="温控器">
+      <polygon class="node-box" points="81.00,193.18 93.00,193.18 97.00,197.44 93.00,201.71 81.00,201.71 77.00,197.44" fill="#FFF3E0" stroke="#EF6C00" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="87.00" y="198.49">温控器</tspan></text>
+    </g>
+    <g id="node-C8" class="node" data-entity-id="C8" data-type="detector" data-zone="control" data-zone-source="declared" data-step="" data-aliases="" data-label="压力表">
+      <ellipse class="node-box" cx="129.00" cy="197.44" rx="10.00" ry="4.26" fill="#FCE4EC" stroke="#AD1457" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="129.00" y="198.49">压力表</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="209.71">Legend</text>
+    <g data-legend-kind="relation" data-key="flows_to" data-effect="material_flow">
+      <path d="M 9.00 213.11 L 18.00 213.11" stroke="#1565C0" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="214.31">flows to</text>
+    </g>
+    <g data-legend-kind="relation" data-key="pumped_into" data-effect="material_flow">
+      <path d="M 9.00 219.31 L 18.00 219.31" stroke="#1565C0" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="220.51">pumped into</text>
+    </g>
+    <g data-legend-kind="relation" data-key="connects_to" data-effect="connection">
+      <path d="M 9.00 225.51 L 18.00 225.51" stroke="#546E7A" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="226.71">connects to</text>
+    </g>
+    <g data-legend-kind="relation" data-key="heats" data-effect="energy">
+      <path d="M 9.00 231.71 L 18.00 231.71" stroke="#EF6C00" stroke-width="1.0" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="232.91">heats</text>
+    </g>
+    <g data-legend-kind="relation" data-key="monitors" data-effect="signal">
+      <path d="M 9.00 237.91 L 18.00 237.91" stroke="#6A1B9A" stroke-width="1.0" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="239.11">monitors</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="material">
+      <ellipse cx="12.50" cy="244.11" rx="3.5" ry="2.4" fill="#F1F8E9" stroke="#558B2F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="245.31">material</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="pump">
+      <ellipse cx="12.50" cy="250.31" rx="3.5" ry="2.4" fill="#DCE9F7" stroke="#0D47A1" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="251.51">pump</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="component">
+      <rect x="9.00" y="254.11" width="7" height="4.8" rx="0.2" fill="#E3F2FD" stroke="#1565C0" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="257.71">component</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="vessel">
+      <rect x="9.00" y="260.31" width="7" height="4.8" rx="0.8" fill="#E0F7FA" stroke="#00838F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="263.91">vessel</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="separator">
+      <rect x="9.00" y="266.51" width="7" height="4.8" rx="0.2" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="270.11">separator</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="product">
+      <rect x="9.00" y="272.71" width="7" height="4.8" rx="0.8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="276.31">product</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="heater">
+      <rect x="9.00" y="278.91" width="7" height="4.8" rx="0.2" fill="#FFF3E0" stroke="#EF6C00" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="282.51">heater</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="detector">
+      <ellipse cx="12.50" cy="287.51" rx="3.5" ry="2.4" fill="#FCE4EC" stroke="#AD1457" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="288.71">detector</text>
+    </g>
+    <g data-legend-kind="zone" data-key="feed">
+      <rect x="9.00" y="291.31" width="7" height="4.8" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="294.91">Feed / source</text>
+    </g>
+    <g data-legend-kind="zone" data-key="preparation">
+      <rect x="9.00" y="297.51" width="7" height="4.8" fill="#F2F7FD" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="301.11">Preparation</text>
+    </g>
+    <g data-legend-kind="zone" data-key="reaction">
+      <rect x="9.00" y="303.71" width="7" height="4.8" fill="#FDF6EC" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="307.31">Reaction / process</text>
+    </g>
+    <g data-legend-kind="zone" data-key="separation">
+      <rect x="9.00" y="309.91" width="7" height="4.8" fill="#F8F2FB" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="313.51">Separation</text>
+    </g>
+    <g data-legend-kind="zone" data-key="collection">
+      <rect x="9.00" y="316.11" width="7" height="4.8" fill="#F5F7F5" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="319.71">Collection / outlet</text>
+    </g>
+    <g data-legend-kind="zone" data-key="control">
+      <rect x="9.00" y="322.31" width="7" height="4.8" fill="#F7F6FB" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="325.91">Control &amp; monitoring</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,533 @@
+{
+  "schema": "apparatus-layout/v1",
+  "case_id": "case-01",
+  "canvas": {
+    "width_mm": 190.0,
+    "height_mm": 221.71,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 26.0
+  },
+  "zones": [
+    {
+      "key": "feed",
+      "label": "Feed / source",
+      "order": 0,
+      "fill": "#F4F9F4",
+      "y": 14.0,
+      "h": 36.56
+    },
+    {
+      "key": "preparation",
+      "label": "Preparation",
+      "order": 1,
+      "fill": "#F2F7FD",
+      "y": 67.06,
+      "h": 15.03
+    },
+    {
+      "key": "reaction",
+      "label": "Reaction / process",
+      "order": 2,
+      "fill": "#FDF6EC",
+      "y": 98.59,
+      "h": 15.03
+    },
+    {
+      "key": "separation",
+      "label": "Separation",
+      "order": 3,
+      "fill": "#F8F2FB",
+      "y": 130.12,
+      "h": 15.03
+    },
+    {
+      "key": "collection",
+      "label": "Collection / outlet",
+      "order": 5,
+      "fill": "#F5F7F5",
+      "y": 161.65,
+      "h": 15.03
+    },
+    {
+      "key": "control",
+      "label": "Control & monitoring",
+      "order": 6,
+      "fill": "#F7F6FB",
+      "y": 193.18,
+      "h": 15.03
+    }
+  ],
+  "bands": [
+    {
+      "key": "feed",
+      "label": "Feed / source",
+      "order": 0,
+      "fill": "#F4F9F4",
+      "y": 14.0,
+      "h": 36.56
+    },
+    {
+      "key": "preparation",
+      "label": "Preparation",
+      "order": 1,
+      "fill": "#F2F7FD",
+      "y": 67.06,
+      "h": 15.03
+    },
+    {
+      "key": "reaction",
+      "label": "Reaction / process",
+      "order": 2,
+      "fill": "#FDF6EC",
+      "y": 98.59,
+      "h": 15.03
+    },
+    {
+      "key": "separation",
+      "label": "Separation",
+      "order": 3,
+      "fill": "#F8F2FB",
+      "y": 130.12,
+      "h": 15.03
+    },
+    {
+      "key": "collection",
+      "label": "Collection / outlet",
+      "order": 5,
+      "fill": "#F5F7F5",
+      "y": 161.65,
+      "h": 15.03
+    },
+    {
+      "key": "control",
+      "label": "Control & monitoring",
+      "order": 6,
+      "fill": "#F7F6FB",
+      "y": 193.18,
+      "h": 15.03
+    }
+  ],
+  "steps": [],
+  "topo_layers": 3,
+  "nodes": [
+    {
+      "id": "C1",
+      "label": "原料罐",
+      "type": "material",
+      "zone": "feed",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "ellipse",
+      "layer": 0,
+      "x": 98.0,
+      "y": 14.0,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "原料罐"
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "蠕动泵",
+      "type": "pump",
+      "zone": "feed",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "ellipse",
+      "layer": 1,
+      "x": 98.0,
+      "y": 35.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "蠕动泵"
+      ]
+    },
+    {
+      "id": "C3",
+      "label": "混合器",
+      "type": "component",
+      "zone": "preparation",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "rect",
+      "layer": 2,
+      "x": 98.0,
+      "y": 67.06,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "混合器"
+      ]
+    },
+    {
+      "id": "C4",
+      "label": "反应釜",
+      "type": "vessel",
+      "zone": "reaction",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 98.0,
+      "y": 98.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "反应釜"
+      ]
+    },
+    {
+      "id": "C5",
+      "label": "过滤器",
+      "type": "separator",
+      "zone": "separation",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "hexagon",
+      "layer": 1,
+      "x": 98.0,
+      "y": 130.12,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "过滤器"
+      ]
+    },
+    {
+      "id": "C6",
+      "label": "收集瓶",
+      "type": "product",
+      "zone": "collection",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "round",
+      "layer": 2,
+      "x": 98.0,
+      "y": 161.65,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "收集瓶"
+      ]
+    },
+    {
+      "id": "C7",
+      "label": "温控器",
+      "type": "heater",
+      "zone": "control",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "hexagon",
+      "layer": 0,
+      "x": 77.0,
+      "y": 193.18,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "温控器"
+      ]
+    },
+    {
+      "id": "C8",
+      "label": "压力表",
+      "type": "detector",
+      "zone": "control",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "ellipse",
+      "layer": 0,
+      "x": 119.0,
+      "y": 193.18,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "压力表"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "C1",
+      "to": "C2",
+      "predicate": "flows_to",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 22.53,
+      "x2": 108.0,
+      "y2": 35.53,
+      "label_x": 101.0,
+      "label_y": 26.77
+    },
+    {
+      "id": "R02",
+      "from": "C2",
+      "to": "C3",
+      "predicate": "pumped_into",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 44.06,
+      "x2": 108.0,
+      "y2": 67.06,
+      "label_x": 101.0,
+      "label_y": 53.3
+    },
+    {
+      "id": "R03",
+      "from": "C3",
+      "to": "C4",
+      "predicate": "connects_to",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "connection",
+      "direction": "bidirectional",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 75.59,
+      "x2": 108.0,
+      "y2": 98.59,
+      "label_x": 101.0,
+      "label_y": 84.83
+    },
+    {
+      "id": "R04",
+      "from": "C4",
+      "to": "C5",
+      "predicate": "flows_to",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 107.12,
+      "x2": 108.0,
+      "y2": 130.12,
+      "label_x": 101.0,
+      "label_y": 116.36
+    },
+    {
+      "id": "R05",
+      "from": "C5",
+      "to": "C6",
+      "predicate": "flows_to",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "material_flow",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 138.65,
+      "x2": 108.0,
+      "y2": 161.65,
+      "label_x": 101.0,
+      "label_y": 147.88
+    },
+    {
+      "id": "R06",
+      "from": "C7",
+      "to": "C4",
+      "predicate": "heats",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "energy",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 87.0,
+      "y1": 193.18,
+      "x2": 108.0,
+      "y2": 107.12,
+      "label_x": 90.5,
+      "label_y": 147.88
+    },
+    {
+      "id": "R07",
+      "from": "C8",
+      "to": "C4",
+      "predicate": "monitors",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "signal",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 129.0,
+      "y1": 193.18,
+      "x2": 108.0,
+      "y2": 107.12,
+      "label_x": 111.5,
+      "label_y": 147.88
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "flows_to",
+      "effect": "material_flow",
+      "glyph": "arrow",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "pumped_into",
+      "effect": "material_flow",
+      "glyph": "arrow",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "connects_to",
+      "effect": "connection",
+      "glyph": "line",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "heats",
+      "effect": "energy",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "monitors",
+      "effect": "signal",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "entity_type",
+      "label": "material",
+      "glyph": "swatch",
+      "shape": "ellipse"
+    },
+    {
+      "kind": "entity_type",
+      "label": "pump",
+      "glyph": "swatch",
+      "shape": "ellipse"
+    },
+    {
+      "kind": "entity_type",
+      "label": "component",
+      "glyph": "swatch",
+      "shape": "rect"
+    },
+    {
+      "kind": "entity_type",
+      "label": "vessel",
+      "glyph": "swatch",
+      "shape": "round"
+    },
+    {
+      "kind": "entity_type",
+      "label": "separator",
+      "glyph": "swatch",
+      "shape": "hexagon"
+    },
+    {
+      "kind": "entity_type",
+      "label": "product",
+      "glyph": "swatch",
+      "shape": "round"
+    },
+    {
+      "kind": "entity_type",
+      "label": "heater",
+      "glyph": "swatch",
+      "shape": "hexagon"
+    },
+    {
+      "kind": "entity_type",
+      "label": "detector",
+      "glyph": "swatch",
+      "shape": "ellipse"
+    },
+    {
+      "kind": "zone",
+      "label": "Feed / source",
+      "glyph": "band",
+      "key": "feed"
+    },
+    {
+      "kind": "zone",
+      "label": "Preparation",
+      "glyph": "band",
+      "key": "preparation"
+    },
+    {
+      "kind": "zone",
+      "label": "Reaction / process",
+      "glyph": "band",
+      "key": "reaction"
+    },
+    {
+      "kind": "zone",
+      "label": "Separation",
+      "glyph": "band",
+      "key": "separation"
+    },
+    {
+      "kind": "zone",
+      "label": "Collection / outlet",
+      "glyph": "band",
+      "key": "collection"
+    },
+    {
+      "kind": "zone",
+      "label": "Control & monitoring",
+      "glyph": "band",
+      "key": "control"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Example Figure A1",
+    "kind": "apparatus_flow",
+    "caption": "示例图：连续流动反应装置（非官方案例）",
+    "panels": 1
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schema": "apparatus-ledger/v1",
+  "case_id": "case-02",
+  "mode": "spec",
+  "zones": [],
+  "steps": [
+    {
+      "number": 1,
+      "label": "向反应釜加入原料",
+      "entity": "S1",
+      "zone": "feed",
+      "source": {
+        "quote": "向反应釜加入原料",
+        "char_span": [
+          36,
+          44
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "label": "搅拌器中进行混合",
+      "entity": "S2",
+      "zone": "reaction",
+      "source": {
+        "quote": "搅拌器中进行混合",
+        "char_span": [
+          51,
+          59
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "label": "过滤器中分离产物",
+      "entity": "S3",
+      "zone": "separation",
+      "source": {
+        "quote": "过滤器中分离产物",
+        "char_span": [
+          66,
+          74
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "label": "收集滤液",
+      "entity": "S4",
+      "zone": "collection",
+      "source": {
+        "quote": "收集滤液",
+        "char_span": [
+          80,
+          84
+        ]
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "M1",
+      "label": "滤液",
+      "type": "material",
+      "zone": "collection",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "滤液",
+        "char_span": [
+          82,
+          84
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "C1",
+      "label": "反应釜",
+      "type": "vessel",
+      "zone": "reaction",
+      "step": null,
+      "aliases": [],
+      "source": {
+        "quote": "反应釜",
+        "char_span": [
+          37,
+          40
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "S1",
+      "label": "向反应釜加入原料",
+      "type": "step",
+      "zone": "feed",
+      "step": 1,
+      "aliases": [],
+      "source": {
+        "quote": "向反应釜加入原料",
+        "char_span": [
+          36,
+          44
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "S2",
+      "label": "搅拌器中进行混合",
+      "type": "step",
+      "zone": "reaction",
+      "step": 2,
+      "aliases": [],
+      "source": {
+        "quote": "搅拌器中进行混合",
+        "char_span": [
+          51,
+          59
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "S3",
+      "label": "过滤器中分离产物",
+      "type": "step",
+      "zone": "separation",
+      "step": 3,
+      "aliases": [],
+      "source": {
+        "quote": "过滤器中分离产物",
+        "char_span": [
+          66,
+          74
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "S4",
+      "label": "收集滤液",
+      "type": "step",
+      "zone": "collection",
+      "step": 4,
+      "aliases": [],
+      "source": {
+        "quote": "收集滤液",
+        "char_span": [
+          80,
+          84
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "subject": "S1",
+      "object": "S2",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "note": "next numbered step",
+      "condition": "",
+      "feedback": false,
+      "evidence_strength": "inferred",
+      "evidence": {
+        "quote": "",
+        "char_span": null
+      },
+      "status": "inferred"
+    },
+    {
+      "id": "R02",
+      "subject": "S2",
+      "object": "S3",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "note": "next numbered step",
+      "condition": "",
+      "feedback": false,
+      "evidence_strength": "inferred",
+      "evidence": {
+        "quote": "",
+        "char_span": null
+      },
+      "status": "inferred"
+    },
+    {
+      "id": "R03",
+      "subject": "S3",
+      "object": "S4",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "note": "next numbered step",
+      "condition": "",
+      "feedback": false,
+      "evidence_strength": "inferred",
+      "evidence": {
+        "quote": "",
+        "char_span": null
+      },
+      "status": "inferred"
+    },
+    {
+      "id": "R04",
+      "subject": "S2",
+      "object": "S3",
+      "predicate": "parallel_with",
+      "direction": "none",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "步骤2与步骤3并行",
+        "char_span": [
+          86,
+          95
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R05",
+      "subject": "M1",
+      "object": "C1",
+      "predicate": "recycles_to",
+      "direction": "backward",
+      "glyph": "loop",
+      "polarity": "neutral",
+      "effect": "recycling",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": true,
+      "evidence": {
+        "quote": "滤液回流至反应釜",
+        "char_span": [
+          96,
+          104
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "aliases": [],
+  "notes": [],
+  "counts": {
+    "entities": 6,
+    "relations": 5,
+    "steps": 4,
+    "zones": 0,
+    "material_flows": 0,
+    "connections": 0,
+    "signals": 0,
+    "recycles": 1,
+    "isolated": 0
+  }
+}

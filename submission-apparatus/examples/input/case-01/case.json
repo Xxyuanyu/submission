@@ -1,0 +1,34 @@
+{
+  "case_id": "case-01",
+  "task": "示例：把装置清单与连接描述绘制成可编辑装置流向图",
+  "caption": "示例图：连续流动反应装置（非官方案例）",
+  "figure_id": "Example Figure A1",
+  "figure_kind": "apparatus_flow",
+  "material_text": "示例材料（非官方案例，仅用于演示接口）：连续流动反应装置由原料罐、蠕动泵、混合器、反应釜、过滤器和收集瓶组成。\n原料罐流向蠕动泵。蠕动泵泵入混合器。混合器连接到反应釜。反应釜流向过滤器。过滤器流向收集瓶。\n温控器加热反应釜。压力表监测反应釜。\n",
+  "components": [
+    {"id": "C1", "label": "原料罐", "type": "material", "zone": "feed"},
+    {"id": "C2", "label": "蠕动泵", "type": "pump", "zone": "feed"},
+    {"id": "C3", "label": "混合器", "type": "component", "zone": "preparation"},
+    {"id": "C4", "label": "反应釜", "type": "vessel", "zone": "reaction"},
+    {"id": "C5", "label": "过滤器", "type": "separator", "zone": "separation"},
+    {"id": "C6", "label": "收集瓶", "type": "product", "zone": "collection"},
+    {"id": "C7", "label": "温控器", "type": "heater", "zone": "control"},
+    {"id": "C8", "label": "压力表", "type": "detector", "zone": "control"}
+  ],
+  "connections": [
+    {"subject": "C1", "object": "C2", "predicate": "flows_to", "evidence": "原料罐流向蠕动泵"},
+    {"subject": "C2", "object": "C3", "predicate": "pumped_into", "evidence": "蠕动泵泵入混合器"},
+    {"subject": "C3", "object": "C4", "predicate": "connects_to", "evidence": "混合器连接到反应釜"},
+    {"subject": "C4", "object": "C5", "predicate": "flows_to", "evidence": "反应釜流向过滤器"},
+    {"subject": "C5", "object": "C6", "predicate": "flows_to", "evidence": "过滤器流向收集瓶"},
+    {"subject": "C7", "object": "C4", "predicate": "heats", "evidence": "温控器加热反应釜"},
+    {"subject": "C8", "object": "C4", "predicate": "monitors", "evidence": "压力表监测反应釜"}
+  ],
+  "edits": [
+    {"op": "set_edge_condition", "target": "edge-R03", "value": "管路连接"}
+  ],
+  "output_contract": [
+    "editable_source", "export", "sources", "change_log", "export_check",
+    "check", "uncertainty", "status", "components", "connections", "zones", "legend"
+  ]
+}

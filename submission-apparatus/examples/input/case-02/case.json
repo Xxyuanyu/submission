@@ -1,0 +1,29 @@
+{
+  "case_id": "case-02",
+  "task": "示例：把编号步骤、并行支路与回流绘制成技术路线流程图",
+  "caption": "示例图：批次处理步骤与回流（非官方案例）",
+  "figure_id": "Example Figure A2",
+  "figure_kind": "step_flow",
+  "material_text": "示例材料（非官方案例，仅用于演示接口）：批次处理包含四个步骤。\n步骤1：向反应釜加入原料。\n步骤2：在搅拌器中进行混合。\n步骤3：在过滤器中分离产物。\n步骤4：收集滤液。\n步骤2与步骤3并行。滤液回流至反应釜。\n",
+  "steps": [
+    {"id": "S1", "number": 1, "label": "向反应釜加入原料", "zone": "feed", "evidence": "步骤1：向反应釜加入原料。"},
+    {"id": "S2", "number": 2, "label": "在搅拌器中进行混合", "zone": "reaction", "evidence": "步骤2：在搅拌器中进行混合。"},
+    {"id": "S3", "number": 3, "label": "在过滤器中分离产物", "zone": "separation", "evidence": "步骤3：在过滤器中分离产物。"},
+    {"id": "S4", "number": 4, "label": "收集滤液", "zone": "collection", "evidence": "步骤4：收集滤液。"}
+  ],
+  "components": [
+    {"id": "M1", "label": "滤液", "type": "material", "zone": "collection"},
+    {"id": "C1", "label": "反应釜", "type": "vessel", "zone": "reaction"}
+  ],
+  "connections": [
+    {"subject": "S2", "object": "S3", "predicate": "parallel_with", "evidence": "步骤2与步骤3并行"},
+    {"subject": "M1", "object": "C1", "predicate": "recycles_to", "evidence": "滤液回流至反应釜"}
+  ],
+  "edits": [
+    {"op": "set_edge_condition", "target": "edge-R05", "value": "回流"}
+  ],
+  "output_contract": [
+    "editable_source", "export", "sources", "change_log", "export_check",
+    "check", "uncertainty", "status", "steps", "workflow", "zones", "legend"
+  ]
+}

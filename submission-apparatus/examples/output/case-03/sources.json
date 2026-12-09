@@ -1,0 +1,151 @@
+{
+  "schema": "apparatus-sources/v1",
+  "case_id": "case-03",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "T1",
+      "label": "文献调研",
+      "type": "stage",
+      "zone": "Z1",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "文献调研",
+      "char_span": [
+        39,
+        43
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "T2",
+      "label": "方法建立",
+      "type": "stage",
+      "zone": "Z2",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "方法建立",
+      "char_span": [
+        49,
+        53
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "T3",
+      "label": "样品测试",
+      "type": "stage",
+      "zone": "Z3",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "样品测试",
+      "char_span": [
+        59,
+        63
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "T4",
+      "label": "结果汇总",
+      "type": "stage",
+      "zone": "Z4",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "结果汇总",
+      "char_span": [
+        69,
+        73
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "depends_on",
+      "effect": "dependency",
+      "glyph": "dashed",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "T2",
+      "object": "T1",
+      "evidence_strength": "direct",
+      "quote": "方法建立依赖于文献调研",
+      "char_span": [
+        75,
+        86
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "depends_on",
+      "effect": "dependency",
+      "glyph": "dashed",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "T3",
+      "object": "T2",
+      "evidence_strength": "direct",
+      "quote": "样品测试依赖于方法建立",
+      "char_span": [
+        87,
+        98
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "depends_on",
+      "effect": "dependency",
+      "glyph": "dashed",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "T4",
+      "object": "T3",
+      "evidence_strength": "direct",
+      "quote": "结果汇总依赖于样品测试",
+      "char_span": [
+        99,
+        110
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "zone",
+      "key": "Z1",
+      "label": "文献调研",
+      "order": 1
+    },
+    {
+      "kind": "zone",
+      "key": "Z2",
+      "label": "方法建立",
+      "order": 2
+    },
+    {
+      "kind": "zone",
+      "key": "Z3",
+      "label": "样品测试",
+      "order": 3
+    },
+    {
+      "kind": "zone",
+      "key": "Z4",
+      "label": "结果汇总",
+      "order": 4
+    }
+  ],
+  "counts": {
+    "entities": 4,
+    "relations": 3,
+    "steps": 0,
+    "zones": 4,
+    "aliases": 0
+  }
+}

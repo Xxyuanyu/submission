@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="190.00mm" height="201.12mm" viewBox="0 0 190.00 201.12" data-schema="apparatus-svg/v1" data-case="case-02" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="loop" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #16202A; }
+      .step-badge { font-size: 6.2px; font-weight: 700; fill: #FFFFFF; }
+      .edge-label { font-size: 6.3px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .zone-label { font-size: 7px; fill: #6B7480; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">示例图：批次处理步骤与回流（非官方案例）</text>
+  </g>
+  <g id="layer-zones" class="zones">
+    <g id="band-feed" class="zone-band" data-zone="feed" data-zone-order="0">
+      <rect x="8.00" y="14.00" width="174.00" height="15.03" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="18.20">Feed / source</text>
+    </g>
+    <g id="band-reaction" class="zone-band" data-zone="reaction" data-zone-order="2">
+      <rect x="8.00" y="45.53" width="174.00" height="15.03" fill="#FDF6EC" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="49.73">Reaction / process</text>
+    </g>
+    <g id="band-separation" class="zone-band" data-zone="separation" data-zone-order="3">
+      <rect x="8.00" y="77.06" width="174.00" height="15.03" fill="#F8F2FB" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="81.26">Separation</text>
+    </g>
+    <g id="band-collection" class="zone-band" data-zone="collection" data-zone-order="5">
+      <rect x="8.00" y="108.59" width="174.00" height="15.03" fill="#F5F7F5" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="112.79">Collection / outlet</text>
+    </g>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="S1" data-to="S2" data-predicate="step_next" data-effect="sequence" data-glyph="arrow" data-direction="forward" data-evidence="inferred">
+      <path class="edge-path" d="M 108.00 22.53 C 97.50 22.53, 97.50 45.53, 87.00 45.53" fill="none" stroke="#1D5FA8" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="86.01" y="31.77" text-anchor="middle">step next</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="S2" data-to="S3" data-predicate="step_next" data-effect="sequence" data-glyph="arrow" data-direction="forward" data-evidence="inferred">
+      <path class="edge-path" d="M 87.00 54.06 C 97.50 54.06, 97.50 77.06, 108.00 77.06" fill="none" stroke="#1D5FA8" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="86.01" y="63.30" text-anchor="middle">step next</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="S3" data-to="S4" data-predicate="step_next" data-effect="sequence" data-glyph="arrow" data-direction="forward" data-evidence="inferred">
+      <path class="edge-path" d="M 108.00 85.59 C 97.50 85.59, 97.50 108.59, 87.00 108.59" fill="none" stroke="#1D5FA8" stroke-width="1.05" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="87.75" y="94.83" text-anchor="middle">step next</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="S2" data-to="S3" data-predicate="parallel_with" data-effect="sequence" data-glyph="line" data-direction="none" data-evidence="direct">
+      <path class="edge-path" d="M 87.00 54.06 C 97.50 54.06, 97.50 77.06, 108.00 77.06" fill="none" stroke="#1D5FA8" stroke-width="1.05"/>
+      <circle cx="108.00" cy="77.06" r="1.1" fill="#1D5FA8"/>
+      <text class="edge-label" x="86.01" y="63.30" text-anchor="middle">parallel with</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="M1" data-to="C1" data-predicate="recycles_to" data-effect="recycling" data-glyph="loop" data-direction="backward" data-evidence="direct" feedback="true">
+      <path class="edge-path" d="M 140.00 112.86 L 180.00 112.86 L 180.00 49.80 L 143.49 49.80" fill="none" stroke="#00838F" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="170.00" y="77.06" text-anchor="middle">recycles to</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-S1" class="node" data-entity-id="S1" data-type="step" data-zone="feed" data-zone-source="declared" data-step="1" data-aliases="" data-label="向反应釜加入原料">
+      <circle class="step-badge-circle" cx="97.71" cy="18.20" r="3.2" fill="#1D5FA8"/>
+      <text class="step-badge" x="97.71" y="19.40" text-anchor="middle">1</text>
+      <rect class="node-box" x="93.51" y="14.00" width="28.98" height="8.53" rx="3.2" fill="#E7EFFB" stroke="#1D5FA8" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="19.31">向反应釜加入原料</tspan></text>
+    </g>
+    <g id="node-S2" class="node" data-entity-id="S2" data-type="step" data-zone="reaction" data-zone-source="declared" data-step="2" data-aliases="" data-label="搅拌器中进行混合">
+      <circle class="step-badge-circle" cx="76.71" cy="49.73" r="3.2" fill="#1D5FA8"/>
+      <text class="step-badge" x="76.71" y="50.93" text-anchor="middle">2</text>
+      <rect class="node-box" x="72.51" y="45.53" width="28.98" height="8.53" rx="3.2" fill="#E7EFFB" stroke="#1D5FA8" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="87.00" y="50.84">搅拌器中进行混合</tspan></text>
+    </g>
+    <g id="node-C1" class="node" data-entity-id="C1" data-type="vessel" data-zone="reaction" data-zone-source="declared" data-step="" data-aliases="" data-label="反应釜">
+      <rect class="node-box" x="123.49" y="45.53" width="20.00" height="8.53" rx="3.2" fill="#E0F7FA" stroke="#00838F" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="133.49" y="50.84">反应釜</tspan></text>
+    </g>
+    <g id="node-S3" class="node" data-entity-id="S3" data-type="step" data-zone="separation" data-zone-source="declared" data-step="3" data-aliases="" data-label="过滤器中分离产物">
+      <circle class="step-badge-circle" cx="97.71" cy="81.26" r="3.2" fill="#1D5FA8"/>
+      <text class="step-badge" x="97.71" y="82.46" text-anchor="middle">3</text>
+      <rect class="node-box" x="93.51" y="77.06" width="28.98" height="8.53" rx="3.2" fill="#E7EFFB" stroke="#1D5FA8" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="82.37">过滤器中分离产物</tspan></text>
+    </g>
+    <g id="node-S4" class="node" data-entity-id="S4" data-type="step" data-zone="collection" data-zone-source="declared" data-step="4" data-aliases="" data-label="收集滤液">
+      <circle class="step-badge-circle" cx="80.20" cy="112.79" r="3.2" fill="#1D5FA8"/>
+      <text class="step-badge" x="80.20" y="113.99" text-anchor="middle">4</text>
+      <rect class="node-box" x="76.00" y="108.59" width="22.00" height="8.53" rx="3.2" fill="#E7EFFB" stroke="#1D5FA8" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="87.00" y="113.90">收集滤液</tspan></text>
+    </g>
+    <g id="node-M1" class="node" data-entity-id="M1" data-type="material" data-zone="collection" data-zone-source="declared" data-step="" data-aliases="" data-label="滤液">
+      <ellipse class="node-box" cx="130.00" cy="112.86" rx="10.00" ry="4.26" fill="#F1F8E9" stroke="#558B2F" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="130.00" y="113.90">滤液</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="125.12">Legend</text>
+    <g data-legend-kind="relation" data-key="step_next" data-effect="sequence">
+      <path d="M 9.00 128.52 L 18.00 128.52" stroke="#1D5FA8" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="129.72">step next</text>
+    </g>
+    <g data-legend-kind="relation" data-key="parallel_with" data-effect="sequence">
+      <path d="M 9.00 134.72 L 18.00 134.72" stroke="#1D5FA8" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="135.92">parallel with</text>
+    </g>
+    <g data-legend-kind="relation" data-key="recycles_to" data-effect="recycling">
+      <path d="M 9.00 140.92 L 18.00 140.92" stroke="#00838F" stroke-width="1.0" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="142.12">recycles to</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="step">
+      <rect x="9.00" y="144.72" width="7" height="4.8" rx="0.8" fill="#E7EFFB" stroke="#1D5FA8" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="148.32">step</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="vessel">
+      <rect x="9.00" y="150.92" width="7" height="4.8" rx="0.8" fill="#E0F7FA" stroke="#00838F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="154.52">vessel</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="material">
+      <ellipse cx="12.50" cy="159.52" rx="3.5" ry="2.4" fill="#F1F8E9" stroke="#558B2F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="160.72">material</text>
+    </g>
+    <g data-legend-kind="zone" data-key="feed">
+      <rect x="9.00" y="163.32" width="7" height="4.8" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="166.92">Feed / source</text>
+    </g>
+    <g data-legend-kind="zone" data-key="reaction">
+      <rect x="9.00" y="169.52" width="7" height="4.8" fill="#FDF6EC" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="173.12">Reaction / process</text>
+    </g>
+    <g data-legend-kind="zone" data-key="separation">
+      <rect x="9.00" y="175.72" width="7" height="4.8" fill="#F8F2FB" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="179.32">Separation</text>
+    </g>
+    <g data-legend-kind="zone" data-key="collection">
+      <rect x="9.00" y="181.92" width="7" height="4.8" fill="#F5F7F5" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="185.52">Collection / outlet</text>
+    </g>
+  </g>
+</svg>

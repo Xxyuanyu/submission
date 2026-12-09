@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="190.00mm" height="137.12mm" viewBox="0 0 190.00 137.12" data-schema="apparatus-svg/v1" data-case="case-03" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="loop" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #16202A; }
+      .step-badge { font-size: 6.2px; font-weight: 700; fill: #FFFFFF; }
+      .edge-label { font-size: 6.3px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .zone-label { font-size: 7px; fill: #6B7480; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">示例图：四阶段技术路线（非官方案例）</text>
+  </g>
+  <g id="layer-zones" class="zones">
+    <g id="band-Z1" class="zone-band" data-zone="Z1" data-zone-order="1">
+      <rect x="8.00" y="14.00" width="174.00" height="15.03" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="18.20">文献调研</text>
+    </g>
+    <g id="band-Z2" class="zone-band" data-zone="Z2" data-zone-order="2">
+      <rect x="8.00" y="45.53" width="174.00" height="15.03" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="49.73">方法建立</text>
+    </g>
+    <g id="band-Z3" class="zone-band" data-zone="Z3" data-zone-order="3">
+      <rect x="8.00" y="77.06" width="174.00" height="15.03" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="81.26">样品测试</text>
+    </g>
+    <g id="band-Z4" class="zone-band" data-zone="Z4" data-zone-order="4">
+      <rect x="8.00" y="108.59" width="174.00" height="15.03" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="zone-label" x="9.50" y="112.79">结果汇总</text>
+    </g>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="T2" data-to="T1" data-predicate="depends_on" data-effect="dependency" data-glyph="dashed" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 45.53 C 108.00 45.53, 108.00 22.53, 108.00 22.53" fill="none" stroke="#5E35B1" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="31.77" text-anchor="middle">depends on</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="T3" data-to="T2" data-predicate="depends_on" data-effect="dependency" data-glyph="dashed" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 77.06 C 108.00 77.06, 108.00 54.06, 108.00 54.06" fill="none" stroke="#5E35B1" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="63.30" text-anchor="middle">depends on</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="T4" data-to="T3" data-predicate="depends_on" data-effect="dependency" data-glyph="dashed" data-direction="forward" data-evidence="direct">
+      <path class="edge-path" d="M 108.00 108.59 C 108.00 108.59, 108.00 85.59, 108.00 85.59" fill="none" stroke="#5E35B1" stroke-width="1.05" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="101.00" y="94.83" text-anchor="middle">depends on</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-T1" class="node" data-entity-id="T1" data-type="stage" data-zone="Z1" data-zone-source="declared" data-step="" data-aliases="" data-label="文献调研">
+      <rect class="node-box" x="98.00" y="14.00" width="20.00" height="8.53" rx="0.8" fill="#FAFAFA" stroke="#9E9E9E" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="19.31">文献调研</tspan></text>
+    </g>
+    <g id="node-T2" class="node" data-entity-id="T2" data-type="stage" data-zone="Z2" data-zone-source="declared" data-step="" data-aliases="" data-label="方法建立">
+      <rect class="node-box" x="98.00" y="45.53" width="20.00" height="8.53" rx="0.8" fill="#FAFAFA" stroke="#9E9E9E" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="50.84">方法建立</tspan></text>
+    </g>
+    <g id="node-T3" class="node" data-entity-id="T3" data-type="stage" data-zone="Z3" data-zone-source="declared" data-step="" data-aliases="" data-label="样品测试">
+      <rect class="node-box" x="98.00" y="77.06" width="20.00" height="8.53" rx="0.8" fill="#FAFAFA" stroke="#9E9E9E" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="82.37">样品测试</tspan></text>
+    </g>
+    <g id="node-T4" class="node" data-entity-id="T4" data-type="stage" data-zone="Z4" data-zone-source="declared" data-step="" data-aliases="" data-label="结果汇总">
+      <rect class="node-box" x="98.00" y="108.59" width="20.00" height="8.53" rx="0.8" fill="#FAFAFA" stroke="#9E9E9E" stroke-width="0.9"/>
+      <text class="node-label" text-anchor="middle"><tspan x="108.00" y="113.90">结果汇总</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="126.00" y="12.00">Legend</text>
+    <g data-legend-kind="relation" data-key="depends_on" data-effect="dependency">
+      <path d="M 126.00 15.40 L 135.00 15.40" stroke="#5E35B1" stroke-width="1.0" stroke-dasharray="2.6,1.7" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="138.00" y="16.60">depends on</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="stage">
+      <rect x="126.00" y="19.20" width="7" height="4.8" rx="0.2" fill="#FAFAFA" stroke="#9E9E9E" stroke-width="0.8"/>
+      <text class="legend-label" x="136.00" y="22.80">stage</text>
+    </g>
+    <g data-legend-kind="zone" data-key="Z1">
+      <rect x="126.00" y="25.40" width="7" height="4.8" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="136.00" y="29.00">文献调研</text>
+    </g>
+    <g data-legend-kind="zone" data-key="Z2">
+      <rect x="126.00" y="31.60" width="7" height="4.8" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="136.00" y="35.20">方法建立</text>
+    </g>
+    <g data-legend-kind="zone" data-key="Z3">
+      <rect x="126.00" y="37.80" width="7" height="4.8" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="136.00" y="41.40">样品测试</text>
+    </g>
+    <g data-legend-kind="zone" data-key="Z4">
+      <rect x="126.00" y="44.00" width="7" height="4.8" fill="#F7F8FA" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="136.00" y="47.60">结果汇总</text>
+    </g>
+  </g>
+</svg>

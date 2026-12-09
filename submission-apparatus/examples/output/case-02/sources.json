@@ -1,0 +1,228 @@
+{
+  "schema": "apparatus-sources/v1",
+  "case_id": "case-02",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "M1",
+      "label": "滤液",
+      "type": "material",
+      "zone": "collection",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "滤液",
+      "char_span": [
+        82,
+        84
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "C1",
+      "label": "反应釜",
+      "type": "vessel",
+      "zone": "reaction",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "quote": "反应釜",
+      "char_span": [
+        37,
+        40
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "S1",
+      "label": "向反应釜加入原料",
+      "type": "step",
+      "zone": "feed",
+      "zone_inferred": false,
+      "step": 1,
+      "aliases": [],
+      "quote": "向反应釜加入原料",
+      "char_span": [
+        36,
+        44
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "S2",
+      "label": "搅拌器中进行混合",
+      "type": "step",
+      "zone": "reaction",
+      "zone_inferred": false,
+      "step": 2,
+      "aliases": [],
+      "quote": "搅拌器中进行混合",
+      "char_span": [
+        51,
+        59
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "S3",
+      "label": "过滤器中分离产物",
+      "type": "step",
+      "zone": "separation",
+      "zone_inferred": false,
+      "step": 3,
+      "aliases": [],
+      "quote": "过滤器中分离产物",
+      "char_span": [
+        66,
+        74
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "S4",
+      "label": "收集滤液",
+      "type": "step",
+      "zone": "collection",
+      "zone_inferred": false,
+      "step": 4,
+      "aliases": [],
+      "quote": "收集滤液",
+      "char_span": [
+        80,
+        84
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "step_next",
+      "effect": "sequence",
+      "glyph": "arrow",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "S1",
+      "object": "S2",
+      "evidence_strength": "inferred",
+      "quote": "",
+      "char_span": null,
+      "status": "inferred"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "step_next",
+      "effect": "sequence",
+      "glyph": "arrow",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "S2",
+      "object": "S3",
+      "evidence_strength": "inferred",
+      "quote": "",
+      "char_span": null,
+      "status": "inferred"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "step_next",
+      "effect": "sequence",
+      "glyph": "arrow",
+      "direction": "forward",
+      "feedback": false,
+      "subject": "S3",
+      "object": "S4",
+      "evidence_strength": "inferred",
+      "quote": "",
+      "char_span": null,
+      "status": "inferred"
+    },
+    {
+      "kind": "relation",
+      "id": "R04",
+      "predicate": "parallel_with",
+      "effect": "sequence",
+      "glyph": "line",
+      "direction": "none",
+      "feedback": false,
+      "subject": "S2",
+      "object": "S3",
+      "evidence_strength": "direct",
+      "quote": "步骤2与步骤3并行",
+      "char_span": [
+        86,
+        95
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R05",
+      "predicate": "recycles_to",
+      "effect": "recycling",
+      "glyph": "loop",
+      "direction": "backward",
+      "feedback": true,
+      "subject": "M1",
+      "object": "C1",
+      "evidence_strength": "direct",
+      "quote": "滤液回流至反应釜",
+      "char_span": [
+        96,
+        104
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "step",
+      "number": 1,
+      "label": "向反应釜加入原料",
+      "entity": "S1",
+      "quote": "向反应釜加入原料",
+      "char_span": [
+        36,
+        44
+      ]
+    },
+    {
+      "kind": "step",
+      "number": 2,
+      "label": "搅拌器中进行混合",
+      "entity": "S2",
+      "quote": "搅拌器中进行混合",
+      "char_span": [
+        51,
+        59
+      ]
+    },
+    {
+      "kind": "step",
+      "number": 3,
+      "label": "过滤器中分离产物",
+      "entity": "S3",
+      "quote": "过滤器中分离产物",
+      "char_span": [
+        66,
+        74
+      ]
+    },
+    {
+      "kind": "step",
+      "number": 4,
+      "label": "收集滤液",
+      "entity": "S4",
+      "quote": "收集滤液",
+      "char_span": [
+        80,
+        84
+      ]
+    }
+  ],
+  "counts": {
+    "entities": 6,
+    "relations": 5,
+    "steps": 4,
+    "zones": 0,
+    "aliases": 0
+  }
+}

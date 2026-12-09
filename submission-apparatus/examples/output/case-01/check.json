@@ -1,0 +1,140 @@
+{
+  "schema": "apparatus-check/v1",
+  "verdict": "pass",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "42 editable <text> elements",
+      "text_nodes": 42
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "all node/edge groups carry provenance",
+      "nodes": 8,
+      "edges": 7
+    },
+    {
+      "gate": "G4_grounding",
+      "status": "pass",
+      "detail": "all 8 drawn labels occur in source"
+    },
+    {
+      "gate": "G5_legend_consistency",
+      "status": "pass",
+      "detail": "legend keys equal drawn relations, types and zones"
+    },
+    {
+      "gate": "G6_flow_semantics",
+      "status": "pass",
+      "detail": "flow, connection, energy and recycle glyphs all match"
+    },
+    {
+      "gate": "G7_geometry",
+      "status": "pass",
+      "detail": "8 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G8_export_pdf",
+      "status": "pass",
+      "detail": "valid PDF; page size matches canvas",
+      "bytes": 30239,
+      "media_box_pt": [
+        0.0,
+        0.0,
+        538.5826771654,
+        968.0598425197
+      ],
+      "expected_pt": [
+        538.58,
+        968.06
+      ],
+      "font_embedded": false
+    },
+    {
+      "gate": "G9_export_png",
+      "status": "pass",
+      "detail": "PNG 2244x4033 at 300 dpi",
+      "width": 2244,
+      "height": 4033,
+      "dpi": 300
+    },
+    {
+      "gate": "G10_source_preserving",
+      "status": "pass",
+      "detail": "in-place edit preserved source structure",
+      "applied": 1,
+      "rejected": 0
+    },
+    {
+      "gate": "G11_color_contrast",
+      "status": "pass",
+      "detail": "ink contrast >= 4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches baseline",
+      "previous": {
+        "figure.svg": "823b4d0e65200fdef00dc8b0e4816b2782c7380781842f95ceafa05ad5b4517d",
+        "figure.pdf": "19c5fb25fd648caac6b67bb90700a00f148b39c94e0b53fbffbff4f8cb98c4ca",
+        "figure.png": "cf6dacbe5db13c42c521a044ecc3e677d35d5410488e9238a3af5b07b22cdf66"
+      },
+      "current": {
+        "figure.svg": "823b4d0e65200fdef00dc8b0e4816b2782c7380781842f95ceafa05ad5b4517d",
+        "figure.pdf": "19c5fb25fd648caac6b67bb90700a00f148b39c94e0b53fbffbff4f8cb98c4ca",
+        "figure.png": "cf6dacbe5db13c42c521a044ecc3e677d35d5410488e9238a3af5b07b22cdf66"
+      }
+    },
+    {
+      "gate": "G13_zone_layout",
+      "status": "pass",
+      "detail": "8 nodes in 6 ordered work zones",
+      "zones": [
+        "Feed / source",
+        "Preparation",
+        "Reaction / process",
+        "Separation",
+        "Collection / outlet",
+        "Control & monitoring"
+      ],
+      "zone_inferred": [],
+      "inferred_count": 0
+    },
+    {
+      "gate": "G14_step_order",
+      "status": "pass",
+      "detail": "0 numbered steps monotone; 0 step_next edges agree",
+      "numbers": [],
+      "badges": 0
+    },
+    {
+      "gate": "G15_flow_closure",
+      "status": "pass",
+      "detail": "4 material flows with real endpoints; no reversed arrows"
+    },
+    {
+      "gate": "G16_evidence_record",
+      "status": "pass",
+      "detail": "all 7 edges carry evidence strength; 0 loops surfaced",
+      "loops": []
+    }
+  ],
+  "counts": {
+    "pass": 16,
+    "warn": 0,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "823b4d0e65200fdef00dc8b0e4816b2782c7380781842f95ceafa05ad5b4517d",
+    "figure.pdf": "19c5fb25fd648caac6b67bb90700a00f148b39c94e0b53fbffbff4f8cb98c4ca",
+    "figure.png": "cf6dacbe5db13c42c521a044ecc3e677d35d5410488e9238a3af5b07b22cdf66"
+  }
+}

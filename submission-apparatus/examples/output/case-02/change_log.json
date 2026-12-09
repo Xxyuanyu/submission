@@ -1,0 +1,34 @@
+{
+  "schema": "apparatus-changelog/v1",
+  "case_id": "case-02",
+  "version": "1.0",
+  "generated_by": "apparatus-route skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "extract",
+    "layout",
+    "svg",
+    "edit",
+    "export",
+    "check"
+  ],
+  "extraction_mode": "spec",
+  "element_edits": [
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R05",
+      "status": "applied",
+      "value": "回流",
+      "changed_bytes": 20
+    }
+  ],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "confirm whether a neutral connector implies a material-flow direction",
+    "confirm inferred work zones where the source gives no stage declaration",
+    "confirm recycle lines and waste outlets against the original protocol"
+  ],
+  "inputs_digest": {
+    "case.json": 106
+  }
+}

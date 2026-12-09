@@ -1,0 +1,423 @@
+{
+  "schema": "apparatus-layout/v1",
+  "case_id": "case-02",
+  "canvas": {
+    "width_mm": 190.0,
+    "height_mm": 137.12,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 26.0
+  },
+  "zones": [
+    {
+      "key": "feed",
+      "label": "Feed / source",
+      "order": 0,
+      "fill": "#F4F9F4",
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "reaction",
+      "label": "Reaction / process",
+      "order": 2,
+      "fill": "#FDF6EC",
+      "y": 45.53,
+      "h": 15.03
+    },
+    {
+      "key": "separation",
+      "label": "Separation",
+      "order": 3,
+      "fill": "#F8F2FB",
+      "y": 77.06,
+      "h": 15.03
+    },
+    {
+      "key": "collection",
+      "label": "Collection / outlet",
+      "order": 5,
+      "fill": "#F5F7F5",
+      "y": 108.59,
+      "h": 15.03
+    }
+  ],
+  "bands": [
+    {
+      "key": "feed",
+      "label": "Feed / source",
+      "order": 0,
+      "fill": "#F4F9F4",
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "reaction",
+      "label": "Reaction / process",
+      "order": 2,
+      "fill": "#FDF6EC",
+      "y": 45.53,
+      "h": 15.03
+    },
+    {
+      "key": "separation",
+      "label": "Separation",
+      "order": 3,
+      "fill": "#F8F2FB",
+      "y": 77.06,
+      "h": 15.03
+    },
+    {
+      "key": "collection",
+      "label": "Collection / outlet",
+      "order": 5,
+      "fill": "#F5F7F5",
+      "y": 108.59,
+      "h": 15.03
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "label": "向反应釜加入原料",
+      "entity": "S1",
+      "zone": "feed",
+      "source": {
+        "quote": "向反应釜加入原料",
+        "char_span": [
+          36,
+          44
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "label": "搅拌器中进行混合",
+      "entity": "S2",
+      "zone": "reaction",
+      "source": {
+        "quote": "搅拌器中进行混合",
+        "char_span": [
+          51,
+          59
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "label": "过滤器中分离产物",
+      "entity": "S3",
+      "zone": "separation",
+      "source": {
+        "quote": "过滤器中分离产物",
+        "char_span": [
+          66,
+          74
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "label": "收集滤液",
+      "entity": "S4",
+      "zone": "collection",
+      "source": {
+        "quote": "收集滤液",
+        "char_span": [
+          80,
+          84
+        ]
+      }
+    }
+  ],
+  "topo_layers": 1,
+  "nodes": [
+    {
+      "id": "S1",
+      "label": "向反应釜加入原料",
+      "type": "step",
+      "zone": "feed",
+      "zone_inferred": false,
+      "step": 1,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 93.51,
+      "y": 14.0,
+      "w": 28.98,
+      "h": 8.53,
+      "lines": [
+        "向反应釜加入原料"
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "搅拌器中进行混合",
+      "type": "step",
+      "zone": "reaction",
+      "zone_inferred": false,
+      "step": 2,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 72.51,
+      "y": 45.53,
+      "w": 28.98,
+      "h": 8.53,
+      "lines": [
+        "搅拌器中进行混合"
+      ]
+    },
+    {
+      "id": "C1",
+      "label": "反应釜",
+      "type": "vessel",
+      "zone": "reaction",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 123.49,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "反应釜"
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "过滤器中分离产物",
+      "type": "step",
+      "zone": "separation",
+      "zone_inferred": false,
+      "step": 3,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 93.51,
+      "y": 77.06,
+      "w": 28.98,
+      "h": 8.53,
+      "lines": [
+        "过滤器中分离产物"
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "收集滤液",
+      "type": "step",
+      "zone": "collection",
+      "zone_inferred": false,
+      "step": 4,
+      "aliases": [],
+      "shape": "round",
+      "layer": 0,
+      "x": 76.0,
+      "y": 108.59,
+      "w": 22.0,
+      "h": 8.53,
+      "lines": [
+        "收集滤液"
+      ]
+    },
+    {
+      "id": "M1",
+      "label": "滤液",
+      "type": "material",
+      "zone": "collection",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "ellipse",
+      "layer": 0,
+      "x": 120.0,
+      "y": 108.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "滤液"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "S1",
+      "to": "S2",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "inferred",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 22.53,
+      "x2": 87.0,
+      "y2": 45.53,
+      "label_x": 86.01,
+      "label_y": 31.77
+    },
+    {
+      "id": "R02",
+      "from": "S2",
+      "to": "S3",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "inferred",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 87.0,
+      "y1": 54.06,
+      "x2": 108.0,
+      "y2": 77.06,
+      "label_x": 86.01,
+      "label_y": 63.3
+    },
+    {
+      "id": "R03",
+      "from": "S3",
+      "to": "S4",
+      "predicate": "step_next",
+      "glyph": "arrow",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "inferred",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 85.59,
+      "x2": 87.0,
+      "y2": 108.59,
+      "label_x": 87.75,
+      "label_y": 94.83
+    },
+    {
+      "id": "R04",
+      "from": "S2",
+      "to": "S3",
+      "predicate": "parallel_with",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "sequence",
+      "direction": "none",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 87.0,
+      "y1": 54.06,
+      "x2": 108.0,
+      "y2": 77.06,
+      "label_x": 86.01,
+      "label_y": 63.3
+    },
+    {
+      "id": "R05",
+      "from": "M1",
+      "to": "C1",
+      "predicate": "recycles_to",
+      "glyph": "loop",
+      "polarity": "neutral",
+      "effect": "recycling",
+      "direction": "backward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": true,
+      "kind": "feedback",
+      "gx": 180.0,
+      "x1": 140.0,
+      "y1": 112.86,
+      "x2": 143.49,
+      "y2": 49.8,
+      "label_x": 170.0,
+      "label_y": 77.06
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "step_next",
+      "effect": "sequence",
+      "glyph": "arrow",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "parallel_with",
+      "effect": "sequence",
+      "glyph": "line",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "recycles_to",
+      "effect": "recycling",
+      "glyph": "loop",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "entity_type",
+      "label": "step",
+      "glyph": "swatch",
+      "shape": "round"
+    },
+    {
+      "kind": "entity_type",
+      "label": "vessel",
+      "glyph": "swatch",
+      "shape": "round"
+    },
+    {
+      "kind": "entity_type",
+      "label": "material",
+      "glyph": "swatch",
+      "shape": "ellipse"
+    },
+    {
+      "kind": "zone",
+      "label": "Feed / source",
+      "glyph": "band",
+      "key": "feed"
+    },
+    {
+      "kind": "zone",
+      "label": "Reaction / process",
+      "glyph": "band",
+      "key": "reaction"
+    },
+    {
+      "kind": "zone",
+      "label": "Separation",
+      "glyph": "band",
+      "key": "separation"
+    },
+    {
+      "kind": "zone",
+      "label": "Collection / outlet",
+      "glyph": "band",
+      "key": "collection"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Example Figure A2",
+    "kind": "step_flow",
+    "caption": "示例图：批次处理步骤与回流（非官方案例）",
+    "panels": 1
+  }
+}

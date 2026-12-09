@@ -1,0 +1,24 @@
+{
+  "schema": "apparatus-edit-report/v1",
+  "source": "figure.svg",
+  "output": "figure_edited.svg",
+  "edits_requested": 1,
+  "edits_applied": 1,
+  "edits_rejected": [],
+  "records": [
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R05",
+      "status": "applied",
+      "value": "回流",
+      "changed_bytes": 20
+    }
+  ],
+  "source_sha256": "a4cb5144d28d43aafde3c459d1713b3b139457446e947dd868342a953c7db38f",
+  "output_sha256": "75bb87234dc255900c6990dc952b09313d0d7919b14f3e832bd43d57415e45d5",
+  "changed": true,
+  "bytes_before": 11158,
+  "bytes_after": 11182,
+  "provenance_attrs_kept": true,
+  "text_still_editable": true
+}

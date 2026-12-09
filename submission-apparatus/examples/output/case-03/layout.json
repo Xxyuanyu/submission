@@ -1,0 +1,267 @@
+{
+  "schema": "apparatus-layout/v1",
+  "case_id": "case-03",
+  "canvas": {
+    "width_mm": 190.0,
+    "height_mm": 137.12,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 26.0
+  },
+  "zones": [
+    {
+      "key": "Z1",
+      "label": "文献调研",
+      "order": 1,
+      "fill": "#F7F8FA",
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "Z2",
+      "label": "方法建立",
+      "order": 2,
+      "fill": "#F7F8FA",
+      "y": 45.53,
+      "h": 15.03
+    },
+    {
+      "key": "Z3",
+      "label": "样品测试",
+      "order": 3,
+      "fill": "#F7F8FA",
+      "y": 77.06,
+      "h": 15.03
+    },
+    {
+      "key": "Z4",
+      "label": "结果汇总",
+      "order": 4,
+      "fill": "#F7F8FA",
+      "y": 108.59,
+      "h": 15.03
+    }
+  ],
+  "bands": [
+    {
+      "key": "Z1",
+      "label": "文献调研",
+      "order": 1,
+      "fill": "#F7F8FA",
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "Z2",
+      "label": "方法建立",
+      "order": 2,
+      "fill": "#F7F8FA",
+      "y": 45.53,
+      "h": 15.03
+    },
+    {
+      "key": "Z3",
+      "label": "样品测试",
+      "order": 3,
+      "fill": "#F7F8FA",
+      "y": 77.06,
+      "h": 15.03
+    },
+    {
+      "key": "Z4",
+      "label": "结果汇总",
+      "order": 4,
+      "fill": "#F7F8FA",
+      "y": 108.59,
+      "h": 15.03
+    }
+  ],
+  "steps": [],
+  "topo_layers": 4,
+  "nodes": [
+    {
+      "id": "T1",
+      "label": "文献调研",
+      "type": "stage",
+      "zone": "Z1",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "band",
+      "layer": 3,
+      "x": 98.0,
+      "y": 14.0,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "文献调研"
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "方法建立",
+      "type": "stage",
+      "zone": "Z2",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "band",
+      "layer": 2,
+      "x": 98.0,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "方法建立"
+      ]
+    },
+    {
+      "id": "T3",
+      "label": "样品测试",
+      "type": "stage",
+      "zone": "Z3",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "band",
+      "layer": 1,
+      "x": 98.0,
+      "y": 77.06,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "样品测试"
+      ]
+    },
+    {
+      "id": "T4",
+      "label": "结果汇总",
+      "type": "stage",
+      "zone": "Z4",
+      "zone_inferred": false,
+      "step": null,
+      "aliases": [],
+      "shape": "band",
+      "layer": 0,
+      "x": 98.0,
+      "y": 108.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "结果汇总"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "T2",
+      "to": "T1",
+      "predicate": "depends_on",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 45.53,
+      "x2": 108.0,
+      "y2": 22.53,
+      "label_x": 101.0,
+      "label_y": 31.77
+    },
+    {
+      "id": "R02",
+      "from": "T3",
+      "to": "T2",
+      "predicate": "depends_on",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 77.06,
+      "x2": 108.0,
+      "y2": 54.06,
+      "label_x": 101.0,
+      "label_y": 63.3
+    },
+    {
+      "id": "R03",
+      "from": "T4",
+      "to": "T3",
+      "predicate": "depends_on",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "dependency",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 108.0,
+      "y1": 108.59,
+      "x2": 108.0,
+      "y2": 85.59,
+      "label_x": 101.0,
+      "label_y": 94.83
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "depends_on",
+      "effect": "dependency",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "entity_type",
+      "label": "stage",
+      "glyph": "swatch",
+      "shape": "band"
+    },
+    {
+      "kind": "zone",
+      "label": "文献调研",
+      "glyph": "band",
+      "key": "Z1"
+    },
+    {
+      "kind": "zone",
+      "label": "方法建立",
+      "glyph": "band",
+      "key": "Z2"
+    },
+    {
+      "kind": "zone",
+      "label": "样品测试",
+      "glyph": "band",
+      "key": "Z3"
+    },
+    {
+      "kind": "zone",
+      "label": "结果汇总",
+      "glyph": "band",
+      "key": "Z4"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Example Figure A3",
+    "kind": "technical_route",
+    "caption": "示例图：四阶段技术路线（非官方案例）",
+    "panels": 1
+  }
+}
