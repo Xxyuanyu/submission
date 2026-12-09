@@ -1,0 +1,25 @@
+{
+  "schema": "pathway-changelog/v1",
+  "case_id": "demo-pathway-03",
+  "version": "1.0",
+  "generated_by": "pathway-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "extract",
+    "layout",
+    "svg",
+    "edit",
+    "export",
+    "check"
+  ],
+  "extraction_mode": "auto",
+  "element_edits": [],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "confirm relation polarity where the source wording is neutral",
+    "confirm alias merges for entities with near-identical labels"
+  ],
+  "inputs_digest": {
+    "material.md": 266
+  }
+}

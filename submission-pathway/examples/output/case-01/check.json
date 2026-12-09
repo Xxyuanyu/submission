@@ -1,0 +1,185 @@
+{
+  "schema": "pathway-check/v1",
+  "verdict": "warn",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "52 editable <text> elements",
+      "text_nodes": 52
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "every node/edge group carries provenance attributes",
+      "nodes": 12,
+      "edges": 15
+    },
+    {
+      "gate": "G4_grounding",
+      "status": "pass",
+      "detail": "all 12 drawn labels occur verbatim in the source"
+    },
+    {
+      "gate": "G5_legend_consistency",
+      "status": "pass",
+      "detail": "legend keys match drawn relations and entity types",
+      "relations": [
+        "activates",
+        "binds",
+        "dephosphorylates",
+        "forms_complex_with",
+        "induces",
+        "inhibits",
+        "phosphorylates",
+        "recruits",
+        "translocates"
+      ],
+      "types": [
+        "enzyme",
+        "gene",
+        "ligand",
+        "protein",
+        "receptor",
+        "small_molecule"
+      ]
+    },
+    {
+      "gate": "G6_polarity_semantics",
+      "status": "pass",
+      "detail": "inhibition/activation glyphs match polarity"
+    },
+    {
+      "gate": "G7_geometry",
+      "status": "pass",
+      "detail": "12 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G8_export_pdf",
+      "status": "pass",
+      "detail": "PDF header/trailer valid; page size matches canvas",
+      "bytes": 24806,
+      "media_box_pt": [
+        0.0,
+        0.0,
+        566.9291338583,
+        1094.4566929134
+      ],
+      "expected_pt": [
+        566.93,
+        1094.46
+      ],
+      "font_type1": false,
+      "font_embedded": false,
+      "text_operators": false
+    },
+    {
+      "gate": "G9_export_png",
+      "status": "pass",
+      "detail": "PNG 2362x4560 at 300 dpi",
+      "width": 2362,
+      "height": 4560,
+      "dpi": 300,
+      "expected_width": 2362
+    },
+    {
+      "gate": "G10_source_preserving",
+      "status": "warn",
+      "detail": "no edit requested for this case"
+    },
+    {
+      "gate": "G11_color_contrast",
+      "status": "pass",
+      "detail": "label ink vs fill >= 4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches previous digests",
+      "previous": {
+        "figure.svg": "6e8367d49fc1965e6a5019b195ba5323080d932c8a1b300d8cf17bc5dc709d5e",
+        "figure.pdf": "54a4244051038a11afeb9aa865a76c312db57dd9b59633cb017a36423a04a03b",
+        "figure.png": "ac7078b50719eb7002b27df5b44be1ae1fd7b9a4dd073bb5e94d30ad11a56eb7"
+      },
+      "current": {
+        "figure.svg": "6e8367d49fc1965e6a5019b195ba5323080d932c8a1b300d8cf17bc5dc709d5e",
+        "figure.pdf": "54a4244051038a11afeb9aa865a76c312db57dd9b59633cb017a36423a04a03b",
+        "figure.png": "ac7078b50719eb7002b27df5b44be1ae1fd7b9a4dd073bb5e94d30ad11a56eb7"
+      }
+    },
+    {
+      "gate": "G13_compartment_layout",
+      "status": "pass",
+      "detail": "12 nodes in 4 ordered bands; receptor placement ok",
+      "bands": [
+        "extracellular",
+        "plasma_membrane",
+        "cytoplasm",
+        "nucleus"
+      ],
+      "compartment_inferred": [],
+      "inferred_count": 0
+    },
+    {
+      "gate": "G14_regulation_semantics",
+      "status": "pass",
+      "detail": "each effect has one glyph; polarity matches arrow style",
+      "effect_glyph": {
+        "binding": [
+          "line"
+        ],
+        "modification": [
+          "diamond"
+        ],
+        "association": [
+          "dashed"
+        ],
+        "activation": [
+          "arrow"
+        ],
+        "transport": [
+          "dashed"
+        ],
+        "inhibition": [
+          "tee"
+        ]
+      }
+    },
+    {
+      "gate": "G15_naming_convention",
+      "status": "pass",
+      "detail": "1 gene nodes italicised in source and export",
+      "genes": [
+        "FOS"
+      ],
+      "species": [
+        "human"
+      ]
+    },
+    {
+      "gate": "G16_feedback_evidence",
+      "status": "pass",
+      "detail": "all 15 edges carry evidence strength; 2 feedback edges surfaced",
+      "feedback": [
+        "R11",
+        "R12"
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 15,
+    "warn": 1,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "6e8367d49fc1965e6a5019b195ba5323080d932c8a1b300d8cf17bc5dc709d5e",
+    "figure.pdf": "54a4244051038a11afeb9aa865a76c312db57dd9b59633cb017a36423a04a03b",
+    "figure.png": "ac7078b50719eb7002b27df5b44be1ae1fd7b9a4dd073bb5e94d30ad11a56eb7"
+  }
+}

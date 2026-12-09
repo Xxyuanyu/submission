@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-pathway-02",
+  "task": "Build an editable p53-MDM2 feedback diagram and apply source-preserving edits: relabel p21 to a source verbatim term, correct an evidence strength, and toggle a gene style.",
+  "figure_id": "Figure 2",
+  "figure_kind": "biological_mechanism_pathway",
+  "caption": "p53-MDM2 negative feedback with DNA-damage input",
+  "species": "human",
+  "graph_file": "graph.json",
+  "material": "material.md",
+  "aliases": {"p53 gene": "TP53"},
+  "canvas": {"width_mm": 190.0, "margin_mm": 8.0},
+  "edits": [
+    {"op": "retitle", "text": "p53-MDM2 feedback (edited)"},
+    {"op": "set_evidence", "target": "edge-R01", "value": "indirect"},
+    {"op": "relabel_node", "target": "node-E06", "value": "p21 protein"}
+  ],
+  "output_contract": [
+    "editable_source", "export", "sources", "change_log",
+    "export_check", "check", "uncertainty", "status",
+    "entities", "relations", "aliases", "legend"
+  ]
+}

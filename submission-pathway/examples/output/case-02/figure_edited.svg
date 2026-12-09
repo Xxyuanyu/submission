@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="190.00mm" height="198.85mm" viewBox="0 0 190.00 198.85" data-schema="pathway-svg/v1" data-case="demo-pathway-02" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 5 L 5 0 L 10 5 L 5 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #16202A; }
+      .edge-label { font-size: 6.4px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .band-label { font-size: 7px; fill: #6B7480; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+      .gene { font-style: italic; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">p53-MDM2 feedback (edited)</text>
+  </g>
+  <g id="layer-bands" class="bands">
+    <g id="band-nucleus" class="band" data-compartment="nucleus" data-band-order="3">
+      <rect x="8.00" y="14.00" width="174.00" height="101.15" fill="#F6F0FB" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="band-label" x="9.50" y="18.20">Nucleus</text>
+    </g>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="E01" data-to="E02" data-predicate="induces" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="indirect">
+      <path class="edge-path" d="M 86.00 22.53 C 96.50 22.53, 96.50 35.53, 107.00 35.53" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="88.66" y="26.77" text-anchor="middle">induces</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="E02" data-to="E04" data-predicate="phosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct">
+      <path class="edge-path" d="M 107.00 44.06 C 107.00 44.06, 107.00 57.06, 107.00 57.06" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="100.00" y="48.30" text-anchor="middle">phosphorylates</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="E03" data-to="E04" data-predicate="expresses" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 129.67 22.53 C 118.33 22.53, 118.33 57.06, 107.00 57.06" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="111.34" y="37.53" text-anchor="middle">expresses</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="E04" data-to="E05" data-predicate="activates" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 107.00 65.59 C 96.50 65.59, 96.50 78.59, 86.00 78.59" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="89.50" y="69.83" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="E05" data-to="E06" data-predicate="expresses" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 86.00 87.12 C 96.50 87.12, 96.50 100.12, 107.00 100.12" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="89.50" y="91.36" text-anchor="middle">expresses</text>
+    </g>
+    <g id="edge-R06" class="edge" data-relation-id="R06" data-from="E04" data-to="E07" data-predicate="activates" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 107.00 65.59 C 117.50 65.59, 117.50 78.59, 128.00 78.59" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="110.50" y="69.83" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R07" class="edge" data-relation-id="R07" data-from="E07" data-to="E04" data-predicate="ubiquitinates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct" feedback="true">
+      <path class="edge-path" d="M 138.00 82.86 L 180.00 82.86 L 180.00 61.33 L 117.00 61.33" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="170.00" y="67.83" text-anchor="middle">ubiquitinates</text>
+    </g>
+    <g id="edge-R08" class="edge" data-relation-id="R08" data-from="E07" data-to="E04" data-predicate="degrades" data-effect="inhibition" data-polarity="negative" data-glyph="tee" data-evidence="direct" feedback="true">
+      <path class="edge-path" d="M 138.00 82.86 L 180.00 82.86 L 180.00 61.33 L 117.00 61.33" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 115.14 63.15 L 118.86 59.51" stroke="#B3261E" stroke-width="1.2"/>
+      <text class="edge-label" x="170.00" y="67.83" text-anchor="middle">degrades</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-E01" class="node" data-entity-id="E01" data-type="process" data-compartment="nucleus" data-compartment-source="declared" data-layer="0" data-species="human" data-aliases="" data-label="DNA damage">
+      <rect class="node-box" x="74.33" y="14.00" width="23.34" height="8.53" rx="4.0" fill="#FFF8E1" stroke="#F9A825"/>
+      <text class="node-label" text-anchor="middle"><tspan x="86.00" y="19.31">DNA damage</tspan></text>
+    </g>
+    <g id="node-E03" class="node" data-entity-id="E03" data-type="gene" data-compartment="nucleus" data-compartment-source="declared" data-layer="0" data-species="human" data-aliases="p53 gene" data-label="TP53">
+      <rect class="node-box" x="119.67" y="14.00" width="20.00" height="8.53" rx="4.0" fill="#EDE7F6" stroke="#5E35B1"/>
+      <text class="node-label gene" font-style="italic" text-anchor="middle"><tspan x="129.67" y="19.31">TP53</tspan></text>
+    </g>
+    <g id="node-E02" class="node" data-entity-id="E02" data-type="enzyme" data-compartment="nucleus" data-compartment-source="declared" data-layer="1" data-species="human" data-aliases="" data-label="ATM">
+      <rect class="node-box" x="97.00" y="35.53" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="107.00" y="40.84">ATM</tspan></text>
+    </g>
+    <g id="node-E04" class="node" data-entity-id="E04" data-type="protein" data-compartment="nucleus" data-compartment-source="declared" data-layer="2" data-species="human" data-aliases="" data-label="p53">
+      <rect class="node-box" x="97.00" y="57.06" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="107.00" y="62.37">p53</tspan></text>
+    </g>
+    <g id="node-E05" class="node" data-entity-id="E05" data-type="gene" data-compartment="nucleus" data-compartment-source="declared" data-layer="3" data-species="human" data-aliases="" data-label="CDKN1A">
+      <rect class="node-box" x="76.00" y="78.59" width="20.00" height="8.53" rx="4.0" fill="#EDE7F6" stroke="#5E35B1"/>
+      <text class="node-label gene" font-style="italic" text-anchor="middle"><tspan x="86.00" y="83.90">CDKN1A</tspan></text>
+    </g>
+    <g id="node-E07" class="node" data-entity-id="E07" data-type="enzyme" data-compartment="nucleus" data-compartment-source="declared" data-layer="3" data-species="human" data-aliases="" data-label="MDM2">
+      <rect class="node-box" x="118.00" y="78.59" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="128.00" y="83.90">MDM2</tspan></text>
+    </g>
+    <g id="node-E06" class="node" data-entity-id="E06" data-type="protein" data-compartment="nucleus" data-compartment-source="declared" data-layer="4" data-species="human" data-aliases="" data-label="p21 protein">
+      <rect class="node-box" x="97.00" y="100.12" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="107.00" y="103.57">p21</tspan><tspan x="107.00" y="107.29">protein</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="116.65">Legend</text>
+    <g data-legend-kind="relation" data-key="induces" data-effect="activation">
+      <path d="M 9.00 120.05 L 18.00 120.05" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="121.25">induces</text>
+    </g>
+    <g data-legend-kind="relation" data-key="phosphorylates" data-effect="modification">
+      <path d="M 9.00 126.25 L 18.00 126.25" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="legend-label" x="21.00" y="127.45">phosphorylates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="expresses" data-effect="activation">
+      <path d="M 9.00 132.45 L 18.00 132.45" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="133.65">expresses</text>
+    </g>
+    <g data-legend-kind="relation" data-key="activates" data-effect="activation">
+      <path d="M 9.00 138.65 L 18.00 138.65" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="139.85">activates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="ubiquitinates" data-effect="modification">
+      <path d="M 9.00 144.85 L 18.00 144.85" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="legend-label" x="21.00" y="146.05">ubiquitinates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="degrades" data-effect="inhibition">
+      <path d="M 9.00 151.05 L 18.00 151.05" stroke="#B3261E" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="152.25">degrades</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="process">
+      <rect x="9.00" y="154.85" width="7" height="4.8" rx="1.2" fill="#FFF8E1" stroke="#F9A825" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="158.45">process</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="gene">
+      <rect x="9.00" y="161.05" width="7" height="4.8" rx="1.2" fill="#EDE7F6" stroke="#5E35B1" stroke-width="0.8"/>
+      <text class="legend-label gene" x="19.00" y="164.65">gene</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="enzyme">
+      <rect x="9.00" y="167.25" width="7" height="4.8" rx="1.2" fill="#E0F7FA" stroke="#00838F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="170.85">enzyme</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="protein">
+      <rect x="9.00" y="173.45" width="7" height="4.8" rx="1.2" fill="#E3F2FD" stroke="#1565C0" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="177.05">protein</text>
+    </g>
+    <g data-legend-kind="compartment" data-key="nucleus">
+      <rect x="9.00" y="179.65" width="7" height="4.8" fill="#F6F0FB" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="183.25">Nucleus</text>
+    </g>
+  </g>
+</svg>

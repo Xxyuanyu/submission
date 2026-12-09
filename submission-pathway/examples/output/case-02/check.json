@@ -1,0 +1,172 @@
+{
+  "schema": "pathway-check/v1",
+  "verdict": "pass",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "29 editable <text> elements",
+      "text_nodes": 29
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "every node/edge group carries provenance attributes",
+      "nodes": 7,
+      "edges": 8
+    },
+    {
+      "gate": "G4_grounding",
+      "status": "pass",
+      "detail": "all 7 drawn labels occur verbatim in the source"
+    },
+    {
+      "gate": "G5_legend_consistency",
+      "status": "pass",
+      "detail": "legend keys match drawn relations and entity types",
+      "relations": [
+        "activates",
+        "degrades",
+        "expresses",
+        "induces",
+        "phosphorylates",
+        "ubiquitinates"
+      ],
+      "types": [
+        "enzyme",
+        "gene",
+        "process",
+        "protein"
+      ]
+    },
+    {
+      "gate": "G6_polarity_semantics",
+      "status": "pass",
+      "detail": "inhibition/activation glyphs match polarity"
+    },
+    {
+      "gate": "G7_geometry",
+      "status": "pass",
+      "detail": "7 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G8_export_pdf",
+      "status": "pass",
+      "detail": "PDF header/trailer valid; page size matches canvas",
+      "bytes": 21764,
+      "media_box_pt": [
+        0.0,
+        0.0,
+        538.5826771654,
+        563.6692913386
+      ],
+      "expected_pt": [
+        538.58,
+        563.67
+      ],
+      "font_type1": false,
+      "font_embedded": false,
+      "text_operators": false
+    },
+    {
+      "gate": "G9_export_png",
+      "status": "pass",
+      "detail": "PNG 2244x2348 at 300 dpi",
+      "width": 2244,
+      "height": 2348,
+      "dpi": 300,
+      "expected_width": 2244
+    },
+    {
+      "gate": "G10_source_preserving",
+      "status": "pass",
+      "detail": "edit applied in place without losing provenance",
+      "applied": 3,
+      "rejected": 0,
+      "changed_bytes": 32
+    },
+    {
+      "gate": "G11_color_contrast",
+      "status": "pass",
+      "detail": "label ink vs fill >= 4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches previous digests",
+      "previous": {
+        "figure.svg": "7c10129e034070528b186289fb2b2664431b10c461d7072e8c6328ffba1e41ba",
+        "figure.pdf": "e36da4113dce7382f897bd2646c776fa728da36f831b894d04c488ae66a3d8d9",
+        "figure.png": "ee43d84824241d6926e8885813a0be4c168e108d25dbef7d3584451801b9b9e0"
+      },
+      "current": {
+        "figure.svg": "7c10129e034070528b186289fb2b2664431b10c461d7072e8c6328ffba1e41ba",
+        "figure.pdf": "e36da4113dce7382f897bd2646c776fa728da36f831b894d04c488ae66a3d8d9",
+        "figure.png": "ee43d84824241d6926e8885813a0be4c168e108d25dbef7d3584451801b9b9e0"
+      }
+    },
+    {
+      "gate": "G13_compartment_layout",
+      "status": "pass",
+      "detail": "7 nodes in 1 ordered bands; receptor placement ok",
+      "bands": [
+        "nucleus"
+      ],
+      "compartment_inferred": [],
+      "inferred_count": 0
+    },
+    {
+      "gate": "G14_regulation_semantics",
+      "status": "pass",
+      "detail": "each effect has one glyph; polarity matches arrow style",
+      "effect_glyph": {
+        "activation": [
+          "arrow"
+        ],
+        "modification": [
+          "diamond"
+        ],
+        "inhibition": [
+          "tee"
+        ]
+      }
+    },
+    {
+      "gate": "G15_naming_convention",
+      "status": "pass",
+      "detail": "2 gene nodes italicised in source and export",
+      "genes": [
+        "TP53",
+        "CDKN1A"
+      ],
+      "species": [
+        "human"
+      ]
+    },
+    {
+      "gate": "G16_feedback_evidence",
+      "status": "pass",
+      "detail": "all 8 edges carry evidence strength; 2 feedback edges surfaced",
+      "feedback": [
+        "R07",
+        "R08"
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 16,
+    "warn": 0,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "7c10129e034070528b186289fb2b2664431b10c461d7072e8c6328ffba1e41ba",
+    "figure.pdf": "e36da4113dce7382f897bd2646c776fa728da36f831b894d04c488ae66a3d8d9",
+    "figure.png": "ee43d84824241d6926e8885813a0be4c168e108d25dbef7d3584451801b9b9e0"
+  }
+}

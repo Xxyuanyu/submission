@@ -1,0 +1,315 @@
+{
+  "schema": "pathway-ledger/v1",
+  "case_id": "demo-pathway-02",
+  "mode": "spec",
+  "entities": [
+    {
+      "id": "E01",
+      "label": "DNA damage",
+      "type": "process",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "DNA damage",
+        "char_span": [
+          0,
+          10
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E02",
+      "label": "ATM",
+      "type": "enzyme",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "ATM",
+        "char_span": [
+          280,
+          283
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E03",
+      "label": "TP53",
+      "type": "gene",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [
+        "p53 gene"
+      ],
+      "source": {
+        "quote": "TP53",
+        "char_span": [
+          66,
+          70
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E04",
+      "label": "p53",
+      "type": "protein",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "p53",
+        "char_span": [
+          34,
+          37
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E05",
+      "label": "CDKN1A",
+      "type": "gene",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "CDKN1A",
+        "char_span": [
+          104,
+          110
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E06",
+      "label": "p21",
+      "type": "protein",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "p21",
+        "char_span": [
+          120,
+          123
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E07",
+      "label": "MDM2",
+      "type": "enzyme",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "MDM2",
+        "char_span": [
+          179,
+          183
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "subject": "E01",
+      "object": "E02",
+      "predicate": "induces",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "DNA damage stabilises the protein p53",
+        "char_span": [
+          0,
+          37
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R02",
+      "subject": "E02",
+      "object": "E04",
+      "predicate": "phosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "ATM phosphorylates p53",
+        "char_span": [
+          280,
+          302
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R03",
+      "subject": "E03",
+      "object": "E04",
+      "predicate": "expresses",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "p53 is encoded by the gene TP53",
+        "char_span": [
+          39,
+          70
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R04",
+      "subject": "E04",
+      "object": "E05",
+      "predicate": "activates",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "p53 activates the gene CDKN1A",
+        "char_span": [
+          81,
+          110
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R05",
+      "subject": "E05",
+      "object": "E06",
+      "predicate": "expresses",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "the p21 protein accumulates in the nucleus",
+        "char_span": [
+          116,
+          158
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R06",
+      "subject": "E04",
+      "object": "E07",
+      "predicate": "activates",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "p53 also activates MDM2",
+        "char_span": [
+          160,
+          183
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R07",
+      "subject": "E07",
+      "object": "E04",
+      "predicate": "ubiquitinates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": true,
+      "evidence": {
+        "quote": "MDM2 ubiquitinates p53",
+        "char_span": [
+          185,
+          207
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R08",
+      "subject": "E07",
+      "object": "E04",
+      "predicate": "degrades",
+      "direction": "forward",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": true,
+      "evidence": {
+        "quote": "this ubiquitination degrades p53",
+        "char_span": [
+          212,
+          244
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "aliases": [
+    {
+      "entity": "E03",
+      "alias": "p53 gene",
+      "in_source": false
+    }
+  ],
+  "notes": [
+    {
+      "kind": "entity_ungrounded",
+      "id": "E08",
+      "label": "UB",
+      "detail": "label does not occur in the source text"
+    }
+  ],
+  "counts": {
+    "entities": 7,
+    "relations": 8,
+    "isolated": 0,
+    "grounded_relations": 8,
+    "modifications": 2,
+    "transport": 0,
+    "inhibitions": 1
+  }
+}

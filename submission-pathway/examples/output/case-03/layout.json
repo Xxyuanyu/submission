@@ -1,0 +1,509 @@
+{
+  "schema": "pathway-layout/v1",
+  "case_id": "demo-pathway-03",
+  "canvas": {
+    "width_mm": 190.0,
+    "height_mm": 234.77,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 24.0
+  },
+  "bands": [
+    {
+      "key": "extracellular",
+      "label": "Extracellular",
+      "fill": "#F4F9F4",
+      "order": 0,
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "cytoplasm",
+      "label": "Cytoplasm",
+      "fill": "#F2F7FD",
+      "order": 2,
+      "y": 45.53,
+      "h": 122.68
+    },
+    {
+      "key": "nucleus",
+      "label": "Nucleus",
+      "fill": "#F6F0FB",
+      "order": 3,
+      "y": 184.71,
+      "h": 36.56
+    }
+  ],
+  "topo_layers": 7,
+  "nodes": [
+    {
+      "id": "E10",
+      "label": "Wnt",
+      "type": "protein",
+      "compartment": "extracellular",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 1,
+      "band": "extracellular",
+      "x": 97.0,
+      "y": 14.0,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "Wnt"
+      ]
+    },
+    {
+      "id": "E01",
+      "label": "Wnt 配体",
+      "type": "entity",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 0,
+      "band": "cytoplasm",
+      "x": 76.0,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "Wnt 配体"
+      ]
+    },
+    {
+      "id": "E08",
+      "label": "Axin",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 0,
+      "band": "cytoplasm",
+      "x": 118.0,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "Axin"
+      ]
+    },
+    {
+      "id": "E02",
+      "label": "Frizzled 受体",
+      "type": "entity",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 1,
+      "band": "cytoplasm",
+      "x": 95.64,
+      "y": 67.06,
+      "w": 22.71,
+      "h": 8.53,
+      "lines": [
+        "Frizzled 受体"
+      ]
+    },
+    {
+      "id": "E04",
+      "label": "GSK3B",
+      "type": "gene",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": true,
+      "shape": "round",
+      "layer": 3,
+      "band": "cytoplasm",
+      "x": 97.0,
+      "y": 88.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "GSK3B"
+      ]
+    },
+    {
+      "id": "E05",
+      "label": "β-catenin",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 4,
+      "band": "cytoplasm",
+      "x": 97.0,
+      "y": 110.12,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "β-catenin"
+      ]
+    },
+    {
+      "id": "E06",
+      "label": "MYC 基因",
+      "type": "entity",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 5,
+      "band": "cytoplasm",
+      "x": 97.0,
+      "y": 131.65,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "MYC 基因"
+      ]
+    },
+    {
+      "id": "E07",
+      "label": "细胞增殖",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 6,
+      "band": "cytoplasm",
+      "x": 97.0,
+      "y": 153.18,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "细胞增殖"
+      ]
+    },
+    {
+      "id": "E09",
+      "label": "DKK1",
+      "type": "gene",
+      "compartment": "nucleus",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": true,
+      "shape": "round",
+      "layer": 0,
+      "band": "nucleus",
+      "x": 97.0,
+      "y": 184.71,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "DKK1"
+      ]
+    },
+    {
+      "id": "E03",
+      "label": "DVL",
+      "type": "gene",
+      "compartment": "nucleus",
+      "compartment_inferred": true,
+      "species": "human",
+      "aliases": [],
+      "italic": true,
+      "shape": "round",
+      "layer": 2,
+      "band": "nucleus",
+      "x": 97.0,
+      "y": 206.24,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "DVL"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "E01",
+      "to": "E02",
+      "predicate": "binds",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "direction": "bidirectional",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 86.0,
+      "y1": 54.06,
+      "x2": 107.0,
+      "y2": 67.06,
+      "label_x": 88.82,
+      "label_y": 58.3
+    },
+    {
+      "id": "R02",
+      "from": "E02",
+      "to": "E03",
+      "predicate": "recruits",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "association",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 75.59,
+      "x2": 107.0,
+      "y2": 206.24,
+      "label_x": 99.32,
+      "label_y": 138.65
+    },
+    {
+      "id": "R03",
+      "from": "E03",
+      "to": "E04",
+      "predicate": "inhibits",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 206.24,
+      "x2": 107.0,
+      "y2": 97.12,
+      "label_x": 100.0,
+      "label_y": 149.42
+    },
+    {
+      "id": "R04",
+      "from": "E04",
+      "to": "E05",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 97.12,
+      "x2": 107.0,
+      "y2": 110.12,
+      "label_x": 100.0,
+      "label_y": 101.36
+    },
+    {
+      "id": "R05",
+      "from": "E05",
+      "to": "E06",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 118.65,
+      "x2": 107.0,
+      "y2": 131.65,
+      "label_x": 100.0,
+      "label_y": 122.89
+    },
+    {
+      "id": "R06",
+      "from": "E06",
+      "to": "E07",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 140.18,
+      "x2": 107.0,
+      "y2": 153.18,
+      "label_x": 100.0,
+      "label_y": 144.42
+    },
+    {
+      "id": "R07",
+      "from": "E04",
+      "to": "E05",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 97.12,
+      "x2": 107.0,
+      "y2": 110.12,
+      "label_x": 100.0,
+      "label_y": 101.36
+    },
+    {
+      "id": "R08",
+      "from": "E08",
+      "to": "E04",
+      "predicate": "binds",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "direction": "bidirectional",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 128.0,
+      "y1": 54.06,
+      "x2": 107.0,
+      "y2": 88.59,
+      "label_x": 110.5,
+      "label_y": 69.06
+    },
+    {
+      "id": "R09",
+      "from": "E09",
+      "to": "E10",
+      "predicate": "inhibits",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 184.71,
+      "x2": 107.0,
+      "y2": 22.53,
+      "label_x": 100.0,
+      "label_y": 101.36
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "binds",
+      "effect": "binding",
+      "glyph": "line",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "recruits",
+      "effect": "association",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "inhibits",
+      "effect": "inhibition",
+      "glyph": "tee",
+      "polarity": "negative"
+    },
+    {
+      "kind": "relation",
+      "label": "phosphorylates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "entity_type",
+      "label": "protein",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "entity",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "gene",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": true
+    },
+    {
+      "kind": "compartment",
+      "label": "Extracellular",
+      "glyph": "band",
+      "key": "extracellular"
+    },
+    {
+      "kind": "compartment",
+      "label": "Cytoplasm",
+      "glyph": "band",
+      "key": "cytoplasm"
+    },
+    {
+      "kind": "compartment",
+      "label": "Nucleus",
+      "glyph": "band",
+      "key": "nucleus"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Figure 3",
+    "kind": "biological_mechanism_pathway",
+    "caption": "Wnt–β-catenin 通路（中文材料自动抽取）",
+    "panels": 1
+  }
+}

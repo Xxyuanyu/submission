@@ -1,0 +1,419 @@
+{
+  "schema": "pathway-layout/v1",
+  "case_id": "demo-pathway-02",
+  "canvas": {
+    "width_mm": 190.0,
+    "height_mm": 128.65,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 24.0
+  },
+  "bands": [
+    {
+      "key": "nucleus",
+      "label": "Nucleus",
+      "fill": "#F6F0FB",
+      "order": 3,
+      "y": 14.0,
+      "h": 101.15
+    }
+  ],
+  "topo_layers": 5,
+  "nodes": [
+    {
+      "id": "E01",
+      "label": "DNA damage",
+      "type": "process",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 0,
+      "band": "nucleus",
+      "x": 74.33,
+      "y": 14.0,
+      "w": 23.34,
+      "h": 8.53,
+      "lines": [
+        "DNA damage"
+      ]
+    },
+    {
+      "id": "E03",
+      "label": "TP53",
+      "type": "gene",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [
+        "p53 gene"
+      ],
+      "italic": true,
+      "shape": "round",
+      "layer": 0,
+      "band": "nucleus",
+      "x": 119.67,
+      "y": 14.0,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "TP53"
+      ]
+    },
+    {
+      "id": "E02",
+      "label": "ATM",
+      "type": "enzyme",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 1,
+      "band": "nucleus",
+      "x": 97.0,
+      "y": 35.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "ATM"
+      ]
+    },
+    {
+      "id": "E04",
+      "label": "p53",
+      "type": "protein",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 2,
+      "band": "nucleus",
+      "x": 97.0,
+      "y": 57.06,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "p53"
+      ]
+    },
+    {
+      "id": "E05",
+      "label": "CDKN1A",
+      "type": "gene",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": true,
+      "shape": "round",
+      "layer": 3,
+      "band": "nucleus",
+      "x": 76.0,
+      "y": 78.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "CDKN1A"
+      ]
+    },
+    {
+      "id": "E07",
+      "label": "MDM2",
+      "type": "enzyme",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 3,
+      "band": "nucleus",
+      "x": 118.0,
+      "y": 78.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "MDM2"
+      ]
+    },
+    {
+      "id": "E06",
+      "label": "p21",
+      "type": "protein",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 4,
+      "band": "nucleus",
+      "x": 97.0,
+      "y": 100.12,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "p21"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "E01",
+      "to": "E02",
+      "predicate": "induces",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 86.0,
+      "y1": 22.53,
+      "x2": 107.0,
+      "y2": 35.53,
+      "label_x": 88.66,
+      "label_y": 26.77
+    },
+    {
+      "id": "R02",
+      "from": "E02",
+      "to": "E04",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 44.06,
+      "x2": 107.0,
+      "y2": 57.06,
+      "label_x": 100.0,
+      "label_y": 48.3
+    },
+    {
+      "id": "R03",
+      "from": "E03",
+      "to": "E04",
+      "predicate": "expresses",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 129.67,
+      "y1": 22.53,
+      "x2": 107.0,
+      "y2": 57.06,
+      "label_x": 111.34,
+      "label_y": 37.53
+    },
+    {
+      "id": "R04",
+      "from": "E04",
+      "to": "E05",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 65.59,
+      "x2": 86.0,
+      "y2": 78.59,
+      "label_x": 89.5,
+      "label_y": 69.83
+    },
+    {
+      "id": "R05",
+      "from": "E05",
+      "to": "E06",
+      "predicate": "expresses",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 86.0,
+      "y1": 87.12,
+      "x2": 107.0,
+      "y2": 100.12,
+      "label_x": 89.5,
+      "label_y": 91.36
+    },
+    {
+      "id": "R06",
+      "from": "E04",
+      "to": "E07",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 107.0,
+      "y1": 65.59,
+      "x2": 128.0,
+      "y2": 78.59,
+      "label_x": 110.5,
+      "label_y": 69.83
+    },
+    {
+      "id": "R07",
+      "from": "E07",
+      "to": "E04",
+      "predicate": "ubiquitinates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": true,
+      "kind": "feedback",
+      "x1": 138.0,
+      "y1": 82.86,
+      "x2": 117.0,
+      "y2": 61.33,
+      "gx": 180.0,
+      "label_x": 170.0,
+      "label_y": 67.83
+    },
+    {
+      "id": "R08",
+      "from": "E07",
+      "to": "E04",
+      "predicate": "degrades",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": true,
+      "kind": "feedback",
+      "x1": 138.0,
+      "y1": 82.86,
+      "x2": 117.0,
+      "y2": 61.33,
+      "gx": 180.0,
+      "label_x": 170.0,
+      "label_y": 67.83
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "induces",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "relation",
+      "label": "phosphorylates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "expresses",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "relation",
+      "label": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "relation",
+      "label": "ubiquitinates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "degrades",
+      "effect": "inhibition",
+      "glyph": "tee",
+      "polarity": "negative"
+    },
+    {
+      "kind": "entity_type",
+      "label": "process",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "gene",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": true
+    },
+    {
+      "kind": "entity_type",
+      "label": "enzyme",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "protein",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "compartment",
+      "label": "Nucleus",
+      "glyph": "band",
+      "key": "nucleus"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Figure 2",
+    "kind": "biological_mechanism_pathway",
+    "caption": "p53-MDM2 negative feedback with DNA-damage input",
+    "panels": 1
+  }
+}

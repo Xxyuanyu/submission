@@ -1,0 +1,304 @@
+{
+  "schema": "pathway-sources/v1",
+  "case_id": "demo-pathway-03",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "E01",
+      "label": "Wnt 配体",
+      "type": "entity",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "Wnt 配体",
+      "char_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E02",
+      "label": "Frizzled 受体",
+      "type": "entity",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "Frizzled 受体",
+      "char_span": [
+        12,
+        23
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E03",
+      "label": "DVL",
+      "type": "gene",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "DVL",
+      "char_span": [
+        38,
+        41
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E04",
+      "label": "GSK3B",
+      "type": "gene",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "quote": "GSK3B",
+      "char_span": [
+        49,
+        54
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E05",
+      "label": "β-catenin",
+      "type": "protein",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "β-catenin",
+      "char_span": [
+        65,
+        74
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E06",
+      "label": "MYC 基因",
+      "type": "entity",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "MYC 基因",
+      "char_span": [
+        134,
+        140
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E07",
+      "label": "细胞增殖",
+      "type": "protein",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "细胞增殖",
+      "char_span": [
+        149,
+        153
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E08",
+      "label": "Axin",
+      "type": "protein",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "Axin",
+      "char_span": [
+        155,
+        159
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E09",
+      "label": "DKK1",
+      "type": "gene",
+      "compartment": "",
+      "compartment_inferred": true,
+      "species": "human",
+      "quote": "DKK1",
+      "char_span": [
+        205,
+        209
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E10",
+      "label": "Wnt",
+      "type": "protein",
+      "compartment": "extracellular",
+      "compartment_inferred": false,
+      "species": "human",
+      "quote": "Wnt",
+      "char_span": [
+        0,
+        3
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "binds",
+      "effect": "binding",
+      "glyph": "line",
+      "subject": "E01",
+      "object": "E02",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "Wnt 配体在胞外结合 Frizzled 受体。",
+      "char_span": [
+        0,
+        24
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "recruits",
+      "effect": "association",
+      "glyph": "dashed",
+      "subject": "E02",
+      "object": "E03",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "Frizzled 受体募集 DVL。",
+      "char_span": [
+        24,
+        42
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "inhibits",
+      "effect": "inhibition",
+      "glyph": "tee",
+      "subject": "E03",
+      "object": "E04",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "DVL 抑制 GSK3B。",
+      "char_span": [
+        42,
+        55
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R04",
+      "predicate": "phosphorylates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "subject": "E04",
+      "object": "E05",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "GSK3B 磷酸化 β-catenin。",
+      "char_span": [
+        55,
+        75
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R05",
+      "predicate": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "subject": "E05",
+      "object": "E06",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "在核内 β-catenin 激活 MYC 基因。",
+      "char_span": [
+        117,
+        141
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R06",
+      "predicate": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "subject": "E06",
+      "object": "E07",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "MYC 基因促进细胞增殖。",
+      "char_span": [
+        141,
+        154
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R07",
+      "predicate": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "subject": "E04",
+      "object": "E05",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "Axin 结合 GSK3B 并促进 β-catenin 降解。",
+      "char_span": [
+        155,
+        186
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R08",
+      "predicate": "binds",
+      "effect": "binding",
+      "glyph": "line",
+      "subject": "E08",
+      "object": "E04",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "Axin 结合 GSK3B 并促进 β-catenin 降解。",
+      "char_span": [
+        155,
+        186
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R09",
+      "predicate": "inhibits",
+      "effect": "inhibition",
+      "glyph": "tee",
+      "subject": "E09",
+      "object": "E10",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "quote": "DKK1 在胞外抑制 Wnt 与 Frizzled 的结合。",
+      "char_span": [
+        205,
+        235
+      ],
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "entities": 10,
+    "relations": 9,
+    "aliases": 0
+  }
+}

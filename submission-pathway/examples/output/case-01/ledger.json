@@ -1,0 +1,553 @@
+{
+  "schema": "pathway-ledger/v1",
+  "case_id": "demo-pathway-01",
+  "mode": "spec",
+  "entities": [
+    {
+      "id": "E01",
+      "label": "EGF",
+      "type": "ligand",
+      "compartment": "extracellular",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "EGF",
+        "char_span": [
+          0,
+          3
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E02",
+      "label": "EGFR",
+      "type": "receptor",
+      "compartment": "plasma_membrane",
+      "species": "human",
+      "aliases": [
+        "ErbB1"
+      ],
+      "source": {
+        "quote": "EGFR",
+        "char_span": [
+          10,
+          14
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E03",
+      "label": "GRB2",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "GRB2",
+        "char_span": [
+          59,
+          63
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E04",
+      "label": "SOS",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [
+        "Son of sevenless"
+      ],
+      "source": {
+        "quote": "SOS",
+        "char_span": [
+          77,
+          80
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E05",
+      "label": "RAS",
+      "type": "protein",
+      "compartment": "plasma_membrane",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "RAS",
+        "char_span": [
+          96,
+          99
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E06",
+      "label": "RAF1",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "RAF1",
+        "char_span": [
+          131,
+          135
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E07",
+      "label": "MEK1",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "MEK1",
+        "char_span": [
+          179,
+          183
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E08",
+      "label": "ERK2",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "ERK2",
+        "char_span": [
+          205,
+          209
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E09",
+      "label": "ELK1",
+      "type": "protein",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "ELK1",
+        "char_span": [
+          300,
+          304
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E10",
+      "label": "FOS",
+      "type": "gene",
+      "compartment": "nucleus",
+      "species": "human",
+      "aliases": [
+        "c-Fos"
+      ],
+      "source": {
+        "quote": "FOS",
+        "char_span": [
+          346,
+          349
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E11",
+      "label": "PTEN",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "PTEN",
+        "char_span": [
+          795,
+          799
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "E12",
+      "label": "PIP3",
+      "type": "small_molecule",
+      "compartment": "plasma_membrane",
+      "species": "human",
+      "aliases": [],
+      "source": {
+        "quote": "PIP3",
+        "char_span": [
+          817,
+          821
+        ]
+      },
+      "status": "grounded"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R01",
+      "subject": "E01",
+      "object": "E02",
+      "predicate": "binds",
+      "direction": "bidirectional",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "EGF binds EGFR at the plasma membrane",
+        "char_span": [
+          0,
+          37
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R02",
+      "subject": "E02",
+      "object": "E03",
+      "predicate": "phosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "EGFR phosphorylates GRB2",
+        "char_span": [
+          39,
+          63
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R03",
+      "subject": "E02",
+      "object": "E04",
+      "predicate": "recruits",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "association",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "recruits SOS",
+        "char_span": [
+          68,
+          80
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R04",
+      "subject": "E04",
+      "object": "E05",
+      "predicate": "activates",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "SOS activates RAS",
+        "char_span": [
+          82,
+          99
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R05",
+      "subject": "E05",
+      "object": "E06",
+      "predicate": "activates",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "RAS activates RAF1",
+        "char_span": [
+          117,
+          135
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R06",
+      "subject": "E06",
+      "object": "E07",
+      "predicate": "phosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "RAF1 phosphorylates MEK1",
+        "char_span": [
+          159,
+          183
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R07",
+      "subject": "E07",
+      "object": "E08",
+      "predicate": "phosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "MEK1 phosphorylates ERK2",
+        "char_span": [
+          185,
+          209
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R08",
+      "subject": "E08",
+      "object": "E09",
+      "predicate": "translocates",
+      "direction": "forward",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "transport",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "ERK2 translocates to the nucleus",
+        "char_span": [
+          211,
+          243
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R09",
+      "subject": "E08",
+      "object": "E09",
+      "predicate": "activates",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "ERK2 activates the transcription factor ELK1",
+        "char_span": [
+          260,
+          304
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R10",
+      "subject": "E09",
+      "object": "E10",
+      "predicate": "induces",
+      "direction": "forward",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "ELK1 induces the expression of the gene FOS",
+        "char_span": [
+          306,
+          349
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R11",
+      "subject": "E08",
+      "object": "E06",
+      "predicate": "phosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "inhibitory site",
+      "feedback": true,
+      "evidence": {
+        "quote": "ERK2 phosphorylates RAF1",
+        "char_span": [
+          602,
+          626
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R12",
+      "subject": "E08",
+      "object": "E06",
+      "predicate": "inhibits",
+      "direction": "forward",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "evidence_strength": "inferred",
+      "condition": "",
+      "feedback": true,
+      "evidence": {
+        "quote": "this phosphorylation inhibits RAF1",
+        "char_span": [
+          654,
+          688
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R13",
+      "subject": "E02",
+      "object": "E03",
+      "predicate": "forms_complex_with",
+      "direction": "bidirectional",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "EGFR forms a complex with GRB2",
+        "char_span": [
+          391,
+          421
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R14",
+      "subject": "E11",
+      "object": "E12",
+      "predicate": "dephosphorylates",
+      "direction": "forward",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "evidence_strength": "direct",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "PTEN dephosphorylates PIP3",
+        "char_span": [
+          795,
+          821
+        ]
+      },
+      "status": "grounded"
+    },
+    {
+      "id": "R15",
+      "subject": "E11",
+      "object": "E12",
+      "predicate": "inhibits",
+      "direction": "forward",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "evidence_strength": "indirect",
+      "condition": "",
+      "feedback": false,
+      "evidence": {
+        "quote": "PTEN ... inhibits the survival branch",
+        "char_span": null
+      },
+      "status": "partial"
+    }
+  ],
+  "aliases": [
+    {
+      "entity": "E02",
+      "alias": "ErbB1",
+      "in_source": false
+    },
+    {
+      "entity": "E04",
+      "alias": "Son of sevenless",
+      "in_source": true
+    },
+    {
+      "entity": "E10",
+      "alias": "c-Fos",
+      "in_source": true
+    }
+  ],
+  "notes": [
+    {
+      "kind": "evidence_not_in_source",
+      "id": "R15",
+      "quote": "PTEN ... inhibits the survival branch",
+      "detail": "declared evidence quote absent from source"
+    }
+  ],
+  "counts": {
+    "entities": 12,
+    "relations": 15,
+    "isolated": 0,
+    "grounded_relations": 14,
+    "modifications": 5,
+    "transport": 1,
+    "inhibitions": 2
+  }
+}

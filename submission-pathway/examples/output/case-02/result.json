@@ -1,0 +1,257 @@
+{
+  "case_id": "demo-pathway-02",
+  "status": "complete",
+  "status_reason": "all 16 gates pass",
+  "figure": {
+    "id": "Figure 2",
+    "kind": "biological_mechanism_pathway",
+    "canvas_mm": [
+      190.0,
+      198.85
+    ],
+    "topo_layers": 5,
+    "compartment_bands": 1,
+    "nodes": 7,
+    "edges": 8,
+    "legend_items": 11
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status",
+    "entities": "ledger.json#entities",
+    "relations": "ledger.json#relations",
+    "aliases": "sources.json",
+    "legend": "layout.json#legend"
+  },
+  "output_contract_map": [
+    {
+      "field": "editable_source",
+      "artifact": "figure.svg",
+      "from": "layered SVG with data-* provenance",
+      "status": "mapped"
+    },
+    {
+      "field": "export",
+      "artifact": "figure.pdf",
+      "from": "vector PDF; preview in figure.png",
+      "status": "mapped"
+    },
+    {
+      "field": "sources",
+      "artifact": "sources.json",
+      "from": "per-element source quotes and char spans",
+      "status": "mapped"
+    },
+    {
+      "field": "change_log",
+      "artifact": "change_log.json",
+      "from": "version, element-level edits, confirmations",
+      "status": "mapped"
+    },
+    {
+      "field": "export_check",
+      "artifact": "export_report.json",
+      "from": "backend, size, font embedding, DPI",
+      "status": "mapped"
+    },
+    {
+      "field": "check",
+      "artifact": "check.json",
+      "from": "12 gates with pass/warn/fail",
+      "status": "mapped"
+    },
+    {
+      "field": "uncertainty",
+      "artifact": "result.json#uncertainty",
+      "from": "explicit unresolved items",
+      "status": "mapped"
+    },
+    {
+      "field": "status",
+      "artifact": "result.json#status",
+      "from": "complete | partial | failed",
+      "status": "mapped"
+    },
+    {
+      "field": "entities",
+      "artifact": "ledger.json#entities",
+      "from": "grounded entity list",
+      "status": "mapped"
+    },
+    {
+      "field": "relations",
+      "artifact": "ledger.json#relations",
+      "from": "grounded relation list",
+      "status": "mapped"
+    },
+    {
+      "field": "aliases",
+      "artifact": "sources.json",
+      "from": "synonym / former-name merges with evidence",
+      "status": "mapped"
+    },
+    {
+      "field": "legend",
+      "artifact": "layout.json#legend",
+      "from": "legend keys tied to drawn relations",
+      "status": "mapped"
+    }
+  ],
+  "artifacts": {
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 1011
+    },
+    "check.json": {
+      "path": "check.json",
+      "bytes": 4378
+    },
+    "edit_report.json": {
+      "path": "edit_report.json",
+      "bytes": 933
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 537
+    },
+    "figure.pdf": {
+      "path": "figure.pdf",
+      "bytes": 21764
+    },
+    "figure.png": {
+      "path": "figure.png",
+      "bytes": 122670
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 11824
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 11856
+    },
+    "layout.json": {
+      "path": "layout.json",
+      "bytes": 8683
+    },
+    "ledger.json": {
+      "path": "ledger.json",
+      "bytes": 6521
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "bytes": 5276
+    }
+  },
+  "counts": {
+    "entities": 7,
+    "relations": 8,
+    "grounded_relations": 8,
+    "relation_types": 6,
+    "entity_types": 4,
+    "compartments": 1,
+    "modifications": 2,
+    "inhibitions": 1,
+    "transport": 0,
+    "feedback_edges": 2,
+    "aliases": 1,
+    "gates_pass": 16,
+    "gates_warn": 0,
+    "gates_fail": 0,
+    "edits_applied": 3
+  },
+  "verification": {
+    "verdict": "pass",
+    "gates": [
+      {
+        "gate": "G1_svg_parse",
+        "status": "pass"
+      },
+      {
+        "gate": "G2_text_editable",
+        "status": "pass"
+      },
+      {
+        "gate": "G3_provenance_attrs",
+        "status": "pass"
+      },
+      {
+        "gate": "G4_grounding",
+        "status": "pass"
+      },
+      {
+        "gate": "G5_legend_consistency",
+        "status": "pass"
+      },
+      {
+        "gate": "G6_polarity_semantics",
+        "status": "pass"
+      },
+      {
+        "gate": "G7_geometry",
+        "status": "pass"
+      },
+      {
+        "gate": "G8_export_pdf",
+        "status": "pass"
+      },
+      {
+        "gate": "G9_export_png",
+        "status": "pass"
+      },
+      {
+        "gate": "G10_source_preserving",
+        "status": "pass"
+      },
+      {
+        "gate": "G11_color_contrast",
+        "status": "pass"
+      },
+      {
+        "gate": "G12_determinism",
+        "status": "pass"
+      },
+      {
+        "gate": "G13_compartment_layout",
+        "status": "pass"
+      },
+      {
+        "gate": "G14_regulation_semantics",
+        "status": "pass"
+      },
+      {
+        "gate": "G15_naming_convention",
+        "status": "pass"
+      },
+      {
+        "gate": "G16_feedback_evidence",
+        "status": "pass"
+      }
+    ]
+  },
+  "sources": {
+    "entities": 7,
+    "relations": 8,
+    "aliases": 1
+  },
+  "uncertainty": [
+    {
+      "kind": "entity_ungrounded",
+      "detail": {
+        "kind": "entity_ungrounded",
+        "id": "E08",
+        "label": "UB",
+        "detail": "label does not occur in the source text"
+      },
+      "action": "excluded from the figure; review if required"
+    }
+  ],
+  "unmapped_contract_fields": [],
+  "produced_by": "pathway-editor skill"
+}

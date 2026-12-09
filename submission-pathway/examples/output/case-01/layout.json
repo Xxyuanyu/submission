@@ -1,0 +1,740 @@
+{
+  "schema": "pathway-layout/v1",
+  "case_id": "demo-pathway-01",
+  "canvas": {
+    "width_mm": 200.0,
+    "height_mm": 266.3,
+    "margin_mm": 8.0
+  },
+  "tokens": {
+    "label_pt": 8.0,
+    "pad_x_mm": 3.2,
+    "pad_y_mm": 2.4,
+    "band_label_w": 24.0
+  },
+  "bands": [
+    {
+      "key": "extracellular",
+      "label": "Extracellular",
+      "fill": "#F4F9F4",
+      "order": 0,
+      "y": 14.0,
+      "h": 15.03
+    },
+    {
+      "key": "plasma_membrane",
+      "label": "Plasma membrane",
+      "fill": "#FDECEF",
+      "order": 1,
+      "y": 45.53,
+      "h": 36.56
+    },
+    {
+      "key": "cytoplasm",
+      "label": "Cytoplasm",
+      "fill": "#F2F7FD",
+      "order": 2,
+      "y": 98.59,
+      "h": 101.15
+    },
+    {
+      "key": "nucleus",
+      "label": "Nucleus",
+      "fill": "#F6F0FB",
+      "order": 3,
+      "y": 216.24,
+      "h": 36.56
+    }
+  ],
+  "topo_layers": 9,
+  "nodes": [
+    {
+      "id": "E01",
+      "label": "EGF",
+      "type": "ligand",
+      "compartment": "extracellular",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "ellipse",
+      "layer": 0,
+      "band": "extracellular",
+      "x": 102.0,
+      "y": 14.0,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "EGF"
+      ]
+    },
+    {
+      "id": "E02",
+      "label": "EGFR",
+      "type": "receptor",
+      "compartment": "plasma_membrane",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [
+        "ErbB1"
+      ],
+      "italic": false,
+      "shape": "round",
+      "layer": 1,
+      "band": "plasma_membrane",
+      "x": 81.0,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "EGFR"
+      ]
+    },
+    {
+      "id": "E12",
+      "label": "PIP3",
+      "type": "small_molecule",
+      "compartment": "plasma_membrane",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "ellipse",
+      "layer": 1,
+      "band": "plasma_membrane",
+      "x": 123.0,
+      "y": 45.53,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "PIP3"
+      ]
+    },
+    {
+      "id": "E05",
+      "label": "RAS",
+      "type": "protein",
+      "compartment": "plasma_membrane",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 3,
+      "band": "plasma_membrane",
+      "x": 102.0,
+      "y": 67.06,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "RAS"
+      ]
+    },
+    {
+      "id": "E11",
+      "label": "PTEN",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 0,
+      "band": "cytoplasm",
+      "x": 102.0,
+      "y": 98.59,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "PTEN"
+      ]
+    },
+    {
+      "id": "E03",
+      "label": "GRB2",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 2,
+      "band": "cytoplasm",
+      "x": 81.0,
+      "y": 120.12,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "GRB2"
+      ]
+    },
+    {
+      "id": "E04",
+      "label": "SOS",
+      "type": "protein",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [
+        "Son of sevenless"
+      ],
+      "italic": false,
+      "shape": "round",
+      "layer": 2,
+      "band": "cytoplasm",
+      "x": 123.0,
+      "y": 120.12,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "SOS"
+      ]
+    },
+    {
+      "id": "E06",
+      "label": "RAF1",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 4,
+      "band": "cytoplasm",
+      "x": 102.0,
+      "y": 141.65,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "RAF1"
+      ]
+    },
+    {
+      "id": "E07",
+      "label": "MEK1",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 5,
+      "band": "cytoplasm",
+      "x": 102.0,
+      "y": 163.18,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "MEK1"
+      ]
+    },
+    {
+      "id": "E08",
+      "label": "ERK2",
+      "type": "enzyme",
+      "compartment": "cytoplasm",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 6,
+      "band": "cytoplasm",
+      "x": 102.0,
+      "y": 184.71,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "ERK2"
+      ]
+    },
+    {
+      "id": "E09",
+      "label": "ELK1",
+      "type": "protein",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [],
+      "italic": false,
+      "shape": "round",
+      "layer": 7,
+      "band": "nucleus",
+      "x": 102.0,
+      "y": 216.24,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "ELK1"
+      ]
+    },
+    {
+      "id": "E10",
+      "label": "FOS",
+      "type": "gene",
+      "compartment": "nucleus",
+      "compartment_inferred": false,
+      "species": "human",
+      "aliases": [
+        "c-Fos"
+      ],
+      "italic": true,
+      "shape": "round",
+      "layer": 8,
+      "band": "nucleus",
+      "x": 102.0,
+      "y": 237.77,
+      "w": 20.0,
+      "h": 8.53,
+      "lines": [
+        "FOS"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01",
+      "from": "E01",
+      "to": "E02",
+      "predicate": "binds",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "direction": "bidirectional",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 22.53,
+      "x2": 91.0,
+      "y2": 45.53,
+      "label_x": 94.5,
+      "label_y": 31.77
+    },
+    {
+      "id": "R02",
+      "from": "E02",
+      "to": "E03",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 91.0,
+      "y1": 54.06,
+      "x2": 91.0,
+      "y2": 120.12,
+      "label_x": 84.0,
+      "label_y": 84.83
+    },
+    {
+      "id": "R03",
+      "from": "E02",
+      "to": "E04",
+      "predicate": "recruits",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "association",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 91.0,
+      "y1": 54.06,
+      "x2": 133.0,
+      "y2": 120.12,
+      "label_x": 105.0,
+      "label_y": 84.83
+    },
+    {
+      "id": "R04",
+      "from": "E04",
+      "to": "E05",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 133.0,
+      "y1": 120.12,
+      "x2": 112.0,
+      "y2": 75.59,
+      "label_x": 115.5,
+      "label_y": 95.59
+    },
+    {
+      "id": "R05",
+      "from": "E05",
+      "to": "E06",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 75.59,
+      "x2": 112.0,
+      "y2": 141.65,
+      "label_x": 105.0,
+      "label_y": 106.36
+    },
+    {
+      "id": "R06",
+      "from": "E06",
+      "to": "E07",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 150.18,
+      "x2": 112.0,
+      "y2": 163.18,
+      "label_x": 105.0,
+      "label_y": 154.42
+    },
+    {
+      "id": "R07",
+      "from": "E07",
+      "to": "E08",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 171.71,
+      "x2": 112.0,
+      "y2": 184.71,
+      "label_x": 105.0,
+      "label_y": 175.94
+    },
+    {
+      "id": "R08",
+      "from": "E08",
+      "to": "E09",
+      "predicate": "translocates",
+      "glyph": "dashed",
+      "polarity": "neutral",
+      "effect": "transport",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 193.24,
+      "x2": 112.0,
+      "y2": 216.24,
+      "label_x": 105.0,
+      "label_y": 202.48
+    },
+    {
+      "id": "R09",
+      "from": "E08",
+      "to": "E09",
+      "predicate": "activates",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 193.24,
+      "x2": 112.0,
+      "y2": 216.24,
+      "label_x": 105.0,
+      "label_y": 202.48
+    },
+    {
+      "id": "R10",
+      "from": "E09",
+      "to": "E10",
+      "predicate": "induces",
+      "glyph": "arrow",
+      "polarity": "positive",
+      "effect": "activation",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 224.77,
+      "x2": 112.0,
+      "y2": 237.77,
+      "label_x": 105.0,
+      "label_y": 229.0
+    },
+    {
+      "id": "R11",
+      "from": "E08",
+      "to": "E06",
+      "predicate": "phosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "inhibitory site",
+      "evidence_strength": "direct",
+      "feedback": true,
+      "kind": "feedback",
+      "x1": 122.0,
+      "y1": 188.97,
+      "x2": 122.0,
+      "y2": 145.91,
+      "gx": 190.0,
+      "label_x": 180.0,
+      "label_y": 163.18
+    },
+    {
+      "id": "R12",
+      "from": "E08",
+      "to": "E06",
+      "predicate": "inhibits",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "inferred",
+      "feedback": true,
+      "kind": "feedback",
+      "x1": 122.0,
+      "y1": 188.97,
+      "x2": 122.0,
+      "y2": 145.91,
+      "gx": 190.0,
+      "label_x": 180.0,
+      "label_y": 163.18
+    },
+    {
+      "id": "R13",
+      "from": "E02",
+      "to": "E03",
+      "predicate": "forms_complex_with",
+      "glyph": "line",
+      "polarity": "neutral",
+      "effect": "binding",
+      "direction": "bidirectional",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 91.0,
+      "y1": 54.06,
+      "x2": 91.0,
+      "y2": 120.12,
+      "label_x": 84.0,
+      "label_y": 84.83
+    },
+    {
+      "id": "R14",
+      "from": "E11",
+      "to": "E12",
+      "predicate": "dephosphorylates",
+      "glyph": "diamond",
+      "polarity": "neutral",
+      "effect": "modification",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "direct",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 98.59,
+      "x2": 133.0,
+      "y2": 54.06,
+      "label_x": 115.5,
+      "label_y": 74.06
+    },
+    {
+      "id": "R15",
+      "from": "E11",
+      "to": "E12",
+      "predicate": "inhibits",
+      "glyph": "tee",
+      "polarity": "negative",
+      "effect": "inhibition",
+      "direction": "forward",
+      "condition": "",
+      "evidence_strength": "indirect",
+      "feedback": false,
+      "kind": "flow",
+      "x1": 112.0,
+      "y1": 98.59,
+      "x2": 133.0,
+      "y2": 54.06,
+      "label_x": 115.5,
+      "label_y": 74.06
+    }
+  ],
+  "legend": [
+    {
+      "kind": "relation",
+      "label": "binds",
+      "effect": "binding",
+      "glyph": "line",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "phosphorylates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "recruits",
+      "effect": "association",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "activates",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "relation",
+      "label": "translocates",
+      "effect": "transport",
+      "glyph": "dashed",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "induces",
+      "effect": "activation",
+      "glyph": "arrow",
+      "polarity": "positive"
+    },
+    {
+      "kind": "relation",
+      "label": "inhibits",
+      "effect": "inhibition",
+      "glyph": "tee",
+      "polarity": "negative"
+    },
+    {
+      "kind": "relation",
+      "label": "forms_complex_with",
+      "effect": "binding",
+      "glyph": "line",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "relation",
+      "label": "dephosphorylates",
+      "effect": "modification",
+      "glyph": "diamond",
+      "polarity": "neutral"
+    },
+    {
+      "kind": "entity_type",
+      "label": "ligand",
+      "glyph": "swatch",
+      "shape": "ellipse",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "receptor",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "small_molecule",
+      "glyph": "swatch",
+      "shape": "ellipse",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "protein",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "enzyme",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": false
+    },
+    {
+      "kind": "entity_type",
+      "label": "gene",
+      "glyph": "swatch",
+      "shape": "round",
+      "italic": true
+    },
+    {
+      "kind": "compartment",
+      "label": "Extracellular",
+      "glyph": "band",
+      "key": "extracellular"
+    },
+    {
+      "kind": "compartment",
+      "label": "Plasma membrane",
+      "glyph": "band",
+      "key": "plasma_membrane"
+    },
+    {
+      "kind": "compartment",
+      "label": "Cytoplasm",
+      "glyph": "band",
+      "key": "cytoplasm"
+    },
+    {
+      "kind": "compartment",
+      "label": "Nucleus",
+      "glyph": "band",
+      "key": "nucleus"
+    }
+  ],
+  "repairs": [],
+  "figure": {
+    "id": "Figure 1",
+    "kind": "biological_mechanism_pathway",
+    "caption": "EGF-MAPK signalling with inhibitory feedback",
+    "panels": 1
+  }
+}

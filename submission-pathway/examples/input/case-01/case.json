@@ -1,0 +1,16 @@
+{
+  "case_id": "demo-pathway-01",
+  "task": "Build an editable EGF-MAPK mechanism diagram with compartments, arrow semantics, a feedback loop and a consistent legend.",
+  "figure_id": "Figure 1",
+  "figure_kind": "biological_mechanism_pathway",
+  "caption": "EGF-MAPK signalling with inhibitory feedback",
+  "species": "human",
+  "graph_file": "graph.json",
+  "material": "material.md",
+  "canvas": {"width_mm": 200.0, "margin_mm": 8.0},
+  "output_contract": [
+    "editable_source", "export", "sources", "change_log",
+    "export_check", "check", "uncertainty", "status",
+    "entities", "relations", "aliases", "legend", "compartments"
+  ]
+}
