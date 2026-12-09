@@ -1,0 +1,108 @@
+{
+  "schema": "chart-check/v1",
+  "verdict": "pass",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses with viewBox"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "18 editable <text>, 0 outlined",
+      "text_nodes": 18,
+      "outlined": 0
+    },
+    {
+      "gate": "G3_provenance",
+      "status": "pass",
+      "detail": "12 glyphs, cell/row/value attrs 12/12/12",
+      "glyphs": 12,
+      "cells": 12,
+      "rows": 12,
+      "values": 12
+    },
+    {
+      "gate": "G4_value_fidelity",
+      "status": "pass",
+      "detail": "12/12 glyphs match source cells",
+      "mismatches": []
+    },
+    {
+      "gate": "G5_reverse_mapping",
+      "status": "pass",
+      "detail": "12 source cells mapped, 12 unmapped",
+      "unmapped": []
+    },
+    {
+      "gate": "G6_legend_series",
+      "status": "pass",
+      "detail": "legend series: 2, drawn series: 2",
+      "legend": [
+        "Compound A",
+        "Compound B"
+      ],
+      "drawn": [
+        "Compound A",
+        "Compound B"
+      ]
+    },
+    {
+      "gate": "G7_annotation",
+      "status": "pass",
+      "detail": "axis/range/error/name checks pass",
+      "issues": []
+    },
+    {
+      "gate": "G8_geometry",
+      "status": "pass",
+      "detail": "12 glyphs inside canvas",
+      "bad": []
+    },
+    {
+      "gate": "G9_export_pdf",
+      "status": "pass",
+      "detail": "valid PDF; size matches canvas",
+      "media_box_pt": [
+        0.0,
+        0.0,
+        510.2362204724,
+        334.4881889764
+      ],
+      "expected_pt": [
+        510.24,
+        334.49
+      ],
+      "font_embedded": false
+    },
+    {
+      "gate": "G10_export_png",
+      "status": "pass",
+      "detail": "PNG 2125x1393 @ 300 dpi",
+      "expected_width": 2126
+    },
+    {
+      "gate": "G11_source_preserving",
+      "status": "pass",
+      "detail": "edit applied in place, provenance kept",
+      "applied": 2,
+      "rejected": 0
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches digests"
+    }
+  ],
+  "counts": {
+    "pass": 12,
+    "warn": 0,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "78768cc2a2853717c281917771034e5f62993cfe7f46b79b62cb44c558421e90",
+    "figure.pdf": "d0a3af06b677f20d2266d8c24351296817441c7fff9c0975e61e4bfa2c665733",
+    "figure.png": "99779adbff75345fefe6fb457a2027007de201aec73cd55ef7650b79d68948a8"
+  }
+}

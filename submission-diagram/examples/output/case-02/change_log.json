@@ -1,0 +1,40 @@
+{
+  "schema": "diagram-changelog/v1",
+  "case_id": "case-02",
+  "version": "1.0",
+  "generated_by": "diagram-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "extract",
+    "layout",
+    "svg",
+    "edit",
+    "export",
+    "check"
+  ],
+  "extraction_mode": "spec",
+  "element_edits": [
+    {
+      "op": "relabel_node",
+      "target": "node-E02",
+      "status": "applied",
+      "value": "ATM",
+      "changed_bytes": -14
+    },
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R02",
+      "status": "applied",
+      "value": "after DNA damage",
+      "changed_bytes": 34
+    }
+  ],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "confirm relation polarity where the source wording is neutral",
+    "confirm alias merges for entities with near-identical labels"
+  ],
+  "inputs_digest": {
+    "material.md": 682
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "chart-sources/v1",
+  "case_id": "chart-case-03",
+  "source": {
+    "table": "t1",
+    "ref": "data.csv",
+    "name": "data.csv",
+    "digest": "4a372f6a1d23507e7172356af744935dac5b66a12e9121d5ca080ea72cdb676f"
+  },
+  "elements": [
+    {
+      "glyph": "g01",
+      "kind": "bar",
+      "series": "表达量",
+      "category": "野生型",
+      "value": 12.4,
+      "source_file": "data.csv",
+      "column": "表达量",
+      "row": 1,
+      "raw": "12.4",
+      "char_span": null,
+      "cell_id": "t1-1-2"
+    },
+    {
+      "glyph": "g02",
+      "kind": "bar",
+      "series": "表达量",
+      "category": "敲除株",
+      "value": 4.8,
+      "source_file": "data.csv",
+      "column": "表达量",
+      "row": 2,
+      "raw": "4.8",
+      "char_span": null,
+      "cell_id": "t1-2-2"
+    },
+    {
+      "glyph": "g03",
+      "kind": "bar",
+      "series": "表达量",
+      "category": "回补株",
+      "value": 10.9,
+      "source_file": "data.csv",
+      "column": "表达量",
+      "row": 3,
+      "raw": "10.9",
+      "char_span": null,
+      "cell_id": "t1-3-2"
+    },
+    {
+      "glyph": "g04",
+      "kind": "bar",
+      "series": "表达量",
+      "category": "空载体",
+      "value": 5.2,
+      "source_file": "data.csv",
+      "column": "表达量",
+      "row": 4,
+      "raw": "5.2",
+      "char_span": null,
+      "cell_id": "t1-4-2"
+    }
+  ],
+  "counts": {
+    "mapped": 4,
+    "glyphs": 4
+  }
+}

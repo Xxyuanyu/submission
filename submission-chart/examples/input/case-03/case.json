@@ -1,0 +1,19 @@
+{
+  "case_id": "chart-case-03",
+  "task": "根据 data.csv 绘制表达量柱状图，中文菌株名称作为类别标签，带单位 (a.u.)。未给定显式图表规格，需从数据自动推断图型与系列。",
+  "materials": ["data.csv"],
+  "canvas": {"width_mm": 180, "height_mm": 118, "margin_mm": 16},
+  "export": {"png_dpi": 300},
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "mapping": "mapping.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "annotation": "annotation.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  }
+}

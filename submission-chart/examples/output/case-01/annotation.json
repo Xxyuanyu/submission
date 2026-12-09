@@ -1,0 +1,66 @@
+{
+  "schema": "chart-annotation/v1",
+  "checks": [
+    {
+      "check": "A1_axis_labels",
+      "status": "pass",
+      "detail": "x/y labels present",
+      "x_label": "Time point",
+      "y_label": "Positive cells",
+      "x_unit": "None",
+      "y_unit": "%"
+    },
+    {
+      "check": "A2_value_fidelity",
+      "status": "pass",
+      "detail": "8/8 glyphs match source cells",
+      "checked": 8,
+      "mismatches": []
+    },
+    {
+      "check": "A3_reverse_index",
+      "status": "pass",
+      "detail": "8 source cells mapped, 8 unmapped",
+      "expected": 8,
+      "mapped": 8,
+      "unmapped": []
+    },
+    {
+      "check": "A4_legend_series",
+      "status": "pass",
+      "detail": "legend series: 2, drawn series: 2",
+      "legend": [
+        "Control",
+        "Treated"
+      ],
+      "drawn": [
+        "Control",
+        "Treated"
+      ]
+    },
+    {
+      "check": "A5_tick_range",
+      "status": "pass",
+      "detail": "y range [0, 80] covers 8 values",
+      "outside": []
+    },
+    {
+      "check": "A6_error_bars",
+      "status": "pass",
+      "detail": "8 error bars, all sourced and non-negative",
+      "count": 8,
+      "invalid": []
+    },
+    {
+      "check": "A7_name_fidelity",
+      "status": "pass",
+      "detail": "4 category labels traced to source",
+      "unmatched": []
+    }
+  ],
+  "counts": {
+    "pass": 7,
+    "warn": 0,
+    "fail": 0
+  }
+}

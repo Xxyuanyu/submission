@@ -1,0 +1,43 @@
+{
+  "schema": "chart-changelog/v1",
+  "case_id": "chart-case-02",
+  "version": "1.0",
+  "generated_by": "chart-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "data",
+    "spec",
+    "chart",
+    "svg",
+    "edit",
+    "export",
+    "annotation",
+    "check"
+  ],
+  "chart_type": "line",
+  "spec_source": "explicit",
+  "source_version": {
+    "digest": "5c013371080b809270db21b203fe664ddbcc5e0471d5d0fc8d4398f2206ea6c5",
+    "ref": "data.csv"
+  },
+  "element_edits": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "Dose-response viability (edited)",
+      "status": "applied"
+    },
+    {
+      "op": "recolor_series",
+      "target": "glyph-g01",
+      "value": "#7A5AA6",
+      "status": "applied",
+      "changed_bytes": 0
+    }
+  ],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "verify error-bar meaning (SD/SE/CI) against the source legend",
+    "confirm significance markers if present in the original任务说明"
+  ]
+}

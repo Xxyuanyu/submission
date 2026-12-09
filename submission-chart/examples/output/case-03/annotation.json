@@ -1,0 +1,62 @@
+{
+  "schema": "chart-annotation/v1",
+  "checks": [
+    {
+      "check": "A1_axis_labels",
+      "status": "pass",
+      "detail": "x/y labels present",
+      "x_label": "None",
+      "y_label": "表达量",
+      "x_unit": "None",
+      "y_unit": "a.u."
+    },
+    {
+      "check": "A2_value_fidelity",
+      "status": "pass",
+      "detail": "4/4 glyphs match source cells",
+      "checked": 4,
+      "mismatches": []
+    },
+    {
+      "check": "A3_reverse_index",
+      "status": "pass",
+      "detail": "4 source cells mapped, 4 unmapped",
+      "expected": 4,
+      "mapped": 4,
+      "unmapped": []
+    },
+    {
+      "check": "A4_legend_series",
+      "status": "pass",
+      "detail": "legend series: 0, drawn series: 1",
+      "legend": [],
+      "drawn": [
+        "表达量"
+      ]
+    },
+    {
+      "check": "A5_tick_range",
+      "status": "pass",
+      "detail": "y range [0, 12.5] covers 4 values",
+      "outside": []
+    },
+    {
+      "check": "A6_error_bars",
+      "status": "pass",
+      "detail": "4 error bars, all sourced and non-negative",
+      "count": 4,
+      "invalid": []
+    },
+    {
+      "check": "A7_name_fidelity",
+      "status": "pass",
+      "detail": "4 category labels traced to source",
+      "unmatched": []
+    }
+  ],
+  "counts": {
+    "pass": 7,
+    "warn": 0,
+    "fail": 0
+  }
+}

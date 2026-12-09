@@ -1,0 +1,32 @@
+{
+  "case_id": "chart-case-02",
+  "task": "绘制剂量-存活率折线图，比较 A、B 两个处理；随后按编辑请求原地修改标题与系列配色，不得丢失图元来源。",
+  "materials": ["data.csv"],
+  "chart_spec": {
+    "type": "line",
+    "title": "Dose-response viability (before edit)",
+    "x": {"column": "Concentration (uM)", "label": "Concentration", "unit": "uM"},
+    "y": {"label": "Cell viability", "unit": "%"},
+    "legend": true,
+    "series": [
+      {"column": "Viability A (%)", "name": "Compound A"},
+      {"column": "Viability B (%)", "name": "Compound B"}
+    ]
+  },
+  "edits": [
+    {"op": "retitle", "text": "Dose-response viability (edited)"},
+    {"op": "recolor_series", "target": "glyph-g01", "value": "#7A5AA6"}
+  ],
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "mapping": "mapping.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "annotation": "annotation.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  }
+}

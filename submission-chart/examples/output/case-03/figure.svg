@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180.00mm" height="118.00mm" viewBox="0 0 180.00 118.00" data-schema="chart-svg/v1" data-case="chart-case-03" data-chart-type="bar" data-source-digest="4a372f6a1d23507e7172356af744935dac5b66a12e9121d5ca080ea72cdb676f" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .title { font-size: 7.4px; font-weight: 600; fill: #10161B; }
+      .axis-label { font-size: 6.4px; fill: #2A333B; }
+      .tick { font-size: 5.8px; fill: #4A5560; }
+      .legend-label { font-size: 6px; fill: #1B2126; }
+      .grid { stroke: #DDE3E8; stroke-width: 0.4; }
+      .axis-line { stroke: #5A6672; stroke-width: 0.7; }
+    ]]></style>
+  </defs>
+  <g id="layer-grid" class="grid-layer">
+    <line class="grid" x1="30.00" y1="84.00" x2="156.00" y2="84.00"/>
+    <line class="grid" x1="30.00" y1="71.60" x2="156.00" y2="71.60"/>
+    <line class="grid" x1="30.00" y1="59.20" x2="156.00" y2="59.20"/>
+    <line class="grid" x1="30.00" y1="46.80" x2="156.00" y2="46.80"/>
+    <line class="grid" x1="30.00" y1="34.40" x2="156.00" y2="34.40"/>
+    <line class="grid" x1="30.00" y1="22.00" x2="156.00" y2="22.00"/>
+  </g>
+  <g id="layer-axes" class="axis-layer">
+    <line class="axis-line" x1="30.00" y1="84.00" x2="156.00" y2="84.00"/>
+    <line class="axis-line" x1="30.00" y1="22.00" x2="30.00" y2="84.00"/>
+    <text class="tick" x="28.00" y="85.80" text-anchor="end">0</text>
+    <text class="tick" x="28.00" y="73.40" text-anchor="end">2.5</text>
+    <text class="tick" x="28.00" y="61.00" text-anchor="end">5</text>
+    <text class="tick" x="28.00" y="48.60" text-anchor="end">7.5</text>
+    <text class="tick" x="28.00" y="36.20" text-anchor="end">10</text>
+    <text class="tick" x="28.00" y="23.80" text-anchor="end">12.5</text>
+    <text class="tick" x="45.75" y="88.20" text-anchor="middle">野生型</text>
+    <text class="tick" x="77.25" y="88.20" text-anchor="middle">敲除株</text>
+    <text class="tick" x="108.75" y="88.20" text-anchor="middle">回补株</text>
+    <text class="tick" x="140.25" y="88.20" text-anchor="middle">空载体</text>
+    <text class="axis-label" x="4.50" y="53.00" text-anchor="middle" transform="rotate(-90 4.50 53.00)">表达量 (a.u.)</text>
+    <text class="axis-label" x="93.00" y="116.00" text-anchor="middle">None (None)</text>
+  </g>
+  <g id="layer-data" class="data-layer">
+    <g id="glyph-g01" class="glyph" data-source-cell="t1-1-2" data-row="1" data-column="表达量" data-value="12.4" data-series="表达量" data-unit="a.u." data-kind="bar">
+      <rect x="38.35" y="22.50" width="14.80" height="61.50" fill="#2F6DA8" fill-opacity="0.88" stroke="#2F6DA8" stroke-width="0.45"/>
+      <text class="tick" x="45.75" y="21.30" text-anchor="middle">12.4</text>
+      <g class="error-bar" data-error-cell="t1-1-3" data-error-value="1.1">
+        <line x1="45.75" y1="17.04" x2="45.75" y2="27.96" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="44.15" y1="17.04" x2="47.35" y2="17.04" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="44.15" y1="27.96" x2="47.35" y2="27.96" stroke="#2A333B" stroke-width="0.6"/>
+      </g>
+    </g>
+    <g id="glyph-g02" class="glyph" data-source-cell="t1-2-2" data-row="2" data-column="表达量" data-value="4.8" data-series="表达量" data-unit="a.u." data-kind="bar">
+      <rect x="69.85" y="60.19" width="14.80" height="23.81" fill="#2F6DA8" fill-opacity="0.88" stroke="#2F6DA8" stroke-width="0.45"/>
+      <text class="tick" x="77.25" y="58.99" text-anchor="middle">4.8</text>
+      <g class="error-bar" data-error-cell="t1-2-3" data-error-value="0.6">
+        <line x1="77.25" y1="57.21" x2="77.25" y2="63.17" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="75.65" y1="57.21" x2="78.85" y2="57.21" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="75.65" y1="63.17" x2="78.85" y2="63.17" stroke="#2A333B" stroke-width="0.6"/>
+      </g>
+    </g>
+    <g id="glyph-g03" class="glyph" data-source-cell="t1-3-2" data-row="3" data-column="表达量" data-value="10.9" data-series="表达量" data-unit="a.u." data-kind="bar">
+      <rect x="101.35" y="29.94" width="14.80" height="54.06" fill="#2F6DA8" fill-opacity="0.88" stroke="#2F6DA8" stroke-width="0.45"/>
+      <text class="tick" x="108.75" y="28.74" text-anchor="middle">10.9</text>
+      <g class="error-bar" data-error-cell="t1-3-3" data-error-value="0.9">
+        <line x1="108.75" y1="25.48" x2="108.75" y2="34.40" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="107.15" y1="25.48" x2="110.35" y2="25.48" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="107.15" y1="34.40" x2="110.35" y2="34.40" stroke="#2A333B" stroke-width="0.6"/>
+      </g>
+    </g>
+    <g id="glyph-g04" class="glyph" data-source-cell="t1-4-2" data-row="4" data-column="表达量" data-value="5.2" data-series="表达量" data-unit="a.u." data-kind="bar">
+      <rect x="132.85" y="58.21" width="14.80" height="25.79" fill="#2F6DA8" fill-opacity="0.88" stroke="#2F6DA8" stroke-width="0.45"/>
+      <text class="tick" x="140.25" y="57.01" text-anchor="middle">5.2</text>
+      <g class="error-bar" data-error-cell="t1-4-3" data-error-value="0.7">
+        <line x1="140.25" y1="54.74" x2="140.25" y2="61.68" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="138.65" y1="54.74" x2="141.85" y2="54.74" stroke="#2A333B" stroke-width="0.6"/>
+        <line x1="138.65" y1="61.68" x2="141.85" y2="61.68" stroke="#2A333B" stroke-width="0.6"/>
+      </g>
+    </g>
+  </g>
+</svg>

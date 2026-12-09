@@ -1,0 +1,106 @@
+{
+  "schema": "chart-check/v1",
+  "verdict": "warn",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses with viewBox"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "21 editable <text>, 0 outlined",
+      "text_nodes": 21,
+      "outlined": 0
+    },
+    {
+      "gate": "G3_provenance",
+      "status": "pass",
+      "detail": "8 glyphs, cell/row/value attrs 8/8/8",
+      "glyphs": 8,
+      "cells": 8,
+      "rows": 8,
+      "values": 8
+    },
+    {
+      "gate": "G4_value_fidelity",
+      "status": "pass",
+      "detail": "8/8 glyphs match source cells",
+      "mismatches": []
+    },
+    {
+      "gate": "G5_reverse_mapping",
+      "status": "pass",
+      "detail": "8 source cells mapped, 8 unmapped",
+      "unmapped": []
+    },
+    {
+      "gate": "G6_legend_series",
+      "status": "pass",
+      "detail": "legend series: 2, drawn series: 2",
+      "legend": [
+        "Control",
+        "Treated"
+      ],
+      "drawn": [
+        "Control",
+        "Treated"
+      ]
+    },
+    {
+      "gate": "G7_annotation",
+      "status": "pass",
+      "detail": "axis/range/error/name checks pass",
+      "issues": []
+    },
+    {
+      "gate": "G8_geometry",
+      "status": "pass",
+      "detail": "8 glyphs inside canvas",
+      "bad": []
+    },
+    {
+      "gate": "G9_export_pdf",
+      "status": "pass",
+      "detail": "valid PDF; size matches canvas",
+      "media_box_pt": [
+        0.0,
+        0.0,
+        510.2362204724,
+        334.4881889764
+      ],
+      "expected_pt": [
+        510.24,
+        334.49
+      ],
+      "font_embedded": false
+    },
+    {
+      "gate": "G10_export_png",
+      "status": "pass",
+      "detail": "PNG 2125x1393 @ 300 dpi",
+      "expected_width": 2126
+    },
+    {
+      "gate": "G11_source_preserving",
+      "status": "warn",
+      "detail": "no edit requested"
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches digests"
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "warn": 1,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "03cceb794d2726c5009ae71af024836a63e051d4d1a4b44541793e79aeabc594",
+    "figure.pdf": "c09ed6692b6661b4e14596f5a0be5f801ca814cb0c278176ce98553f28fea627",
+    "figure.png": "d52cde7dd1a52ada386541d24fa8fc25c81d134409a05ef7dd3933189e8557e0"
+  }
+}

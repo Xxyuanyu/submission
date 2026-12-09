@@ -1,0 +1,33 @@
+{
+  "case_id": "case-01",
+  "figure_id": "Figure 3",
+  "figure_kind": "editable_relationship_schematic",
+  "caption": "Mitochondrial quality control gates the senolytic response",
+  "task": "从材料中抽取实体与关系，画成可直接进论文的关系示意图；抑制与激活必须以图元区分，实体较多时分区但不得把包含关系画成并列。",
+  "material": "material.md",
+  "panels": 1,
+  "canvas": {
+    "width_mm": 170.0,
+    "height_mm": 0.0,
+    "margin_mm": 8.0
+  },
+  "export": {
+    "png_dpi": 300,
+    "target_width_mm": 170.0
+  },
+  "output_contract": [
+    "editable_source",
+    "export",
+    "sources",
+    "change_log",
+    "export_check",
+    "check",
+    "uncertainty",
+    "status"
+  ],
+  "source": "示例材料：为演示构建的自洽合成段落，描述 AMPK/PGC-1alpha/BAX 轴与 p21/CDK2 轴，非平台正式案例",
+  "labels": {
+    "figure_number": "Figure 3",
+    "legend_title": "Legend"
+  }
+}

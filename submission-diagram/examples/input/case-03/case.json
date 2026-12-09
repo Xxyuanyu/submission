@@ -1,0 +1,14 @@
+{
+  "case_id": "case-03",
+  "figure_id": "Figure 5",
+  "figure_kind": "editable_relationship_schematic",
+  "caption": "炎症与代谢应激共同调控细胞衰老命运",
+  "task": "从中文材料中抽取实体与关系，画成可编辑关系示意图，抑制与激活以图元区分。",
+  "material": "material.md",
+  "panels": 1,
+  "canvas": {"width_mm": 170.0, "height_mm": 0.0, "margin_mm": 8.0},
+  "export": {"png_dpi": 300, "target_width_mm": 170.0},
+  "output_contract": ["editable_source", "export", "sources", "change_log",
+                      "export_check", "check", "uncertainty", "status"],
+  "source": "示例材料：为演示中文抽取构建的自洽合成段落，非平台正式案例"
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case-03",
+  "status": "partial",
+  "status_reason": "0 fail / 1 warn gates: G10_source_preserving",
+  "figure": {
+    "id": "Figure 5",
+    "kind": "editable_relationship_schematic",
+    "canvas_mm": [
+      170.0,
+      214.8
+    ],
+    "layers": 2,
+    "nodes": 18,
+    "edges": 9,
+    "legend_items": 7
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  },
+  "output_contract_map": [
+    {
+      "field": "editable_source",
+      "artifact": "figure.svg",
+      "from": "layered SVG with data-* provenance",
+      "status": "mapped"
+    },
+    {
+      "field": "export",
+      "artifact": "figure.pdf",
+      "from": "vector PDF; preview in figure.png",
+      "status": "mapped"
+    },
+    {
+      "field": "sources",
+      "artifact": "sources.json",
+      "from": "per-element source quotes and char spans",
+      "status": "mapped"
+    },
+    {
+      "field": "change_log",
+      "artifact": "change_log.json",
+      "from": "version, element-level edits, confirmations",
+      "status": "mapped"
+    },
+    {
+      "field": "export_check",
+      "artifact": "export_report.json",
+      "from": "backend, size, font embedding, DPI",
+      "status": "mapped"
+    },
+    {
+      "field": "check",
+      "artifact": "check.json",
+      "from": "12 gates with pass/warn/fail",
+      "status": "mapped"
+    },
+    {
+      "field": "uncertainty",
+      "artifact": "result.json#uncertainty",
+      "from": "explicit unresolved items",
+      "status": "mapped"
+    },
+    {
+      "field": "status",
+      "artifact": "result.json#status",
+      "from": "complete | partial | failed",
+      "status": "mapped"
+    }
+  ],
+  "artifacts": {
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 563
+    },
+    "check.json": {
+      "path": "check.json",
+      "bytes": 2604
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 536
+    },
+    "figure.pdf": {
+      "path": "figure.pdf",
+      "bytes": 36276
+    },
+    "figure.png": {
+      "path": "figure.png",
+      "bytes": 171112
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 13709
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "bytes": 6064
+    }
+  },
+  "counts": {
+    "entities": 18,
+    "relations": 9,
+    "grounded_relations": 9,
+    "relation_types": 5,
+    "entity_types": 2,
+    "gates_pass": 11,
+    "gates_warn": 1,
+    "gates_fail": 0,
+    "edits_applied": 0
+  },
+  "verification": {
+    "verdict": "warn",
+    "gates": [
+      {
+        "gate": "G1_svg_parse",
+        "status": "pass"
+      },
+      {
+        "gate": "G2_text_editable",
+        "status": "pass"
+      },
+      {
+        "gate": "G3_provenance_attrs",
+        "status": "pass"
+      },
+      {
+        "gate": "G4_grounding",
+        "status": "pass"
+      },
+      {
+        "gate": "G5_legend_consistency",
+        "status": "pass"
+      },
+      {
+        "gate": "G6_polarity_semantics",
+        "status": "pass"
+      },
+      {
+        "gate": "G7_geometry",
+        "status": "pass"
+      },
+      {
+        "gate": "G8_export_pdf",
+        "status": "pass"
+      },
+      {
+        "gate": "G9_export_png",
+        "status": "pass"
+      },
+      {
+        "gate": "G10_source_preserving",
+        "status": "warn"
+      },
+      {
+        "gate": "G11_color_contrast",
+        "status": "pass"
+      },
+      {
+        "gate": "G12_determinism",
+        "status": "pass"
+      }
+    ]
+  },
+  "sources": {
+    "entities": 18,
+    "relations": 9
+  },
+  "uncertainty": [
+    {
+      "kind": "gate_warn",
+      "gate": "G10_source_preserving",
+      "detail": "no edit requested for this case",
+      "action": "acceptable for inspection; not claimed as fully compliant"
+    }
+  ],
+  "unmapped_contract_fields": [],
+  "produced_by": "diagram-editor skill"
+}

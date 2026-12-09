@@ -1,0 +1,29 @@
+{
+  "case_id": "chart-case-01",
+  "task": "绘制分组柱状图：Control 与 Treated 的阳性率随时间变化，带误差线、单位与图例。",
+  "materials": ["data.csv", "material.md"],
+  "chart_spec": {
+    "type": "bar",
+    "table": "t1",
+    "title": "Treatment response over time",
+    "x": {"column": "Treatment", "label": "Time point"},
+    "y": {"label": "Positive cells", "unit": "%"},
+    "legend": true,
+    "series": [
+      {"column": "Control (%)", "name": "Control", "error_column": "Control SD", "n_column": "n"},
+      {"column": "Treated (%)", "name": "Treated", "error_column": "Treated SD", "n_column": "n"}
+    ]
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "mapping": "mapping.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "annotation": "annotation.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "case_id": "case-02",
+  "status": "complete",
+  "status_reason": "all 12 gates pass",
+  "figure": {
+    "id": "Figure 7",
+    "kind": "editable_relationship_schematic",
+    "canvas_mm": [
+      180.0,
+      265.4
+    ],
+    "layers": 6,
+    "nodes": 14,
+    "edges": 12,
+    "legend_items": 11
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  },
+  "output_contract_map": [
+    {
+      "field": "editable_source",
+      "artifact": "figure.svg",
+      "from": "layered SVG with data-* provenance",
+      "status": "mapped"
+    },
+    {
+      "field": "export",
+      "artifact": "figure.pdf",
+      "from": "vector PDF; preview in figure.png",
+      "status": "mapped"
+    },
+    {
+      "field": "sources",
+      "artifact": "sources.json",
+      "from": "per-element source quotes and char spans",
+      "status": "mapped"
+    },
+    {
+      "field": "change_log",
+      "artifact": "change_log.json",
+      "from": "version, element-level edits, confirmations",
+      "status": "mapped"
+    },
+    {
+      "field": "export_check",
+      "artifact": "export_report.json",
+      "from": "backend, size, font embedding, DPI",
+      "status": "mapped"
+    },
+    {
+      "field": "check",
+      "artifact": "check.json",
+      "from": "12 gates with pass/warn/fail",
+      "status": "mapped"
+    },
+    {
+      "field": "uncertainty",
+      "artifact": "result.json#uncertainty",
+      "from": "explicit unresolved items",
+      "status": "mapped"
+    },
+    {
+      "field": "status",
+      "artifact": "result.json#status",
+      "from": "complete | partial | failed",
+      "status": "mapped"
+    }
+  ],
+  "artifacts": {
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 873
+    },
+    "check.json": {
+      "path": "check.json",
+      "bytes": 2767
+    },
+    "edit_report.json": {
+      "path": "edit_report.json",
+      "bytes": 803
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 536
+    },
+    "figure.pdf": {
+      "path": "figure.pdf",
+      "bytes": 21398
+    },
+    "figure.png": {
+      "path": "figure.png",
+      "bytes": 191840
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 14540
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 14560
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "bytes": 6326
+    }
+  },
+  "counts": {
+    "entities": 14,
+    "relations": 12,
+    "grounded_relations": 12,
+    "relation_types": 7,
+    "entity_types": 4,
+    "gates_pass": 12,
+    "gates_warn": 0,
+    "gates_fail": 0,
+    "edits_applied": 2
+  },
+  "verification": {
+    "verdict": "pass",
+    "gates": [
+      {
+        "gate": "G1_svg_parse",
+        "status": "pass"
+      },
+      {
+        "gate": "G2_text_editable",
+        "status": "pass"
+      },
+      {
+        "gate": "G3_provenance_attrs",
+        "status": "pass"
+      },
+      {
+        "gate": "G4_grounding",
+        "status": "pass"
+      },
+      {
+        "gate": "G5_legend_consistency",
+        "status": "pass"
+      },
+      {
+        "gate": "G6_polarity_semantics",
+        "status": "pass"
+      },
+      {
+        "gate": "G7_geometry",
+        "status": "pass"
+      },
+      {
+        "gate": "G8_export_pdf",
+        "status": "pass"
+      },
+      {
+        "gate": "G9_export_png",
+        "status": "pass"
+      },
+      {
+        "gate": "G10_source_preserving",
+        "status": "pass"
+      },
+      {
+        "gate": "G11_color_contrast",
+        "status": "pass"
+      },
+      {
+        "gate": "G12_determinism",
+        "status": "pass"
+      }
+    ]
+  },
+  "sources": {
+    "entities": 14,
+    "relations": 12
+  },
+  "uncertainty": [],
+  "unmapped_contract_fields": [],
+  "produced_by": "diagram-editor skill"
+}

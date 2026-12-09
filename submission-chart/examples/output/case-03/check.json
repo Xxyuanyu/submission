@@ -1,0 +1,102 @@
+{
+  "schema": "chart-check/v1",
+  "verdict": "warn",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses with viewBox"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "16 editable <text>, 0 outlined",
+      "text_nodes": 16,
+      "outlined": 0
+    },
+    {
+      "gate": "G3_provenance",
+      "status": "pass",
+      "detail": "4 glyphs, cell/row/value attrs 4/4/4",
+      "glyphs": 4,
+      "cells": 4,
+      "rows": 4,
+      "values": 4
+    },
+    {
+      "gate": "G4_value_fidelity",
+      "status": "pass",
+      "detail": "4/4 glyphs match source cells",
+      "mismatches": []
+    },
+    {
+      "gate": "G5_reverse_mapping",
+      "status": "pass",
+      "detail": "4 source cells mapped, 4 unmapped",
+      "unmapped": []
+    },
+    {
+      "gate": "G6_legend_series",
+      "status": "pass",
+      "detail": "legend series: 0, drawn series: 1",
+      "legend": [],
+      "drawn": [
+        "表达量"
+      ]
+    },
+    {
+      "gate": "G7_annotation",
+      "status": "pass",
+      "detail": "axis/range/error/name checks pass",
+      "issues": []
+    },
+    {
+      "gate": "G8_geometry",
+      "status": "pass",
+      "detail": "4 glyphs inside canvas",
+      "bad": []
+    },
+    {
+      "gate": "G9_export_pdf",
+      "status": "pass",
+      "detail": "valid PDF; size matches canvas",
+      "media_box_pt": [
+        0.0,
+        0.0,
+        510.2362204724,
+        334.4881889764
+      ],
+      "expected_pt": [
+        510.24,
+        334.49
+      ],
+      "font_embedded": false
+    },
+    {
+      "gate": "G10_export_png",
+      "status": "pass",
+      "detail": "PNG 2125x1393 @ 300 dpi",
+      "expected_width": 2126
+    },
+    {
+      "gate": "G11_source_preserving",
+      "status": "warn",
+      "detail": "no edit requested"
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "pass",
+      "detail": "repeat run matches digests"
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "warn": 1,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "eb34a8de9552ab7bbed07862d709d157747b1bee75d219407c0674d1d955afb9",
+    "figure.pdf": "722122094bd08b363bc65e11478a1c0c64250be741b4c3fe814d1eee69b7d648",
+    "figure.png": "02242f151323e8a58b272a0c2948ea0a6169427e1e69048fe02fc7dc0a3b050e"
+  }
+}

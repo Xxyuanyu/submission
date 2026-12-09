@@ -1,0 +1,325 @@
+{
+  "schema": "diagram-sources/v1",
+  "case_id": "case-03",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "E01",
+      "label": "营养应激",
+      "type": "entity",
+      "quote": "营养应激",
+      "char_span": [
+        25,
+        29
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E02",
+      "label": "AMPK 信号",
+      "type": "entity",
+      "quote": "AMPK 信号",
+      "char_span": [
+        32,
+        39
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E03",
+      "label": "AMPK",
+      "type": "entity",
+      "quote": "AMPK",
+      "char_span": [
+        32,
+        36
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E04",
+      "label": "PGC-1alpha 的表达",
+      "type": "entity",
+      "quote": "PGC-1alpha 的表达",
+      "char_span": [
+        48,
+        62
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E05",
+      "label": "PGC-1alpha",
+      "type": "entity",
+      "quote": "PGC-1alpha",
+      "char_span": [
+        48,
+        58
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E06",
+      "label": "线粒体生物发生",
+      "type": "entity",
+      "quote": "线粒体生物发生",
+      "char_span": [
+        77,
+        84
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E07",
+      "label": "炎症因子",
+      "type": "entity",
+      "quote": "炎症因子",
+      "char_span": [
+        85,
+        89
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E08",
+      "label": "SIRT1 的活性",
+      "type": "entity",
+      "quote": "SIRT1 的活性",
+      "char_span": [
+        92,
+        101
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E09",
+      "label": "SIRT1",
+      "type": "entity",
+      "quote": "SIRT1",
+      "char_span": [
+        92,
+        97
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E10",
+      "label": "p53 的乙酰化",
+      "type": "molecule",
+      "quote": "p53 的乙酰化",
+      "char_span": [
+        111,
+        119
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E11",
+      "label": "p53",
+      "type": "molecule",
+      "quote": "p53",
+      "char_span": [
+        111,
+        114
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E12",
+      "label": "p21 的表达",
+      "type": "entity",
+      "quote": "p21 的表达",
+      "char_span": [
+        128,
+        135
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E13",
+      "label": "p21",
+      "type": "entity",
+      "quote": "p21",
+      "char_span": [
+        128,
+        131
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E14",
+      "label": "CDK2 的活性",
+      "type": "entity",
+      "quote": "CDK2 的活性",
+      "char_span": [
+        143,
+        151
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E15",
+      "label": "CDK2",
+      "type": "entity",
+      "quote": "CDK2",
+      "char_span": [
+        143,
+        147
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E16",
+      "label": "Rb 的磷酸化",
+      "type": "entity",
+      "quote": "Rb 的磷酸化",
+      "char_span": [
+        160,
+        167
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E17",
+      "label": "雷帕霉素",
+      "type": "entity",
+      "quote": "雷帕霉素",
+      "char_span": [
+        188,
+        192
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E18",
+      "label": "mTORC1 的活性",
+      "type": "entity",
+      "quote": "mTORC1 的活性",
+      "char_span": [
+        195,
+        205
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "activates",
+      "subject": "E01",
+      "object": "E02",
+      "quote": "营养应激激活 AMPK 信号。",
+      "char_span": [
+        25,
+        40
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "upregulates",
+      "subject": "E03",
+      "object": "E04",
+      "quote": "AMPK 上调 PGC-1alpha 的表达。",
+      "char_span": [
+        40,
+        63
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "promotes",
+      "subject": "E05",
+      "object": "E06",
+      "quote": "PGC-1alpha 促进 线粒体生物发生。",
+      "char_span": [
+        63,
+        85
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R04",
+      "predicate": "inhibits",
+      "subject": "E07",
+      "object": "E08",
+      "quote": "炎症因子抑制 SIRT1 的活性。",
+      "char_span": [
+        85,
+        102
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R05",
+      "predicate": "inhibits",
+      "subject": "E09",
+      "object": "E10",
+      "quote": "SIRT1 抑制 p53 的乙酰化。",
+      "char_span": [
+        102,
+        120
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R06",
+      "predicate": "promotes",
+      "subject": "E11",
+      "object": "E12",
+      "quote": "p53 促进 p21 的表达。",
+      "char_span": [
+        121,
+        136
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R07",
+      "predicate": "inhibits",
+      "subject": "E13",
+      "object": "E14",
+      "quote": "p21 抑制 CDK2 的活性。",
+      "char_span": [
+        136,
+        152
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R08",
+      "predicate": "promotes",
+      "subject": "E15",
+      "object": "E16",
+      "quote": "CDK2 促进 Rb 的磷酸化。",
+      "char_span": [
+        152,
+        168
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R09",
+      "predicate": "blocks",
+      "subject": "E17",
+      "object": "E18",
+      "quote": "雷帕霉素阻断 mTORC1 的活性。",
+      "char_span": [
+        188,
+        206
+      ],
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "entities": 18,
+    "relations": 9
+  }
+}

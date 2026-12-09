@@ -1,0 +1,32 @@
+{
+  "entities": [
+    {"id": "E01", "label": "DNA damage", "type": "process"},
+    {"id": "E02", "label": "ATM kinase", "type": "molecule"},
+    {"id": "E03", "label": "p53", "type": "molecule"},
+    {"id": "E04", "label": "p21 expression", "type": "process"},
+    {"id": "E05", "label": "p21 protein", "type": "molecule"},
+    {"id": "E06", "label": "cyclin-dependent kinase 2", "type": "molecule"},
+    {"id": "E07", "label": "G1/S transition", "type": "process"},
+    {"id": "E08", "label": "Wnt ligand", "type": "reagent"},
+    {"id": "E09", "label": "Frizzled receptor", "type": "molecule"},
+    {"id": "E10", "label": "Dishevelled", "type": "molecule"},
+    {"id": "E11", "label": "glycogen synthase kinase 3", "type": "molecule"},
+    {"id": "E12", "label": "beta-catenin", "type": "molecule"},
+    {"id": "E13", "label": "TCF transcription", "type": "process"},
+    {"id": "E14", "label": "CDK inhibitor complex", "type": "entity"}
+  ],
+  "relations": [
+    {"id": "R01", "subject": "E01", "predicate": "activates", "object": "E02", "evidence": "DNA damage activates ATM kinase"},
+    {"id": "R02", "subject": "E02", "predicate": "activates", "object": "E03", "evidence": "ATM kinase activates p53"},
+    {"id": "R03", "subject": "E03", "predicate": "induces", "object": "E04", "evidence": "Activated p53 induces p21 expression"},
+    {"id": "R04", "subject": "E05", "predicate": "inhibits", "object": "E06", "evidence": "The p21 protein inhibits cyclin-dependent kinase 2"},
+    {"id": "R05", "subject": "E06", "predicate": "promotes", "object": "E07", "evidence": "Cyclin-dependent kinase 2 promotes the G1/S transition"},
+    {"id": "R06", "subject": "E08", "predicate": "binds", "object": "E09", "evidence": "the Wnt ligand binds the Frizzled receptor"},
+    {"id": "R07", "subject": "E09", "predicate": "activates", "object": "E10", "evidence": "The Frizzled receptor activates Dishevelled"},
+    {"id": "R08", "subject": "E10", "predicate": "inhibits", "object": "E11", "evidence": "Dishevelled inhibits glycogen synthase kinase 3"},
+    {"id": "R09", "subject": "E11", "predicate": "promotes", "object": "E12", "evidence": "Glycogen synthase kinase 3 promotes beta-catenin degradation"},
+    {"id": "R10", "subject": "E12", "predicate": "activates", "object": "E13", "evidence": "Beta-catenin activates TCF transcription"},
+    {"id": "R11", "subject": "E03", "predicate": "interacts_with", "object": "E12", "evidence": "p53 interacts with beta-catenin"},
+    {"id": "R12", "subject": "E05", "predicate": "part_of", "object": "E14", "evidence": "The p21 protein is part of the CDK inhibitor complex"}
+  ]
+}

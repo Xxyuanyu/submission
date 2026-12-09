@@ -1,0 +1,116 @@
+{
+  "schema": "diagram-check/v1",
+  "verdict": "warn",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "39 editable <text> elements",
+      "text_nodes": 39
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "every node/edge group carries provenance attributes",
+      "nodes": 14,
+      "edges": 12
+    },
+    {
+      "gate": "G4_grounding",
+      "status": "pass",
+      "detail": "all 14 drawn labels occur verbatim in the source"
+    },
+    {
+      "gate": "G5_legend_consistency",
+      "status": "pass",
+      "detail": "legend keys match drawn relations and entity types",
+      "relations": [
+        "activates",
+        "binds",
+        "induces",
+        "inhibits",
+        "interacts_with",
+        "part_of",
+        "promotes"
+      ],
+      "types": [
+        "entity",
+        "molecule",
+        "process",
+        "reagent"
+      ]
+    },
+    {
+      "gate": "G6_polarity_semantics",
+      "status": "pass",
+      "detail": "inhibition/activation glyphs match polarity"
+    },
+    {
+      "gate": "G7_geometry",
+      "status": "pass",
+      "detail": "14 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G8_export_pdf",
+      "status": "pass",
+      "detail": "PDF header/trailer valid; page size matches canvas",
+      "bytes": 21398,
+      "media_box_pt": [
+        0.0,
+        0.0,
+        510.2362204724,
+        752.3149606299
+      ],
+      "expected_pt": [
+        510.24,
+        752.31
+      ],
+      "font_type1": false,
+      "font_embedded": false,
+      "text_operators": false
+    },
+    {
+      "gate": "G9_export_png",
+      "status": "pass",
+      "detail": "PNG 2125x3134 at 300 dpi",
+      "width": 2125,
+      "height": 3134,
+      "dpi": 300,
+      "expected_width": 2126
+    },
+    {
+      "gate": "G10_source_preserving",
+      "status": "pass",
+      "detail": "edit applied in place without losing provenance",
+      "applied": 2,
+      "rejected": 0,
+      "changed_bytes": 20
+    },
+    {
+      "gate": "G11_color_contrast",
+      "status": "pass",
+      "detail": "label ink vs fill >= 4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "warn",
+      "detail": "first run: baseline digests recorded, rerun to compare"
+    }
+  ],
+  "counts": {
+    "pass": 11,
+    "warn": 1,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "e9cc048169128a8c941612aba43f493c21271c95d38423b49fe572a0404370d1",
+    "figure.pdf": "292981c6095376cb8a57a23a63c483e27f78b83238fee05253b72cfc13c42e42",
+    "figure.png": "b3f21a080af42314d9bcb60e07d2908a0982da1a77fbf29a5330dfa8adf73354"
+  }
+}

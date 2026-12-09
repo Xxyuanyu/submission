@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="170.00mm" height="214.80mm" viewBox="0 0 170.00 214.80" data-schema="diagram-svg/v1" data-case="case-03" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #1B2126; }
+      .edge-label { font-size: 6.6px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+      .node-box { stroke-width: 0.9; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">炎症与代谢应激共同调控细胞衰老命运</text>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="E01" data-to="E02" data-predicate="activates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 37.84 23.00 C 33.88 23.00, 33.88 89.00, 29.92 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="35.88" y="58.20" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="E03" data-to="E04" data-predicate="upregulates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 83.84 23.00 C 83.09 23.00, 83.09 89.00, 82.34 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="85.09" y="58.20" text-anchor="middle">upregulates</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="E05" data-to="E06" data-predicate="promotes" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 131.00 23.00 C 134.20 23.00, 134.20 89.00, 137.40 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="136.20" y="58.20" text-anchor="middle">promotes</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="E07" data-to="E08" data-predicate="inhibits" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 39.00 48.00 C 37.91 48.00, 37.91 114.00, 36.83 114.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 39.43 114.09 L 34.23 113.91" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="39.91" y="83.20" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="E09" data-to="E10" data-predicate="inhibits" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 85.00 48.00 C 85.82 48.00, 85.82 114.00, 86.64 114.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 89.24 113.94 L 84.04 114.06" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="87.82" y="83.20" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R06" class="edge" data-relation-id="R06" data-from="E11" data-to="E12" data-predicate="promotes" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 131.00 48.00 C 132.91 48.00, 132.91 114.00, 134.81 114.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="134.91" y="83.20" text-anchor="middle">promotes</text>
+    </g>
+    <g id="edge-R07" class="edge" data-relation-id="R07" data-from="E13" data-to="E14" data-predicate="inhibits" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 39.00 73.00 C 36.39 73.00, 36.39 139.00, 33.77 139.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 36.36 139.21 L 31.18 138.79" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="38.38" y="108.20" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R08" class="edge" data-relation-id="R08" data-from="E15" data-to="E16" data-predicate="promotes" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 85.00 73.00 C 83.90 73.00, 83.90 139.00, 82.80 139.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="85.90" y="108.20" text-anchor="middle">promotes</text>
+    </g>
+    <g id="edge-R09" class="edge" data-relation-id="R09" data-from="E17" data-to="E18" data-predicate="blocks" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 131.00 73.00 C 132.51 73.00, 132.51 139.00, 134.03 139.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 136.63 138.88 L 131.43 139.12" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="134.52" y="108.20" text-anchor="middle">blocks</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-E01" class="node" data-entity-id="E01" data-type="entity" data-group="" data-layer="0" data-label="营养应激">
+      <rect class="node-box" x="27.84" y="14.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="37.84" y="19.54">营养应激</tspan></text>
+    </g>
+    <g id="node-E03" class="node" data-entity-id="E03" data-type="entity" data-group="" data-layer="0" data-label="AMPK">
+      <rect class="node-box" x="73.84" y="14.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="83.84" y="19.54">AMPK</tspan></text>
+    </g>
+    <g id="node-E05" class="node" data-entity-id="E05" data-type="entity" data-group="" data-layer="0" data-label="PGC-1alpha">
+      <rect class="node-box" x="119.84" y="14.00" width="22.33" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="131.00" y="19.54">PGC-1alpha</tspan></text>
+    </g>
+    <g id="node-E07" class="node" data-entity-id="E07" data-type="entity" data-group="" data-layer="0" data-label="炎症因子">
+      <rect class="node-box" x="29.00" y="39.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="39.00" y="44.54">炎症因子</tspan></text>
+    </g>
+    <g id="node-E09" class="node" data-entity-id="E09" data-type="entity" data-group="" data-layer="0" data-label="SIRT1">
+      <rect class="node-box" x="75.00" y="39.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="85.00" y="44.54">SIRT1</tspan></text>
+    </g>
+    <g id="node-E11" class="node" data-entity-id="E11" data-type="molecule" data-group="" data-layer="0" data-label="p53">
+      <rect class="node-box" x="121.00" y="39.00" width="20.00" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="131.00" y="44.54">p53</tspan></text>
+    </g>
+    <g id="node-E13" class="node" data-entity-id="E13" data-type="entity" data-group="" data-layer="0" data-label="p21">
+      <rect class="node-box" x="29.00" y="64.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="39.00" y="69.54">p21</tspan></text>
+    </g>
+    <g id="node-E15" class="node" data-entity-id="E15" data-type="entity" data-group="" data-layer="0" data-label="CDK2">
+      <rect class="node-box" x="75.00" y="64.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="85.00" y="69.54">CDK2</tspan></text>
+    </g>
+    <g id="node-E17" class="node" data-entity-id="E17" data-type="entity" data-group="" data-layer="0" data-label="雷帕霉素">
+      <rect class="node-box" x="121.00" y="64.00" width="20.00" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="131.00" y="69.54">雷帕霉素</tspan></text>
+    </g>
+    <g id="node-E02" class="node" data-entity-id="E02" data-type="entity" data-group="" data-layer="1" data-label="AMPK 信号">
+      <rect class="node-box" x="19.31" y="89.00" width="21.23" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="29.92" y="94.54">AMPK 信号</tspan></text>
+    </g>
+    <g id="node-E04" class="node" data-entity-id="E04" data-type="entity" data-group="" data-layer="1" data-label="PGC-1alpha 的表达">
+      <rect class="node-box" x="66.55" y="89.00" width="31.58" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="82.34" y="94.54">PGC-1alpha 的表达</tspan></text>
+    </g>
+    <g id="node-E06" class="node" data-entity-id="E06" data-type="entity" data-group="" data-layer="1" data-label="线粒体生物发生">
+      <rect class="node-box" x="124.12" y="89.00" width="26.56" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="137.40" y="94.54">线粒体生物发生</tspan></text>
+    </g>
+    <g id="node-E08" class="node" data-entity-id="E08" data-type="entity" data-group="" data-layer="1" data-label="SIRT1 的活性">
+      <rect class="node-box" x="24.80" y="114.00" width="24.05" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="36.83" y="119.54">SIRT1 的活性</tspan></text>
+    </g>
+    <g id="node-E10" class="node" data-entity-id="E10" data-type="molecule" data-group="" data-layer="1" data-label="p53 的乙酰化">
+      <rect class="node-box" x="74.85" y="114.00" width="23.58" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="86.64" y="117.68">p53</tspan><tspan x="86.64" y="121.41">的乙酰化</tspan></text>
+    </g>
+    <g id="node-E12" class="node" data-entity-id="E12" data-type="entity" data-group="" data-layer="1" data-label="p21 的表达">
+      <rect class="node-box" x="124.43" y="114.00" width="20.76" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="134.81" y="119.54">p21 的表达</tspan></text>
+    </g>
+    <g id="node-E14" class="node" data-entity-id="E14" data-type="entity" data-group="" data-layer="1" data-label="CDK2 的活性">
+      <rect class="node-box" x="21.98" y="139.00" width="23.58" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="33.77" y="144.54">CDK2 的活性</tspan></text>
+    </g>
+    <g id="node-E16" class="node" data-entity-id="E16" data-type="entity" data-group="" data-layer="1" data-label="Rb 的磷酸化">
+      <rect class="node-box" x="71.56" y="139.00" width="22.48" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="82.80" y="142.68">Rb</tspan><tspan x="82.80" y="146.41">的磷酸化</tspan></text>
+    </g>
+    <g id="node-E18" class="node" data-entity-id="E18" data-type="entity" data-group="" data-layer="1" data-label="mTORC1 的活性">
+      <rect class="node-box" x="120.05" y="139.00" width="27.97" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="134.03" y="144.54">mTORC1 的活性</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="156.00">Legend</text>
+    <g data-legend-kind="relation" data-key="activates">
+      <path d="M 9.00 159.40 L 18.00 159.40" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="160.60">activates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="upregulates">
+      <path d="M 9.00 165.80 L 18.00 165.80" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="167.00">upregulates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="promotes">
+      <path d="M 9.00 172.20 L 18.00 172.20" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="173.40">promotes</text>
+    </g>
+    <g data-legend-kind="relation" data-key="inhibits">
+      <path d="M 9.00 178.60 L 18.00 178.60" stroke="#B3261E" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="179.80">inhibits</text>
+    </g>
+    <g data-legend-kind="relation" data-key="blocks">
+      <path d="M 9.00 185.00 L 18.00 185.00" stroke="#B3261E" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="186.20">blocks</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="entity">
+      <rect x="9.00" y="188.40" width="7" height="5" rx="1.2" fill="#F2F4F7" stroke="#5A6672" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="192.60">entity</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="molecule">
+      <rect x="9.00" y="194.80" width="7" height="5" rx="1.2" fill="#E8F1FB" stroke="#2F6DA8" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="199.00">molecule</text>
+    </g>
+  </g>
+</svg>

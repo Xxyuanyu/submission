@@ -1,0 +1,109 @@
+{
+  "schema": "diagram-check/v1",
+  "verdict": "warn",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "36 editable <text> elements",
+      "text_nodes": 36
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "every node/edge group carries provenance attributes",
+      "nodes": 18,
+      "edges": 9
+    },
+    {
+      "gate": "G4_grounding",
+      "status": "pass",
+      "detail": "all 18 drawn labels occur verbatim in the source"
+    },
+    {
+      "gate": "G5_legend_consistency",
+      "status": "pass",
+      "detail": "legend keys match drawn relations and entity types",
+      "relations": [
+        "activates",
+        "blocks",
+        "inhibits",
+        "promotes",
+        "upregulates"
+      ],
+      "types": [
+        "entity",
+        "molecule"
+      ]
+    },
+    {
+      "gate": "G6_polarity_semantics",
+      "status": "pass",
+      "detail": "inhibition/activation glyphs match polarity"
+    },
+    {
+      "gate": "G7_geometry",
+      "status": "pass",
+      "detail": "18 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G8_export_pdf",
+      "status": "pass",
+      "detail": "PDF header/trailer valid; page size matches canvas",
+      "bytes": 36276,
+      "media_box_pt": [
+        0.0,
+        0.0,
+        481.8897637795,
+        608.8818897638
+      ],
+      "expected_pt": [
+        481.89,
+        608.88
+      ],
+      "font_type1": false,
+      "font_embedded": false,
+      "text_operators": false
+    },
+    {
+      "gate": "G9_export_png",
+      "status": "pass",
+      "detail": "PNG 2007x2537 at 300 dpi",
+      "width": 2007,
+      "height": 2537,
+      "dpi": 300,
+      "expected_width": 2008
+    },
+    {
+      "gate": "G10_source_preserving",
+      "status": "warn",
+      "detail": "no edit requested for this case"
+    },
+    {
+      "gate": "G11_color_contrast",
+      "status": "pass",
+      "detail": "label ink vs fill >= 4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G12_determinism",
+      "status": "warn",
+      "detail": "first run: baseline digests recorded, rerun to compare"
+    }
+  ],
+  "counts": {
+    "pass": 10,
+    "warn": 2,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "e2b5e157fd30299e9b6ec587ed784a8dfb4aac65552dba0e0a3b296c3ff5a44e",
+    "figure.pdf": "90141fc0f16302daf93ff8c2daa82c2d23cbdb972b42931d09e7f265a59498da",
+    "figure.png": "2e92a74cdcb41a29151120d736939a39e24de7f356fc538d1d0098cf683d8398"
+  }
+}

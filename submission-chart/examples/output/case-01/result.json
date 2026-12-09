@@ -1,0 +1,204 @@
+{
+  "case_id": "chart-case-01",
+  "status": "partial",
+  "status_reason": "0 fail / 1 warn gates: G11_source_preserving",
+  "figure": {
+    "id": "Figure 1",
+    "type": "bar",
+    "canvas_mm": [
+      180.0,
+      118.0
+    ],
+    "glyphs": 8,
+    "series": 2,
+    "source": {
+      "table": "t1",
+      "ref": "data.csv",
+      "name": "data.csv",
+      "digest": "968f7e8dd3fd28aec2653fc0c35048abef2569ed69a9266dbbdd2c14ad5c82cc"
+    }
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "mapping": "mapping.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "annotation": "annotation.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  },
+  "output_contract_map": [
+    {
+      "field": "editable_source",
+      "artifact": "figure.svg",
+      "from": "layered SVG with data-source provenance",
+      "status": "mapped"
+    },
+    {
+      "field": "export",
+      "artifact": "figure.pdf",
+      "from": "vector PDF; PNG preview in figure.png",
+      "status": "mapped"
+    },
+    {
+      "field": "sources",
+      "artifact": "sources.json",
+      "from": "per-cell source: file, column, row, raw value",
+      "status": "mapped"
+    },
+    {
+      "field": "mapping",
+      "artifact": "mapping.json",
+      "from": "bidirectional glyph <-> source-cell index",
+      "status": "mapped"
+    },
+    {
+      "field": "change_log",
+      "artifact": "change_log.json",
+      "from": "version, edits, version of source data",
+      "status": "mapped"
+    },
+    {
+      "field": "export_check",
+      "artifact": "export_report.json",
+      "from": "backend, size, font, DPI",
+      "status": "mapped"
+    },
+    {
+      "field": "annotation",
+      "artifact": "annotation.json",
+      "from": "axis/value/legend/range/error/name audit",
+      "status": "mapped"
+    },
+    {
+      "field": "check",
+      "artifact": "check.json",
+      "from": "12 gates with pass/warn/fail",
+      "status": "mapped"
+    },
+    {
+      "field": "uncertainty",
+      "artifact": "result.json#uncertainty",
+      "from": "explicit unresolved items",
+      "status": "mapped"
+    },
+    {
+      "field": "status",
+      "artifact": "result.json#status",
+      "from": "complete | partial | failed",
+      "status": "mapped"
+    }
+  ],
+  "artifacts": {
+    "annotation.json": {
+      "path": "annotation.json",
+      "bytes": 1396
+    },
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 703
+    },
+    "check.json": {
+      "path": "check.json",
+      "bytes": 2371
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 558
+    },
+    "figure.pdf": {
+      "path": "figure.pdf",
+      "bytes": 19453
+    },
+    "figure.png": {
+      "path": "figure.png",
+      "bytes": 48018
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 9099
+    },
+    "mapping.json": {
+      "path": "mapping.json",
+      "bytes": 1604
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "bytes": 2519
+    }
+  },
+  "counts": {
+    "tables": 1,
+    "cells": 24,
+    "glyphs": 8,
+    "mapped_cells": 20,
+    "gates_pass": 11,
+    "gates_warn": 1,
+    "gates_fail": 0,
+    "edits_applied": 0
+  },
+  "verification": {
+    "verdict": "warn",
+    "gates": [
+      {
+        "gate": "G1_svg_parse",
+        "status": "pass"
+      },
+      {
+        "gate": "G2_text_editable",
+        "status": "pass"
+      },
+      {
+        "gate": "G3_provenance",
+        "status": "pass"
+      },
+      {
+        "gate": "G4_value_fidelity",
+        "status": "pass"
+      },
+      {
+        "gate": "G5_reverse_mapping",
+        "status": "pass"
+      },
+      {
+        "gate": "G6_legend_series",
+        "status": "pass"
+      },
+      {
+        "gate": "G7_annotation",
+        "status": "pass"
+      },
+      {
+        "gate": "G8_geometry",
+        "status": "pass"
+      },
+      {
+        "gate": "G9_export_pdf",
+        "status": "pass"
+      },
+      {
+        "gate": "G10_export_png",
+        "status": "pass"
+      },
+      {
+        "gate": "G11_source_preserving",
+        "status": "warn"
+      },
+      {
+        "gate": "G12_determinism",
+        "status": "pass"
+      }
+    ],
+    "annotation": {
+      "pass": 7,
+      "warn": 0,
+      "fail": 0
+    }
+  },
+  "uncertainty": [],
+  "unmapped_contract_fields": [],
+  "produced_by": "chart-editor skill"
+}

@@ -1,0 +1,320 @@
+{
+  "schema": "diagram-sources/v1",
+  "case_id": "case-02",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "E01",
+      "label": "DNA damage",
+      "type": "process",
+      "quote": "DNA damage",
+      "char_span": [
+        22,
+        32
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E02",
+      "label": "ATM kinase",
+      "type": "molecule",
+      "quote": "ATM kinase",
+      "char_span": [
+        92,
+        102
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E03",
+      "label": "p53",
+      "type": "molecule",
+      "quote": "p53",
+      "char_span": [
+        58,
+        61
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E04",
+      "label": "p21 expression",
+      "type": "process",
+      "quote": "p21 expression",
+      "char_span": [
+        186,
+        200
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E05",
+      "label": "p21 protein",
+      "type": "molecule",
+      "quote": "p21 protein",
+      "char_span": [
+        206,
+        217
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E06",
+      "label": "cyclin-dependent kinase 2",
+      "type": "molecule",
+      "quote": "cyclin-dependent kinase 2",
+      "char_span": [
+        227,
+        252
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E07",
+      "label": "G1/S transition",
+      "type": "process",
+      "quote": "G1/S transition",
+      "char_span": [
+        293,
+        308
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E08",
+      "label": "Wnt ligand",
+      "type": "reagent",
+      "quote": "Wnt ligand",
+      "char_span": [
+        326,
+        336
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E09",
+      "label": "Frizzled receptor",
+      "type": "molecule",
+      "quote": "Frizzled receptor",
+      "char_span": [
+        347,
+        364
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E10",
+      "label": "Dishevelled",
+      "type": "molecule",
+      "quote": "Dishevelled",
+      "char_span": [
+        398,
+        409
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E11",
+      "label": "glycogen synthase kinase 3",
+      "type": "molecule",
+      "quote": "glycogen synthase kinase 3",
+      "char_span": [
+        432,
+        458
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E12",
+      "label": "beta-catenin",
+      "type": "molecule",
+      "quote": "beta-catenin",
+      "char_span": [
+        496,
+        508
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E13",
+      "label": "TCF transcription",
+      "type": "process",
+      "quote": "TCF transcription",
+      "char_span": [
+        545,
+        562
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E14",
+      "label": "CDK inhibitor complex",
+      "type": "entity",
+      "quote": "CDK inhibitor complex",
+      "char_span": [
+        658,
+        679
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "activates",
+      "subject": "E01",
+      "object": "E02",
+      "quote": "DNA damage activates ATM kinase",
+      "char_span": [
+        71,
+        102
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "activates",
+      "subject": "E02",
+      "object": "E03",
+      "quote": "ATM kinase activates p53",
+      "char_span": [
+        104,
+        128
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "induces",
+      "subject": "E03",
+      "object": "E04",
+      "quote": "Activated p53 induces p21 expression",
+      "char_span": [
+        164,
+        200
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R04",
+      "predicate": "inhibits",
+      "subject": "E05",
+      "object": "E06",
+      "quote": "The p21 protein inhibits cyclin-dependent kinase 2",
+      "char_span": [
+        202,
+        252
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R05",
+      "predicate": "promotes",
+      "subject": "E06",
+      "object": "E07",
+      "quote": "Cyclin-dependent kinase 2 promotes the G1/S transition",
+      "char_span": [
+        254,
+        308
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R06",
+      "predicate": "binds",
+      "subject": "E08",
+      "object": "E09",
+      "quote": "the Wnt ligand binds the Frizzled receptor",
+      "char_span": [
+        322,
+        364
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R07",
+      "predicate": "activates",
+      "subject": "E09",
+      "object": "E10",
+      "quote": "The Frizzled receptor activates Dishevelled",
+      "char_span": [
+        366,
+        409
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R08",
+      "predicate": "inhibits",
+      "subject": "E10",
+      "object": "E11",
+      "quote": "Dishevelled inhibits glycogen synthase kinase 3",
+      "char_span": [
+        411,
+        458
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R09",
+      "predicate": "promotes",
+      "subject": "E11",
+      "object": "E12",
+      "quote": "Glycogen synthase kinase 3 promotes beta-catenin degradation",
+      "char_span": [
+        460,
+        520
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R10",
+      "predicate": "activates",
+      "subject": "E12",
+      "object": "E13",
+      "quote": "Beta-catenin activates TCF transcription",
+      "char_span": [
+        522,
+        562
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R11",
+      "predicate": "interacts_with",
+      "subject": "E03",
+      "object": "E12",
+      "quote": "p53 interacts with beta-catenin",
+      "char_span": [
+        579,
+        610
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R12",
+      "predicate": "part_of",
+      "subject": "E05",
+      "object": "E14",
+      "quote": "The p21 protein is part of the CDK inhibitor complex",
+      "char_span": [
+        627,
+        679
+      ],
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "entities": 14,
+    "relations": 12
+  }
+}

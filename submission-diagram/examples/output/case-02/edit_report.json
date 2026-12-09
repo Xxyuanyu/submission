@@ -1,0 +1,31 @@
+{
+  "schema": "diagram-edit-report/v1",
+  "source": "figure.svg",
+  "output": "figure_edited.svg",
+  "edits_requested": 2,
+  "edits_applied": 2,
+  "edits_rejected": [],
+  "records": [
+    {
+      "op": "relabel_node",
+      "target": "node-E02",
+      "status": "applied",
+      "value": "ATM",
+      "changed_bytes": -14
+    },
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R02",
+      "status": "applied",
+      "value": "after DNA damage",
+      "changed_bytes": 34
+    }
+  ],
+  "source_sha256": "e9cc048169128a8c941612aba43f493c21271c95d38423b49fe572a0404370d1",
+  "output_sha256": "a3cef26ec6d618888b2e48d3cc53a3b50722ab7b64fe667f5c9a5ae7845b3996",
+  "changed": true,
+  "bytes_before": 14540,
+  "bytes_after": 14560,
+  "provenance_attrs_kept": true,
+  "text_still_editable": true
+}

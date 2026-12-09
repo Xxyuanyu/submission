@@ -1,0 +1,29 @@
+{
+  "schema": "chart-changelog/v1",
+  "case_id": "chart-case-01",
+  "version": "1.0",
+  "generated_by": "chart-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "data",
+    "spec",
+    "chart",
+    "svg",
+    "edit",
+    "export",
+    "annotation",
+    "check"
+  ],
+  "chart_type": "bar",
+  "spec_source": "explicit",
+  "source_version": {
+    "digest": "968f7e8dd3fd28aec2653fc0c35048abef2569ed69a9266dbbdd2c14ad5c82cc",
+    "ref": "data.csv"
+  },
+  "element_edits": [],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "verify error-bar meaning (SD/SE/CI) against the source legend",
+    "confirm significance markers if present in the original任务说明"
+  ]
+}

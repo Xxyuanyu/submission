@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180.00mm" height="118.00mm" viewBox="0 0 180.00 118.00" data-schema="chart-svg/v1" data-case="chart-case-02" data-chart-type="line" data-source-digest="5c013371080b809270db21b203fe664ddbcc5e0471d5d0fc8d4398f2206ea6c5" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .title { font-size: 7.4px; font-weight: 600; fill: #10161B; }
+      .axis-label { font-size: 6.4px; fill: #2A333B; }
+      .tick { font-size: 5.8px; fill: #4A5560; }
+      .legend-label { font-size: 6px; fill: #1B2126; }
+      .grid { stroke: #DDE3E8; stroke-width: 0.4; }
+      .axis-line { stroke: #5A6672; stroke-width: 0.7; }
+    ]]></style>
+  </defs>
+  <g id="layer-title">
+    <text class="title" x="16.00" y="13.00">Dose-response viability (edited)</text>
+  </g>
+  <g id="layer-grid" class="grid-layer">
+    <line class="grid" x1="30.00" y1="84.00" x2="156.00" y2="84.00"/>
+    <line class="grid" x1="30.00" y1="71.60" x2="156.00" y2="71.60"/>
+    <line class="grid" x1="30.00" y1="59.20" x2="156.00" y2="59.20"/>
+    <line class="grid" x1="30.00" y1="46.80" x2="156.00" y2="46.80"/>
+    <line class="grid" x1="30.00" y1="34.40" x2="156.00" y2="34.40"/>
+    <line class="grid" x1="30.00" y1="22.00" x2="156.00" y2="22.00"/>
+  </g>
+  <g id="layer-axes" class="axis-layer">
+    <line class="axis-line" x1="30.00" y1="84.00" x2="156.00" y2="84.00"/>
+    <line class="axis-line" x1="30.00" y1="22.00" x2="30.00" y2="84.00"/>
+    <text class="tick" x="28.00" y="85.80" text-anchor="end">0</text>
+    <text class="tick" x="28.00" y="73.40" text-anchor="end">20</text>
+    <text class="tick" x="28.00" y="61.00" text-anchor="end">40</text>
+    <text class="tick" x="28.00" y="48.60" text-anchor="end">60</text>
+    <text class="tick" x="28.00" y="36.20" text-anchor="end">80</text>
+    <text class="tick" x="28.00" y="23.80" text-anchor="end">100</text>
+    <text class="tick" x="40.50" y="88.20" text-anchor="middle">0</text>
+    <text class="tick" x="61.50" y="88.20" text-anchor="middle">1</text>
+    <text class="tick" x="82.50" y="88.20" text-anchor="middle">5</text>
+    <text class="tick" x="103.50" y="88.20" text-anchor="middle">10</text>
+    <text class="tick" x="124.50" y="88.20" text-anchor="middle">25</text>
+    <text class="tick" x="145.50" y="88.20" text-anchor="middle">50</text>
+    <text class="axis-label" x="4.50" y="53.00" text-anchor="middle" transform="rotate(-90 4.50 53.00)">Cell viability (%)</text>
+    <text class="axis-label" x="93.00" y="116.00" text-anchor="middle">Concentration (uM)</text>
+  </g>
+  <g id="layer-data" class="data-layer">
+    <g id="glyph-g01" class="glyph" data-source-cell="t1-1-2" data-row="1" data-column="Compound A" data-value="100.0" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="40.50" cy="22.00" r="2.20" fill="#7A5AA6" stroke="#7A5AA6" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g02" class="glyph" data-source-cell="t1-2-2" data-row="2" data-column="Compound A" data-value="92.3" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="61.50" cy="26.77" r="2.20" fill="#2F6DA8" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g03" class="glyph" data-source-cell="t1-3-2" data-row="3" data-column="Compound A" data-value="74.6" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="82.50" cy="37.75" r="2.20" fill="#2F6DA8" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g04" class="glyph" data-source-cell="t1-4-2" data-row="4" data-column="Compound A" data-value="55.1" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="103.50" cy="49.84" r="2.20" fill="#2F6DA8" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g05" class="glyph" data-source-cell="t1-5-2" data-row="5" data-column="Compound A" data-value="28.4" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="124.50" cy="66.39" r="2.20" fill="#2F6DA8" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g06" class="glyph" data-source-cell="t1-6-2" data-row="6" data-column="Compound A" data-value="9.7" data-series="Compound A" data-unit="%" data-kind="point">
+      <circle cx="145.50" cy="77.99" r="2.20" fill="#2F6DA8" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g07" class="glyph" data-source-cell="t1-1-3" data-row="1" data-column="Compound B" data-value="100.0" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="40.50" cy="22.00" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g08" class="glyph" data-source-cell="t1-2-3" data-row="2" data-column="Compound B" data-value="88.1" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="61.50" cy="29.38" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g09" class="glyph" data-source-cell="t1-3-3" data-row="3" data-column="Compound B" data-value="63.2" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="82.50" cy="44.82" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g10" class="glyph" data-source-cell="t1-4-3" data-row="4" data-column="Compound B" data-value="41.8" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="103.50" cy="58.08" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g11" class="glyph" data-source-cell="t1-5-3" data-row="5" data-column="Compound B" data-value="17.2" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="124.50" cy="73.34" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+    <g id="glyph-g12" class="glyph" data-source-cell="t1-6-3" data-row="6" data-column="Compound B" data-value="5.1" data-series="Compound B" data-unit="%" data-kind="point">
+      <circle cx="145.50" cy="80.84" r="2.20" fill="#C0563C" stroke="#FFFFFF" stroke-width="0.5"/>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="legend-label" x="122.00" y="19.00" font-weight="600">Legend</text>
+    <g data-legend-column="Viability A">
+      <rect x="122.00" y="21.20" width="4" height="3" fill="#2F6DA8"/>
+      <text class="legend-label" x="128.00" y="23.60">Compound A</text>
+    </g>
+    <g data-legend-column="Viability B">
+      <rect x="122.00" y="25.80" width="4" height="3" fill="#C0563C"/>
+      <text class="legend-label" x="128.00" y="28.20">Compound B</text>
+    </g>
+  </g>
+</svg>

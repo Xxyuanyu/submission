@@ -1,0 +1,30 @@
+{
+  "schema": "chart-edit-report/v1",
+  "source": "figure.svg",
+  "output": "figure_edited.svg",
+  "edits_requested": 2,
+  "edits_applied": 2,
+  "edits_rejected": [],
+  "records": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "Dose-response viability (edited)",
+      "status": "applied"
+    },
+    {
+      "op": "recolor_series",
+      "target": "glyph-g01",
+      "value": "#7A5AA6",
+      "status": "applied",
+      "changed_bytes": 0
+    }
+  ],
+  "source_sha256": "78768cc2a2853717c281917771034e5f62993cfe7f46b79b62cb44c558421e90",
+  "output_sha256": "a31cc83aa0f229d3230c5622d87eec51533b1bb3d3121c48820912496f287963",
+  "bytes_before": 6819,
+  "bytes_after": 6814,
+  "changed": true,
+  "provenance_attrs_kept": true,
+  "text_still_editable": true
+}

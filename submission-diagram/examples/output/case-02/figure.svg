@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180.00mm" height="265.40mm" viewBox="0 0 180.00 265.40" data-schema="diagram-svg/v1" data-case="case-02" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #1B2126; }
+      .edge-label { font-size: 6.6px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+      .node-box { stroke-width: 0.9; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">Wnt and DNA-damage signals converge on the p53 network</text>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="E01" data-to="E02" data-predicate="activates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 43.48 23.00 C 36.93 23.00, 36.93 39.00, 30.38 39.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="38.93" y="33.20" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="E02" data-to="E03" data-predicate="activates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 30.38 48.00 C 35.48 48.00, 35.48 89.00, 40.57 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="37.48" y="70.70" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="E03" data-to="E04" data-predicate="induces" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 40.57 98.00 C 48.42 98.00, 48.42 114.00, 56.27 114.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="50.42" y="108.20" text-anchor="middle">induces</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="E05" data-to="E06" data-predicate="inhibits" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 91.80 23.00 C 89.38 23.00, 89.38 39.00, 86.95 39.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 89.44 39.75 L 84.46 38.25" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="91.37" y="33.20" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="E06" data-to="E07" data-predicate="promotes" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 86.95 48.00 C 88.12 48.00, 88.12 89.00, 89.30 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="90.12" y="70.70" text-anchor="middle">promotes</text>
+    </g>
+    <g id="edge-R06" class="edge" data-relation-id="R06" data-from="E08" data-to="E09" data-predicate="binds" data-polarity="neutral" data-glyph="line">
+      <path class="edge-path" d="M 138.32 23.00 C 142.44 23.00, 142.44 39.00, 146.56 39.00" fill="none" stroke="#4A5560" stroke-width="1.0"/>
+      <text class="edge-label" x="144.44" y="33.20" text-anchor="middle">binds</text>
+    </g>
+    <g id="edge-R07" class="edge" data-relation-id="R07" data-from="E09" data-to="E10" data-predicate="activates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 146.56 48.00 C 142.64 48.00, 142.64 89.00, 138.73 89.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="144.65" y="70.70" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R08" class="edge" data-relation-id="R08" data-from="E10" data-to="E11" data-predicate="inhibits" data-polarity="negative" data-glyph="tee">
+      <path class="edge-path" d="M 138.73 98.00 C 127.35 98.00, 127.35 114.00, 115.97 114.00" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 117.47 116.13 L 114.47 111.87" stroke="#B3261E" stroke-width="1.1"/>
+      <text class="edge-label" x="129.35" y="108.20" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R09" class="edge" data-relation-id="R09" data-from="E11" data-to="E12" data-predicate="promotes" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 115.97 123.00 C 102.98 123.00, 102.98 139.00, 90.00 139.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="104.98" y="133.20" text-anchor="middle">promotes</text>
+    </g>
+    <g id="edge-R10" class="edge" data-relation-id="R10" data-from="E12" data-to="E13" data-predicate="activates" data-polarity="positive" data-glyph="arrow">
+      <path class="edge-path" d="M 90.00 148.00 C 90.00 148.00, 90.00 164.00, 90.00 164.00" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="92.00" y="158.20" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R11" class="edge" data-relation-id="R11" data-from="E03" data-to="E12" data-predicate="interacts_with" data-polarity="neutral" data-glyph="line">
+      <path class="edge-path" d="M 40.57 98.00 C 65.28 98.00, 65.28 139.00, 90.00 139.00" fill="none" stroke="#4A5560" stroke-width="1.0"/>
+      <text class="edge-label" x="67.29" y="120.70" text-anchor="middle">interacts with</text>
+    </g>
+    <g id="edge-R12" class="edge" data-relation-id="R12" data-from="E05" data-to="E14" data-predicate="part_of" data-polarity="neutral" data-glyph="contain">
+      <path class="edge-path" d="M 91.80 23.00 C 90.90 23.00, 90.90 64.00, 90.00 64.00" fill="none" stroke="#4A5560" stroke-width="1.0"/>
+      <rect x="90.00" y="64.00" width="0" height="0" data-note="containment"/>
+      <text class="edge-label" x="92.90" y="45.70" text-anchor="middle">part of</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-E01" class="node" data-entity-id="E01" data-type="process" data-group="" data-layer="0" data-label="DNA damage">
+      <rect class="node-box" x="31.61" y="14.00" width="23.74" height="9.00" rx="2.2" fill="#FDF2E3" stroke="#B4741C"/>
+      <text class="node-label" text-anchor="middle"><tspan x="43.48" y="19.54">DNA damage</tspan></text>
+    </g>
+    <g id="node-E05" class="node" data-entity-id="E05" data-type="molecule" data-group="" data-layer="0" data-label="p21 protein">
+      <rect class="node-box" x="81.34" y="14.00" width="20.92" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="91.80" y="19.54">p21 protein</tspan></text>
+    </g>
+    <g id="node-E08" class="node" data-entity-id="E08" data-type="reagent" data-group="" data-layer="0" data-label="Wnt ligand">
+      <rect class="node-box" x="128.26" y="14.00" width="20.13" height="9.00" rx="2.2" fill="#FBEAEA" stroke="#A63B3B"/>
+      <text class="node-label" text-anchor="middle"><tspan x="138.32" y="17.68">Wnt</tspan><tspan x="138.32" y="21.41">ligand</tspan></text>
+    </g>
+    <g id="node-E02" class="node" data-entity-id="E02" data-type="molecule" data-group="" data-layer="1" data-label="ATM kinase">
+      <rect class="node-box" x="19.53" y="39.00" width="21.70" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="30.38" y="44.54">ATM kinase</tspan></text>
+    </g>
+    <g id="node-E06" class="node" data-entity-id="E06" data-type="molecule" data-group="" data-layer="1" data-label="cyclin-dependent kinase 2">
+      <rect class="node-box" x="67.23" y="39.00" width="39.43" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="86.95" y="44.54">cyclin-dependent kinase 2</tspan></text>
+    </g>
+    <g id="node-E09" class="node" data-entity-id="E09" data-type="molecule" data-group="" data-layer="1" data-label="Frizzled receptor">
+      <rect class="node-box" x="132.66" y="39.00" width="27.81" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="146.56" y="42.68">Frizzled</tspan><tspan x="146.56" y="46.41">receptor</tspan></text>
+    </g>
+    <g id="node-E14" class="node" data-entity-id="E14" data-type="entity" data-group="" data-layer="1" data-label="CDK inhibitor complex">
+      <rect class="node-box" x="72.64" y="64.00" width="34.71" height="9.00" rx="2.2" fill="#F2F4F7" stroke="#5A6672"/>
+      <text class="node-label" text-anchor="middle"><tspan x="90.00" y="67.68">CDK inhibitor</tspan><tspan x="90.00" y="71.41">complex</tspan></text>
+    </g>
+    <g id="node-E03" class="node" data-entity-id="E03" data-type="molecule" data-group="" data-layer="2" data-label="p53">
+      <rect class="node-box" x="30.57" y="89.00" width="20.00" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="40.57" y="94.54">p53</tspan></text>
+    </g>
+    <g id="node-E07" class="node" data-entity-id="E07" data-type="process" data-group="" data-layer="2" data-label="G1/S transition">
+      <rect class="node-box" x="76.57" y="89.00" width="25.47" height="9.00" rx="2.2" fill="#FDF2E3" stroke="#B4741C"/>
+      <text class="node-label" text-anchor="middle"><tspan x="89.30" y="94.54">G1/S transition</tspan></text>
+    </g>
+    <g id="node-E10" class="node" data-entity-id="E10" data-type="molecule" data-group="" data-layer="2" data-label="Dishevelled">
+      <rect class="node-box" x="128.04" y="89.00" width="21.39" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="138.73" y="94.54">Dishevelled</tspan></text>
+    </g>
+    <g id="node-E04" class="node" data-entity-id="E04" data-type="process" data-group="" data-layer="3" data-label="p21 expression">
+      <rect class="node-box" x="43.30" y="114.00" width="25.94" height="9.00" rx="2.2" fill="#FDF2E3" stroke="#B4741C"/>
+      <text class="node-label" text-anchor="middle"><tspan x="56.27" y="119.54">p21 expression</tspan></text>
+    </g>
+    <g id="node-E11" class="node" data-entity-id="E11" data-type="molecule" data-group="" data-layer="3" data-label="glycogen synthase kinase 3">
+      <rect class="node-box" x="95.23" y="114.00" width="41.47" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="115.97" y="119.54">glycogen synthase kinase 3</tspan></text>
+    </g>
+    <g id="node-E12" class="node" data-entity-id="E12" data-type="molecule" data-group="" data-layer="4" data-label="beta-catenin">
+      <rect class="node-box" x="78.84" y="139.00" width="22.33" height="9.00" rx="2.2" fill="#E8F1FB" stroke="#2F6DA8"/>
+      <text class="node-label" text-anchor="middle"><tspan x="90.00" y="142.68">beta-cateni</tspan><tspan x="90.00" y="146.41">n</tspan></text>
+    </g>
+    <g id="node-E13" class="node" data-entity-id="E13" data-type="process" data-group="" data-layer="5" data-label="TCF transcription">
+      <rect class="node-box" x="75.78" y="164.00" width="28.44" height="9.00" rx="2.2" fill="#FDF2E3" stroke="#B4741C"/>
+      <text class="node-label" text-anchor="middle"><tspan x="90.00" y="167.68">TCF</tspan><tspan x="90.00" y="171.41">transcription</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="181.00">Legend</text>
+    <g data-legend-kind="relation" data-key="activates">
+      <path d="M 9.00 184.40 L 18.00 184.40" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="185.60">activates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="induces">
+      <path d="M 9.00 190.80 L 18.00 190.80" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="192.00">induces</text>
+    </g>
+    <g data-legend-kind="relation" data-key="inhibits">
+      <path d="M 9.00 197.20 L 18.00 197.20" stroke="#B3261E" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="198.40">inhibits</text>
+    </g>
+    <g data-legend-kind="relation" data-key="promotes">
+      <path d="M 9.00 203.60 L 18.00 203.60" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="204.80">promotes</text>
+    </g>
+    <g data-legend-kind="relation" data-key="binds">
+      <path d="M 9.00 210.00 L 18.00 210.00" stroke="#4A5560" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="211.20">binds</text>
+    </g>
+    <g data-legend-kind="relation" data-key="interacts_with">
+      <path d="M 9.00 216.40 L 18.00 216.40" stroke="#4A5560" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="217.60">interacts with</text>
+    </g>
+    <g data-legend-kind="relation" data-key="part_of">
+      <path d="M 9.00 222.80 L 18.00 222.80" stroke="#4A5560" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="224.00">part of</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="process">
+      <rect x="9.00" y="226.20" width="7" height="5" rx="1.2" fill="#FDF2E3" stroke="#B4741C" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="230.40">process</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="molecule">
+      <rect x="9.00" y="232.60" width="7" height="5" rx="1.2" fill="#E8F1FB" stroke="#2F6DA8" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="236.80">molecule</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="reagent">
+      <rect x="9.00" y="239.00" width="7" height="5" rx="1.2" fill="#FBEAEA" stroke="#A63B3B" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="243.20">reagent</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="entity">
+      <rect x="9.00" y="245.40" width="7" height="5" rx="1.2" fill="#F2F4F7" stroke="#5A6672" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="249.60">entity</text>
+    </g>
+  </g>
+</svg>

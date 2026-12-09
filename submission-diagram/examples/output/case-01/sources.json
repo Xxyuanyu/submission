@@ -1,0 +1,401 @@
+{
+  "schema": "diagram-sources/v1",
+  "case_id": "case-01",
+  "elements": [
+    {
+      "kind": "entity",
+      "id": "E01",
+      "label": "Nutrient stress",
+      "type": "entity",
+      "quote": "Nutrient stress",
+      "char_span": [
+        256,
+        271
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E02",
+      "label": "AMPK signalling",
+      "type": "entity",
+      "quote": "AMPK signalling",
+      "char_span": [
+        282,
+        297
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E03",
+      "label": "AMPK",
+      "type": "entity",
+      "quote": "AMPK",
+      "char_span": [
+        282,
+        286
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E04",
+      "label": "PGC-1alpha",
+      "type": "entity",
+      "quote": "PGC-1alpha",
+      "char_span": [
+        328,
+        338
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E05",
+      "label": "mitochondrial membrane potential",
+      "type": "entity",
+      "quote": "mitochondrial membrane potential",
+      "char_span": [
+        410,
+        442
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E06",
+      "label": "mitophagy",
+      "type": "entity",
+      "quote": "mitophagy",
+      "char_span": [
+        456,
+        465
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E07",
+      "label": "BAX translocation",
+      "type": "entity",
+      "quote": "BAX translocation",
+      "char_span": [
+        488,
+        505
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E08",
+      "label": "apoptosis",
+      "type": "entity",
+      "quote": "apoptosis",
+      "char_span": [
+        623,
+        632
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E09",
+      "label": "p53",
+      "type": "molecule",
+      "quote": "p53",
+      "char_span": [
+        672,
+        675
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E10",
+      "label": "p21",
+      "type": "entity",
+      "quote": "p21",
+      "char_span": [
+        717,
+        720
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E11",
+      "label": "CDK2 activity",
+      "type": "entity",
+      "quote": "CDK2 activity",
+      "char_span": [
+        775,
+        788
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E12",
+      "label": "E2F target genes",
+      "type": "entity",
+      "quote": "E2F target genes",
+      "char_span": [
+        893,
+        909
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E13",
+      "label": "CDK2",
+      "type": "entity",
+      "quote": "CDK2",
+      "char_span": [
+        775,
+        779
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E14",
+      "label": "Rb-E2F complex",
+      "type": "entity",
+      "quote": "Rb-E2F complex",
+      "char_span": [
+        809,
+        823
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E15",
+      "label": "G1/S checkpoint module",
+      "type": "entity",
+      "quote": "G1/S checkpoint module",
+      "char_span": [
+        945,
+        967
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E16",
+      "label": "CDK2-Rb axis",
+      "type": "entity",
+      "quote": "CDK2-Rb axis",
+      "char_span": [
+        1013,
+        1025
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E17",
+      "label": "Sulforaphane",
+      "type": "entity",
+      "quote": "Sulforaphane",
+      "char_span": [
+        1027,
+        1039
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E18",
+      "label": "p21 accumulation",
+      "type": "entity",
+      "quote": "p21 accumulation",
+      "char_span": [
+        1086,
+        1102
+      ]
+    },
+    {
+      "kind": "entity",
+      "id": "E19",
+      "label": "mTORC1",
+      "type": "entity",
+      "quote": "mTORC1",
+      "char_span": [
+        1173,
+        1179
+      ]
+    },
+    {
+      "kind": "relation",
+      "id": "R01",
+      "predicate": "activates",
+      "subject": "E01",
+      "object": "E02",
+      "quote": "Nutrient stress activates AMPK signalling, and AMPK in turn upregulates PGC-1alpha, t",
+      "char_span": [
+        256,
+        341
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R02",
+      "predicate": "upregulates",
+      "subject": "E03",
+      "object": "E04",
+      "quote": "Nutrient stress activates AMPK signalling, and AMPK in turn upregulates PGC-1alpha, the master regulator of mitochondrial biogenesi",
+      "char_span": [
+        256,
+        387
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R03",
+      "predicate": "promotes",
+      "subject": "E05",
+      "object": "E06",
+      "quote": "PGC-1alpha enhances mitochondrial membrane potential and promotes mitophagy.",
+      "char_span": [
+        390,
+        466
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R04",
+      "predicate": "enhances",
+      "subject": "E04",
+      "object": "E05",
+      "quote": "PGC-1alpha enhances mitochondrial membrane potential and promotes mitophagy.",
+      "char_span": [
+        390,
+        466
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R05",
+      "predicate": "suppresses",
+      "subject": "E06",
+      "object": "E07",
+      "quote": "Mitophagy suppresses BAX translocation to the outer mitochondrial membrane.",
+      "char_span": [
+        467,
+        542
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R06",
+      "predicate": "inhibits",
+      "subject": "E06",
+      "object": "E08",
+      "quote": "translocation is required for the effector step, mitophagy inhibits apoptosis in senescent fibroblasts.",
+      "char_span": [
+        555,
+        658
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R07",
+      "predicate": "activates",
+      "subject": "E09",
+      "object": "E10",
+      "quote": "In parallel, p53 accumulates in the nucleus and activates p21, which reinforces the growth arrest.",
+      "char_span": [
+        659,
+        757
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R08",
+      "predicate": "reduces",
+      "subject": "E10",
+      "object": "E11",
+      "quote": "p21 also reduces CDK2 activity.",
+      "char_span": [
+        758,
+        789
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R09",
+      "predicate": "suppresses",
+      "subject": "E11",
+      "object": "E12",
+      "quote": "x, so loss of CDK2 activity keeps Rb hypophosphorylated and suppresses E2F target genes.",
+      "char_span": [
+        822,
+        910
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R10",
+      "predicate": "represses",
+      "subject": "E13",
+      "object": "E14",
+      "quote": "CDK2 represses the Rb-E2F complex, so loss of CDK2 activity keeps Rb hypop",
+      "char_span": [
+        790,
+        864
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R11",
+      "predicate": "part_of",
+      "subject": "E14",
+      "object": "E15",
+      "quote": "The Rb-E2F complex is part of the G1/S checkpoint module, and the G1/S checkpoint module",
+      "char_span": [
+        911,
+        999
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R12",
+      "predicate": "contains",
+      "subject": "E15",
+      "object": "E16",
+      "quote": "the G1/S checkpoint module, and the G1/S checkpoint module contains the CDK2-Rb axis.",
+      "char_span": [
+        941,
+        1026
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R13",
+      "predicate": "blocks",
+      "subject": "E17",
+      "object": "E18",
+      "quote": "Sulforaphane, a naturally occurring isothiocyanate, blocks p21 accumulation and thereby reduces the senolytic resistan",
+      "char_span": [
+        1027,
+        1145
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "relation",
+      "id": "R14",
+      "predicate": "interacts_with",
+      "subject": "E19",
+      "object": "E03",
+      "quote": "Finally, mTORC1 interacts with AMPK and antagonises its pro-biogenic output.",
+      "char_span": [
+        1164,
+        1240
+      ],
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "entities": 19,
+    "relations": 14
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "case-02",
+  "figure_id": "Figure 7",
+  "figure_kind": "editable_relationship_schematic",
+  "caption": "Wnt and DNA-damage signals converge on the p53 network",
+  "task": "按显式图规范绘制可编辑关系示意图，并在源 SVG 上原地修改一个标签，要求其余图元与溯源属性保持不变。",
+  "material": "material.md",
+  "graph_file": "graph.json",
+  "panels": 1,
+  "canvas": {"width_mm": 180.0, "height_mm": 0.0, "margin_mm": 8.0},
+  "export": {"png_dpi": 300, "target_width_mm": 180.0},
+  "output_contract": ["editable_source", "export", "sources", "change_log",
+                      "export_check", "check", "uncertainty", "status"],
+  "edits": [
+    {"op": "relabel_node", "target": "node-E02", "value": "ATM"},
+    {"op": "set_edge_condition", "target": "edge-R02", "value": "after DNA damage"}
+  ],
+  "source": "示例材料：为演示显式规范与原地编辑构建的自洽合成段落，非平台正式案例"
+}
