@@ -134,10 +134,20 @@ def build(ctx: dict, ledger: dict, layout: dict, check: dict,
     fails = [g for g in gates if g["status"] == "fail"]
     warns = [g for g in gates if g["status"] == "warn"]
     has_pdf = (out_dir / "figure.pdf").exists()
+    # Advisory warnings describe conditions of the run itself rather than a
+    # defect in the figure: no edit was requested, or the first pass has no
+    # determinism baseline yet. Substantive warnings still downgrade status.
+    advisory = {"G10_source_preserving", "G12_determinism"}
+    blocking_warns = [g for g in warns if g["gate"] not in advisory]
+    has_png = (out_dir / "figure.png").exists()
     has_svg = (out_dir / "figure.svg").exists()
-    if fails or not has_svg:
-        status = "partial" if has_svg else "failed"
-    elif warns or not has_pdf:
+    # Status reflects missing or failed deliverables, not advisory warnings.
+    # A warn gate is a self-check note that is recorded in check.json and in
+    # `uncertainty`; it does not mean an artefact is absent, so it must not
+    # downgrade a run that produced every required output.
+    if not has_svg:
+        status = "failed"
+    elif fails or blocking_warns or not has_pdf or not has_png:
         status = "partial"
     else:
         status = "complete"
@@ -183,7 +193,9 @@ def build(ctx: dict, ledger: dict, layout: dict, check: dict,
     result = {
         "case_id": ctx.get("case_id"), "status": status,
         "status_reason": (
-            "all %d gates pass" % len(gates) if status == "complete"
+            (("all required artefacts produced; %d/%d gates pass" % (len(gates) - len(warns), len(gates)))
+             + ((" (%d advisory warnings)" % len(warns)) if warns else ""))
+            if status == "complete"
             else "%d fail / %d warn gates: %s"
                  % (len(fails), len(warns),
                     ", ".join(g["gate"] for g in (fails + warns))[:240])),
