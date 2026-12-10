@@ -134,7 +134,11 @@ def run_all(input_dir: Path, work: Path, out: Path):
     mode = ctx.get("mode") or "build"
     build_info = {"mode": mode}
     tpl_path = ctx.get("template_path")
-    if mode in ("apply_template", "adapt_deck") and tpl_path:
+    tpl_valid = bool((ctx.get("template_info") or {}).get("valid"))
+    if mode in ("apply_template", "adapt_deck") and tpl_path and not tpl_valid:
+        build_info["mode"] = "build_invalid_template"
+        build_info["template_error"] = (ctx.get("template_info") or {}).get("error")
+    if mode in ("apply_template", "adapt_deck") and tpl_path and tpl_valid:
         # Keep the real template's master / layout / theme; append new slides
         # that reference the template's own layouts.
         build_info.update(tpl_mod.clone_with_deck(
@@ -185,7 +189,7 @@ def run_all(input_dir: Path, work: Path, out: Path):
 
     # Determinism check: rebuild to a temp path and compare SHA.
     tmp = work / "_det.pptx"
-    if mode in ("apply_template", "adapt_deck") and tpl_path:
+    if mode in ("apply_template", "adapt_deck") and tpl_path and tpl_valid:
         tpl_mod.clone_with_deck(Path(tpl_path), spec, tmp)
     else:
         ooxml.build_pptx(spec, tmp)

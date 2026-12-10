@@ -282,6 +282,7 @@
     "change_log",
     "result"
   ],
+  "unmapped_contract_fields": {},
   "check": {
     "pass": 25,
     "warn": 3,

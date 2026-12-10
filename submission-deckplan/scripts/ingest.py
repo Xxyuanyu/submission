@@ -295,6 +295,23 @@ def _decode_b64_pptx(path: Path) -> Path | None:
         return None
 
 
+def _safe_template(tpl, path):
+    """A declared-but-broken .pptx must not abort the run.
+
+    The deck still gets built from the internal master; G17 then reports the
+    template as invalid so the caller knows the look is not inherited.
+    """
+    try:
+        info = tpl.read_template(path)
+        # read_template already reports validity; never upgrade a failed read.
+        info.setdefault("valid", False)
+        return info
+    except Exception as exc:
+        return {"valid": False, "error": "%s: %s" % (type(exc).__name__, exc),
+                "parts": [], "layouts": [], "masters": [], "theme": {},
+                "slide_size": {}, "path": str(path)}
+
+
 def normalise(input_dir: Path, work_dir: Path) -> dict:
     input_dir = Path(input_dir).resolve()
     work_dir = Path(work_dir).resolve()
@@ -401,8 +418,8 @@ def normalise(input_dir: Path, work_dir: Path) -> dict:
             start_deck_path = declared_deck
     if start_deck_path is not None and template_path == start_deck_path:
         template_path = None
-    template_info = tpl.read_template(template_path) if template_path else None
-    start_deck_info = tpl.read_template(start_deck_path) if start_deck_path else None
+    template_info = _safe_template(tpl, template_path) if template_path else None
+    start_deck_info = _safe_template(tpl, start_deck_path) if start_deck_path else None
     mode = ("adapt_deck" if start_deck_path else
             ("apply_template" if template_path else "build"))
 

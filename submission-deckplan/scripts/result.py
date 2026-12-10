@@ -153,6 +153,7 @@ def build_result(ctx: dict, deck: dict, check_report: dict, out: Path) -> dict:
     artifacts = {}
     adapted = (out / "presentation_edited.pptx").exists() and \
               (ctx.get("mode") == "adapt_deck" or (out / "page_edits.json").exists())
+    unmapped_fields = {}
     for f in contract:
         key = f if isinstance(f, str) else (f.get("name") or f.get("field") or "")
         key = str(key).strip()
@@ -162,6 +163,13 @@ def build_result(ctx: dict, deck: dict, check_report: dict, out: Path) -> dict:
             target = "presentation_edited.pptx"
         if target and ((out / target).exists() or target == "result.json"):
             artifacts[key] = target
+        elif not target:
+            # The organiser's contract may name a field we have no artefact for.
+            # Say so in-band instead of silently dropping the field.
+            unmapped_fields[key] = {"available": False,
+                                    "note": "no artefact mapped to this contract field; "
+                                            "the deck, plan and evidence map are the closest "
+                                            "deliverables"}
 
     plan_rec = _plan_record(work)
     qa_rec = _qa_record(work)
@@ -183,6 +191,7 @@ def build_result(ctx: dict, deck: dict, check_report: dict, out: Path) -> dict:
         "qa": qa_rec,
         "artifacts": artifacts,
         "output_contract": contract,
+        "unmapped_contract_fields": unmapped_fields,
         "check": {
             "pass": check_report.get("pass"),
             "warn": check_report.get("warn"),
@@ -202,6 +211,8 @@ def build_result(ctx: dict, deck: dict, check_report: dict, out: Path) -> dict:
             "not_measured": list((qa_rec or {}).get("unhandled_challenges") or []),
         },
     }
+    for k in unmapped_fields:
+        result.setdefault(k, unmapped_fields[k])
     dump_json(out / "result.json", result)
     return result
 

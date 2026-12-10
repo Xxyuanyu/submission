@@ -80,7 +80,7 @@
     {
       "gate": "G16_contract_fields",
       "status": "pass",
-      "detail": "unmapped fields=[]"
+      "detail": "all mapped fields present; unrecognised names passed through=[]"
     },
     {
       "gate": "G17_template_fidelity",
@@ -127,7 +127,7 @@
     {
       "gate": "G25_qa_coverage",
       "status": "pass",
-      "detail": "questions=4 categories=['data', 'limitation', 'mechanism', 'method'] with_page=4 with_evidence=4"
+      "detail": "questions=4 (need 4) categories=['data', 'limitation', 'mechanism', 'method'] with_page=4 with_evidence=4"
     },
     {
       "gate": "G26_audience_fit",

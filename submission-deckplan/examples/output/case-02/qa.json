@@ -24,8 +24,8 @@
       "question": "Under what condition was that number obtained, what were the repeats and controls?",
       "why_asked": "reviewers check comparability before the claim",
       "answer_points": [
-        "Cu-CHA-1wt：formulation = Cu-CHA-1wt",
-        "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor.",
+        "Cu-CHA-1wt：Methanol_selectivity_percent = 68.0 %",
+        "Selectivity and conversion were measured for four catalyst formulations.",
         "However, the long-term stability under fluctuating feed was not addressed."
       ],
       "answered_on_slide": 4,
@@ -35,17 +35,17 @@
         {
           "type": "data_cell",
           "source_file": "results.csv",
-          "column": "formulation",
+          "column": "Methanol_selectivity_percent",
           "row": 0,
-          "value": "Cu-CHA-1wt",
-          "unit": ""
+          "value": "68.0",
+          "unit": "%"
         },
         {
           "type": "text_span",
           "source_file": "source_text",
-          "char_start": 348,
-          "char_end": 426,
-          "quote": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+          "char_start": 541,
+          "char_end": 613,
+          "quote": "Selectivity and conversion were measured for four catalyst formulations."
         },
         {
           "type": "text_span",

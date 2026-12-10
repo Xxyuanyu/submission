@@ -216,15 +216,22 @@ def check(work: Path, out: Path) -> dict:
         "cuts": "plan.json",
     }
     produced_later = {"result.json", "check.json", "sources.json"}
-    unmapped = []
+    missing_target, unknown = [], []
     for f in contract:
         key = f if isinstance(f, str) else (f.get("name") or f.get("field") or "")
         k = str(key).strip()
         target = field_map.get(k)
-        if target and target not in produced and target not in produced_later:
-            unmapped.append(k)
-    _gate(results, "G16_contract_fields", not unmapped,
-          "unmapped fields=%s" % unmapped)
+        if not target:
+            unknown.append(k)
+        elif target not in produced and target not in produced_later:
+            missing_target.append(k)
+    if missing_target:
+        _gate(results, "G16_contract_fields", False,
+              "field mapped to a missing artefact=%s" % missing_target)
+    else:
+        _gate(results, "G16_contract_fields", True,
+              "all mapped fields present; unrecognised names passed through=%s"
+              % unknown, warn_only=bool(unknown))
 
     # G17: when a real template was supplied, its master/layout/theme must
     # survive byte-for-byte in the produced deck.
@@ -399,11 +406,15 @@ def check(work: Path, out: Path) -> dict:
     qs = qa.get("questions") or []
     cats = set(counts.get("categories") or [])
     with_ev = sum(1 for q in qs if q.get("evidence"))
-    ok = (counts.get("total", 0) >= 4 and len(cats) >= 3
+    thin = len(ledger.get("claims") or []) < 6
+    need_q = 3 if thin else 4
+    ok = (counts.get("total", 0) >= need_q and len(cats) >= 3
           and counts.get("with_page", 0) >= 3 and with_ev >= 3)
     _gate(results, "G25_qa_coverage", ok,
-          "questions=%s categories=%s with_page=%s with_evidence=%d"
-          % (counts.get("total"), sorted(cats), counts.get("with_page"), with_ev))
+          "questions=%s (need %d) categories=%s with_page=%s with_evidence=%d%s"
+          % (counts.get("total"), need_q, sorted(cats), counts.get("with_page"),
+             with_ev, "; thin material" if thin else ""),
+          warn_only=thin and counts.get("total", 0) >= 3)
 
     # G26: audience profile drives background depth and glossary.
     aud = plan.get("audience") or {}
