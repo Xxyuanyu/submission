@@ -1,0 +1,89 @@
+{
+  "schema": "check-report/v1",
+  "case_id": "ppt-case-02",
+  "gates": [
+    {
+      "gate": "G01_pptx_valid",
+      "status": "pass",
+      "detail": "valid OOXML presentation package"
+    },
+    {
+      "gate": "G02_parts_present",
+      "status": "pass",
+      "detail": "core parts present=True"
+    },
+    {
+      "gate": "G03_master_layouts",
+      "status": "pass",
+      "detail": "masters=1 layouts=5"
+    },
+    {
+      "gate": "G04_editable_text",
+      "status": "pass",
+      "detail": "editable <a:t> runs=22"
+    },
+    {
+      "gate": "G05_notes_present",
+      "status": "pass",
+      "detail": "notes slides=7 text runs=14"
+    },
+    {
+      "gate": "G06_page_claims",
+      "status": "pass",
+      "detail": "titled pages=7/7"
+    },
+    {
+      "gate": "G07_evidence_mapping",
+      "status": "pass",
+      "detail": "pages with evidence=6/7"
+    },
+    {
+      "gate": "G08_narrative_coverage",
+      "status": "pass",
+      "detail": "roles present=['conclusion', 'method', 'question', 'result']"
+    },
+    {
+      "gate": "G09_slide_budget",
+      "status": "pass",
+      "detail": "slides=7 cap=10"
+    },
+    {
+      "gate": "G10_preview_pdf",
+      "status": "pass",
+      "detail": "pdf exists=True bytes=5610"
+    },
+    {
+      "gate": "G11_preview_png",
+      "status": "pass",
+      "detail": "preview png exists=True"
+    },
+    {
+      "gate": "G12_source_edit",
+      "status": "pass",
+      "detail": "structural/notes preserved=True"
+    },
+    {
+      "gate": "G13_grounding_span",
+      "status": "pass",
+      "detail": "prose claims with in-range spans=11/11"
+    },
+    {
+      "gate": "G14_units_preserved",
+      "status": "pass",
+      "detail": "data claims=16 (unit inferred from column)"
+    },
+    {
+      "gate": "G15_determinism",
+      "status": "pass",
+      "detail": "pptx sha stable across two runs=True"
+    },
+    {
+      "gate": "G16_contract_fields",
+      "status": "pass",
+      "detail": "unmapped fields=[]"
+    }
+  ],
+  "pass": 16,
+  "warn": 0,
+  "fail": 0
+}

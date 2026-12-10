@@ -1,0 +1,14 @@
+{
+  "case_id": "ppt-case-02",
+  "task": "Prepare a 10-minute conference talk from the study material and results table.",
+  "audience": "conference audience",
+  "time_minutes": 10,
+  "max_slides": 10,
+  "venue": "International Conference",
+  "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+  "material": ["paper.md", "results.csv"],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "preview", "export_report", "change_log", "result"
+  ]
+}

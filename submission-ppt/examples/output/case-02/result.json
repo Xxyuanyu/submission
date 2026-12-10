@@ -1,0 +1,52 @@
+{
+  "schema": "result/v1",
+  "case_id": "ppt-case-02",
+  "status": "complete",
+  "status_reason": "all gates passed",
+  "presentation": "presentation.pptx",
+  "slide_count": 7,
+  "audience": "conference audience",
+  "time_minutes": 10,
+  "narrative_coverage": {
+    "roles_present": [
+      "question",
+      "method",
+      "result",
+      "conclusion"
+    ],
+    "content_pages": 6,
+    "with_evidence": 6,
+    "with_notes": 7
+  },
+  "artifacts": {
+    "editable_presentation": "presentation.pptx",
+    "evidence_map": "sources.json",
+    "speaker_notes": "presentation.pptx",
+    "preview": "deck-preview.png",
+    "export_report": "export_report.json",
+    "change_log": "change_log.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 16,
+    "warn": 0,
+    "fail": 0
+  },
+  "uncertainty": {
+    "notes": [
+      "Page-level claims are grounded to char spans / data cells in sources.json.",
+      "Speaker notes are generated to explain conditions, not to repeat on-slide text.",
+      "PDF/PNG preview backend is recorded in export_report.json."
+    ],
+    "missing_inputs": []
+  }
+}

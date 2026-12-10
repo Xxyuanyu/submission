@@ -1,0 +1,19 @@
+{
+  "schema": "export-report/v1",
+  "backend": "stdlib",
+  "page_size_mm": {
+    "width": 338.67,
+    "height": 190.5
+  },
+  "slide_count": 7,
+  "pdf": "deck.pdf",
+  "pdf_bytes": 5612,
+  "pdf_sha256": "c3684c107fb41932d967810676beebad5627cab5d60ce65b3b9336b954e7d682",
+  "font_embedded": false,
+  "png_pages": 1,
+  "preview_png": "deck-preview.png",
+  "preview_png_bytes": 26127,
+  "preview_png_sha256": "dc1b04630350d69589a1286022aabb3d0ea4af0268d7c519338fe5954ad97270",
+  "preview_png_size": "1280x720",
+  "png_note": "Slide-1 preview rendered from deck content via Pillow."
+}

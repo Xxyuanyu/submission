@@ -1,0 +1,107 @@
+{
+  "schema": "deck-structure/v1",
+  "case_id": "ppt-case-03",
+  "slide_count": 5,
+  "audience": "课题组组会",
+  "time_minutes": 8,
+  "minutes_per_slide": 1.6,
+  "language": "zh",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "柔性钙钛矿太阳能电池的界面工程",
+      "subtitle": "组会汇报 · 8 分钟",
+      "bullets": [],
+      "two_col": null,
+      "evidence": [
+        "摘要"
+      ],
+      "notes": "开场说明为什么柔性器件重要。",
+      "role": "content",
+      "accent": null
+    },
+    {
+      "layout": "content",
+      "title": "研究问题",
+      "subtitle": "",
+      "bullets": [
+        "如何在弯折条件下保持器件效率？",
+        "界面缺陷是主要限制因素。"
+      ],
+      "two_col": null,
+      "evidence": [
+        "引言第2段"
+      ],
+      "notes": "强调弯折稳定性这一核心问题。",
+      "role": "question",
+      "accent": null
+    },
+    {
+      "layout": "two_col",
+      "title": "方法",
+      "subtitle": "",
+      "bullets": [],
+      "two_col": [
+        [
+          "引入二维钝化层",
+          "旋涂工艺"
+        ],
+        [
+          "对照器件",
+          "弯折1000次测试"
+        ]
+      ],
+      "evidence": [
+        "实验部分"
+      ],
+      "notes": "说明对照组设置。",
+      "role": "method",
+      "accent": null
+    },
+    {
+      "layout": "content",
+      "title": "核心结果",
+      "subtitle": "",
+      "bullets": [
+        "光电转换效率达到23.4%",
+        "弯折1000次后保持92%初始效率"
+      ],
+      "two_col": null,
+      "evidence": [
+        "图2",
+        "表1"
+      ],
+      "notes": "逐个数字讲，注意条件。",
+      "role": "result",
+      "accent": null
+    },
+    {
+      "layout": "closing",
+      "title": "结论",
+      "subtitle": "",
+      "bullets": [
+        "界面钝化显著提升柔性器件稳定性"
+      ],
+      "two_col": null,
+      "evidence": [
+        "结论段"
+      ],
+      "notes": "回到研究问题收尾。",
+      "role": "conclusion",
+      "accent": null
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "conclusion",
+      "content",
+      "method",
+      "question",
+      "result"
+    ],
+    "content_pages": 4,
+    "with_evidence": 5,
+    "with_notes": 5
+  },
+  "source": "explicit-spec"
+}

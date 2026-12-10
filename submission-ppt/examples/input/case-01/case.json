@@ -1,0 +1,17 @@
+{
+  "case_id": "ppt-case-01",
+  "task": "Turn the paper material into a 6-minute academic talk for a research seminar.",
+  "audience": "research seminar",
+  "time_minutes": 6,
+  "max_slides": 7,
+  "venue": "Lab Seminar Series",
+  "title": "Targeted Drug Delivery via pH-Responsive Nanoparticles",
+  "material": ["paper.md"],
+  "edits": [
+    {"op": "retitle", "page": 2, "text": "The Central Question"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "preview", "export_report", "change_log", "result"
+  ]
+}

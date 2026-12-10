@@ -1,0 +1,116 @@
+{
+  "schema": "deck-structure/v1",
+  "case_id": "ppt-case-02",
+  "slide_count": 7,
+  "audience": "conference audience",
+  "time_minutes": 10,
+  "minutes_per_slide": 1.4,
+  "language": "auto",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+      "subtitle": "International Conference · for conference audience · 10 min",
+      "bullets": [],
+      "evidence": [],
+      "notes": "Opening: state the single question this work answers and why it matters. Set the scope; do not read the slide text aloud.",
+      "role": "title"
+    },
+    {
+      "layout": "content",
+      "title": "Research Question",
+      "bullets": [
+        "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at…"
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[224:339]"
+      ],
+      "notes": "Frame the gap: what was unknown before this work and why answering it matters. Emphasise that the study tests a specific, falsifiable question.",
+      "role": "question"
+    },
+    {
+      "layout": "content",
+      "title": "Method",
+      "bullets": [
+        "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[348:426]"
+      ],
+      "notes": "Explain the design choice briefly: why this method answers the question. Name the cohort/data and the key control; mention what was held constant.",
+      "role": "method"
+    },
+    {
+      "layout": "two_col",
+      "title": "Key Result",
+      "bullets": [
+        "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity.",
+        "Conversion and selectivity varied across formulations, as summarised in the results table."
+      ],
+      "two_col": [
+        [
+          "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity."
+        ],
+        [
+          "Conversion and selectivity varied across formulations, as summarised in the results table."
+        ]
+      ],
+      "evidence": [
+        "source_text[623:706]",
+        "source_text[707:797]"
+      ],
+      "notes": "Walk through the number, not the sentence: state the direction, magnitude and the condition (dataset / subgroup). If challenged, cite the evidence line.",
+      "role": "result"
+    },
+    {
+      "layout": "content",
+      "title": "Conclusion",
+      "bullets": [
+        "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation."
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[864:960]"
+      ],
+      "notes": "State the conclusion with its scope. Connect it back to the question on slide 2.",
+      "role": "conclusion"
+    },
+    {
+      "layout": "content",
+      "title": "Limitations & Outlook",
+      "bullets": [
+        "However, the long-term stability under fluctuating feed was not addressed."
+      ],
+      "evidence": [
+        "source_text[1033:1107]"
+      ],
+      "notes": "Be candid about scope. If asked, point to the exact condition under which the result holds; distinguish what was shown from what is inferred.",
+      "role": "limitation"
+    },
+    {
+      "layout": "closing",
+      "title": "Take-home Message",
+      "bullets": [
+        "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation."
+      ],
+      "evidence": [
+        "source_text[864:960]"
+      ],
+      "notes": "Close with the one sentence the audience should remember. Invite questions; refer back to the evidence line if a number is challenged.",
+      "role": "closing"
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "question",
+      "method",
+      "result",
+      "conclusion"
+    ],
+    "content_pages": 6,
+    "with_evidence": 6,
+    "with_notes": 7
+  }
+}

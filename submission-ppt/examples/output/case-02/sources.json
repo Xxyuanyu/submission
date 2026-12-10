@@ -1,0 +1,157 @@
+{
+  "schema": "evidence-map/v1",
+  "case_id": "ppt-case-02",
+  "source_files": [
+    "paper.md",
+    "results.csv"
+  ],
+  "missing": [],
+  "pages": [
+    {
+      "page": 1,
+      "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+      "role": "title",
+      "on_slide_evidence": [],
+      "source_links": [],
+      "notes": "Opening: state the single question this work answers and why it matters. Set the scope; do not read the slide text aloud."
+    },
+    {
+      "page": 2,
+      "title": "Research Question",
+      "role": "question",
+      "on_slide_evidence": [
+        "source_text[224:339]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 224,
+          "char_end": 339,
+          "quote": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions."
+        }
+      ],
+      "notes": "Frame the gap: what was unknown before this work and why answering it matters. Emphasise that the study tests a specific, falsifiable question."
+    },
+    {
+      "page": 3,
+      "title": "Method",
+      "role": "method",
+      "on_slide_evidence": [
+        "source_text[348:426]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 348,
+          "char_end": 426,
+          "quote": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 427,
+          "char_end": 492,
+          "quote": "Catalytic tests were performed at 250 degrees Celsius and 20 bar."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 493,
+          "char_end": 540,
+          "quote": "Products were quantified by gas chromatography."
+        }
+      ],
+      "notes": "Explain the design choice briefly: why this method answers the question. Name the cohort/data and the key control; mention what was held constant."
+    },
+    {
+      "page": 4,
+      "title": "Key Result",
+      "role": "result",
+      "on_slide_evidence": [
+        "source_text[623:706]",
+        "source_text[707:797]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 623,
+          "char_end": 706,
+          "quote": "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 707,
+          "char_end": 797,
+          "quote": "Conversion and selectivity varied across formulations, as summarised in the results table."
+        },
+        {
+          "type": "data_cell",
+          "source_file": "results.csv",
+          "column": "formulation",
+          "row": 0,
+          "value": "Cu-CHA-1wt",
+          "unit": ""
+        }
+      ],
+      "notes": "Walk through the number, not the sentence: state the direction, magnitude and the condition (dataset / subgroup). If challenged, cite the evidence line."
+    },
+    {
+      "page": 5,
+      "title": "Conclusion",
+      "role": "conclusion",
+      "on_slide_evidence": [
+        "source_text[864:960]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 864,
+          "char_end": 960,
+          "quote": "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 961,
+          "char_end": 1019,
+          "quote": "The approach could enable distributed methanol production."
+        }
+      ],
+      "notes": "State the conclusion with its scope. Connect it back to the question on slide 2."
+    },
+    {
+      "page": 6,
+      "title": "Limitations & Outlook",
+      "role": "limitation",
+      "on_slide_evidence": [
+        "source_text[1033:1107]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1033,
+          "char_end": 1107,
+          "quote": "However, the long-term stability under fluctuating feed was not addressed."
+        }
+      ],
+      "notes": "Be candid about scope. If asked, point to the exact condition under which the result holds; distinguish what was shown from what is inferred."
+    },
+    {
+      "page": 7,
+      "title": "Take-home Message",
+      "role": "closing",
+      "on_slide_evidence": [
+        "source_text[864:960]"
+      ],
+      "source_links": [],
+      "notes": "Close with the one sentence the audience should remember. Invite questions; refer back to the evidence line if a number is challenged."
+    }
+  ],
+  "unmapped_claim_roles": []
+}

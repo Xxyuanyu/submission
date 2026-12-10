@@ -1,0 +1,15 @@
+{
+  "schema": "change-log/v1",
+  "edits": [
+    {
+      "op": "retitle",
+      "page": 2,
+      "ok": true,
+      "old": "",
+      "new": "The Central Question",
+      "reason": "ok"
+    }
+  ],
+  "applied": 1,
+  "failed": 0
+}

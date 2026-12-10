@@ -1,0 +1,101 @@
+{
+  "schema": "evidence-map/v1",
+  "case_id": "ppt-case-03",
+  "source_files": [
+    "paper_zh.md"
+  ],
+  "missing": [],
+  "pages": [
+    {
+      "page": 1,
+      "title": "柔性钙钛矿太阳能电池的界面工程",
+      "role": "content",
+      "on_slide_evidence": [
+        "摘要"
+      ],
+      "source_links": [],
+      "notes": "开场说明为什么柔性器件重要。"
+    },
+    {
+      "page": 2,
+      "title": "研究问题",
+      "role": "question",
+      "on_slide_evidence": [
+        "引言第2段"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 60,
+          "char_end": 106,
+          "quote": "研究问题。我们旨在解决如何在反复弯折条件下保持器件效率的问题。界面缺陷被认为是主要限制因素。"
+        }
+      ],
+      "notes": "强调弯折稳定性这一核心问题。"
+    },
+    {
+      "page": 3,
+      "title": "方法",
+      "role": "method",
+      "on_slide_evidence": [
+        "实验部分"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 107,
+          "char_end": 171,
+          "quote": "方法。我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。设置未钝化的对照器件，并进行弯折1000次循环测试。"
+        }
+      ],
+      "notes": "说明对照组设置。"
+    },
+    {
+      "page": 4,
+      "title": "核心结果",
+      "role": "result",
+      "on_slide_evidence": [
+        "图2",
+        "表1"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 172,
+          "char_end": 220,
+          "quote": "结果。器件的光电转换效率达到23.4%。弯折1000次后仍保持92%的初始效率，显著优于对照组。"
+        }
+      ],
+      "notes": "逐个数字讲，注意条件。"
+    },
+    {
+      "page": 5,
+      "title": "结论",
+      "role": "conclusion",
+      "on_slide_evidence": [
+        "结论段"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 0,
+          "char_end": 0,
+          "quote": "柔性钙钛矿太阳能电池的界面工程 背景。柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战。"
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 221,
+          "char_end": 260,
+          "quote": "结论。界面钝化显著提升了柔性器件的弯折稳定性。这一方法为可穿戴光伏提供了可能。"
+        }
+      ],
+      "notes": "回到研究问题收尾。"
+    }
+  ],
+  "unmapped_claim_roles": []
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "ppt-case-03",
+  "task": "用中文材料制作一份 8 分钟组会汇报 PPT。",
+  "audience": "课题组组会",
+  "time_minutes": 8,
+  "max_slides": 9,
+  "venue": "组会",
+  "language": "zh",
+  "title": "柔性钙钛矿太阳能电池的界面工程",
+  "material": ["paper_zh.md"],
+  "slides": [
+    {"layout": "title", "title": "柔性钙钛矿太阳能电池的界面工程", "subtitle": "组会汇报 · 8 分钟", "evidence": ["摘要"], "notes": "开场说明为什么柔性器件重要。"},
+    {"layout": "content", "title": "研究问题", "bullets": ["如何在弯折条件下保持器件效率？", "界面缺陷是主要限制因素。"], "evidence": ["引言第2段"], "notes": "强调弯折稳定性这一核心问题。"},
+    {"layout": "two_col", "title": "方法", "two_col": [["引入二维钝化层", "旋涂工艺"], ["对照器件", "弯折1000次测试"]], "evidence": ["实验部分"], "notes": "说明对照组设置。"},
+    {"layout": "content", "title": "核心结果", "bullets": ["光电转换效率达到23.4%", "弯折1000次后保持92%初始效率"], "evidence": ["图2", "表1"], "notes": "逐个数字讲，注意条件。"},
+    {"layout": "closing", "title": "结论", "bullets": ["界面钝化显著提升柔性器件稳定性"], "evidence": ["结论段"], "notes": "回到研究问题收尾。"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "preview", "export_report", "change_log", "result"
+  ]
+}
