@@ -121,6 +121,7 @@ SURFACE = {
                         "回流至", "返回到", "循环至", "回用至"],
     "returns_to":      ["returns to", "returned to", "回到", "返回"],
     "connects_to":     ["connects to", "connected to", "connected with", "is connected to",
+                        "fitted to", "mounted on", "attached to", "joined to",
                         "linked to", "linked with", "连接到", "相连", "连接至"],
     "coupled_to":      ["coupled to", "coupled with", "耦合到", "联接"],
     "heats":           ["heats", "heat", "heated by", "heated to", "加热", "加热至"],
@@ -135,7 +136,9 @@ SURFACE = {
     "parallel_with":   ["in parallel with", "parallel to", "simultaneously with",
                         "并行", "同步"],
     "part_of":         ["part of", "subunit of", "belongs to", "属于", "组成部分"],
-    "contains":        ["contains", "housing", "houses", "包含", "装有"],
+    "contains":        ["contains", "housing", "houses", "equipped with",
+                        "fitted with", "mounted with", "provided with",
+                        "包含", "装有", "配有", "配备"],
     "blocks":          ["blocks", "blocked by", "stops", "阻断", "阻止"],
     "stops":           ["stops", "stopped by", "停止"],
 }

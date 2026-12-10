@@ -145,9 +145,12 @@ def build(ctx: dict, ledger: dict, layout: dict, check: dict,
     # A warn gate is a self-check note that is recorded in check.json and in
     # `uncertainty`; it does not mean an artefact is absent, so it must not
     # downgrade a run that produced every required output.
-    if not has_svg:
+    n_ent, n_rel = len(kept), len(rels)
+    if not has_svg or n_ent == 0:
+        # An empty canvas is not a finished figure: say so instead of claiming
+        # completeness because every gate that could run happened to pass.
         status = "failed"
-    elif fails or blocking_warns or not has_pdf or not has_png:
+    elif fails or blocking_warns or not has_pdf or not has_png or n_rel == 0:
         status = "partial"
     else:
         status = "complete"
@@ -193,6 +196,9 @@ def build(ctx: dict, ledger: dict, layout: dict, check: dict,
     result = {
         "case_id": ctx.get("case_id"), "status": status,
         "status_reason": (
+            ("no grounded element could be extracted from the input; "
+             "the figure is empty")
+            if n_ent == 0 else
             (("all required artefacts produced; %d/%d gates pass" % (len(gates) - len(warns), len(gates)))
              + ((" (%d advisory warnings)" % len(warns)) if warns else ""))
             if status == "complete"

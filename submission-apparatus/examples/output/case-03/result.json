@@ -1,7 +1,7 @@
 {
   "case_id": "case-03",
   "status": "complete",
-  "status_reason": "all required artefacts produced; 16 gates pass",
+  "status_reason": "all required artefacts produced; 16/16 gates pass",
   "figure": {
     "id": "Example Figure A3",
     "kind": "technical_route",

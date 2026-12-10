@@ -45,6 +45,20 @@ STOP_TAIL = {
     "their", "this", "these", "those",
 }
 MAX_TOKENS = 5
+# Abstract process nouns are not entities: "expression", "cleavage" and
+# "degradation" name an event in the sentence, not a node in the diagram.
+NOISE_LABELS = {
+    "expression", "activation", "cleavage", "degradation", "phosphorylation",
+    "ubiquitination", "inhibition", "repression", "translocation", "signalling",
+    "signaling", "accumulation", "complex", "signalling complex", "cascade",
+    "pathway", "response", "effect", "level", "levels", "activity", "function",
+    "proteins", "protein", "genes", "gene", "cells", "cell", "factor",
+}
+# "the expression of IL6" -> the entity is IL6, not the word "expression".
+OF_LEAD_RE = re.compile(
+    r"^(?:the\s+)?(?:expression|transcription|production|secretion|"
+    r"accumulation|activation|cleavage|degradation|phosphorylation)\s+of\s+",
+    re.I)
 CLAUSE_RE = re.compile(
     r"(?:\b(?:and|but|so|while|whereas|then|which|that|who|because|since)\b"
     r"|并且|但是|同时|因此|其中|然而)", re.I)
@@ -89,6 +103,13 @@ def _is_clean_phrase(s: str) -> bool:
     return True
 
 
+def _strip_event_suffix(label: str) -> str:
+    toks = label.split()
+    if len(toks) > 1 and toks[-1].lower() in NOISE_LABELS:
+        return " ".join(toks[:-1])
+    return label
+
+
 def _pick_comma_segment(s: str) -> str:
     parts = [p.strip() for p in PHASE_SPLIT_RE.split(s) if p.strip()]
     if not parts:
@@ -111,11 +132,40 @@ def _trim_tokens(tokens: list[str], head: bool) -> list[str]:
     return out
 
 
+LOCATIVE_TAIL_RE = re.compile(
+    r"\s+(?:to|into|within|inside|in)\s+(?:the\s+)?(?:nucleus|cytoplasm|"
+    r"cytosol|membrane|plasma membrane|mitochondri\w*|organelle)\s*$", re.I)
+AUX_TAIL_RE = re.compile(r"\s+(?:is|are|was|were|be|been|gets|get)\s*$", re.I)
+
+
+TRAIL_CONJ_RE = re.compile(
+    r"\s+(?:and|but|while|whereas|then|so|which|that)\s*$", re.I)
+
+
 def _head_phrase(left: str) -> str:
     s = LEAD_RE.sub("", left.strip())
+    # A trailing coordinator belongs to the next clause, not to this subject.
+    prev = None
+    while prev != s:
+        prev = s
+        s = TRAIL_CONJ_RE.sub("", s)
+        # "NF-kB translocates to the nucleus" -> the mover is the subject, the
+        # compartment is only a destination.
+        s = LOCATIVE_TAIL_RE.sub("", s)
+    # Passive voice: "CASP8 is activated" -> subject is CASP8, not the auxiliary.
+    s = AUX_TAIL_RE.sub("", s)
     spans = list(_pred_boundary_re().finditer(s))
     if spans:
-        s = s[spans[-1].end():]
+        rest = s[spans[-1].end():].strip(" ,;:")
+        if rest.lower().startswith("by ") and "," not in rest and len(rest.split()) <= 4:
+            # "CASP8 is activated by TNFR1 and cleaves ..." -> the clause
+            # subject is CASP8; the agent belongs to the passive predicate.
+            s = s[:spans[0].start()]
+        elif rest:
+            s = rest
+        else:
+            # Nothing but a predicate remains: the subject sits before it.
+            s = s[:spans[0].start()]
     parts = [p for p in CLAUSE_RE.split(s) if p.strip()]
     if parts:
         s = parts[-1]
@@ -142,6 +192,7 @@ def _tail_phrase(right: str) -> str:
     if parts:
         s = parts[0]
     s = PHASE_SPLIT_RE.split(s)[0]
+    s = OF_LEAD_RE.sub("", s)
     keep: list[str] = []
     for tok in s.split()[:MAX_TOKENS]:
         low = tok.lower().strip(",;:()")
@@ -376,8 +427,17 @@ def auto_extract(ctx: dict, max_items: int = 30) -> tuple[list, list, list, list
                 right = sent[m.end():].strip(" ,;:.")
                 if not left or not right:
                     continue
-                s_label = _head_phrase(left)
-                o_label = _tail_phrase(right)
+                # Passive voice carries the agent in "by X"; the semantic
+                # direction is X -> subject, so the endpoints are swapped.
+                passive = bool(re.match(r"^by\s+", right)) and bool(
+                    re.search(r"\b(?:is|are|was|were|be|been|gets|get)\s*$", left))
+                if passive:
+                    s_label = _head_phrase(re.sub(r"^by\s+", "", right))
+                    o_label = _head_phrase(re.sub(
+                        r"\s+(?:is|are|was|were|be|been|gets|get)\s*$", "", left))
+                else:
+                    s_label = _head_phrase(left)
+                    o_label = _tail_phrase(right)
                 if len(s_label) < 2 or len(o_label) < 2:
                     continue
                 if not _is_clean_phrase(s_label) or not _is_clean_phrase(o_label):
@@ -390,9 +450,34 @@ def auto_extract(ctx: dict, max_items: int = 30) -> tuple[list, list, list, list
                 o_label, o_span = _ground_label(text, o_label)
                 if not s_span or not o_span:
                     continue
+                # "NF-kB activation" -> the node is NF-kB; the event word is not
+                # part of the entity name.
+                s_label = _strip_event_suffix(s_label)
+                o_label = _strip_event_suffix(o_label)
+                if s_label.lower() in NOISE_LABELS or o_label.lower() in NOISE_LABELS:
+                    notes.append({"kind": "noise_label_skipped",
+                                  "label": s_label if s_label.lower() in NOISE_LABELS
+                                           else o_label,
+                                  "predicate": canon,
+                                  "detail": "abstract process noun, not an entity"})
+                    continue
                 if s_label.lower() == o_label.lower():
                     notes.append({"kind": "self_relation", "predicate": canon,
                                   "label": s_label})
+                    continue
+                s_is_comp = entity_type(s_label) == "compartment"
+                o_is_comp = entity_type(o_label) == "compartment"
+                if (s_is_comp or o_is_comp) and canon != "localizes_in":
+                    # "NF-kB translocates to the nucleus" names a destination,
+                    # not a second molecule; keep the mover, drop the location.
+                    notes.append({"kind": "compartment_not_entity",
+                                  "label": s_label if s_is_comp else o_label,
+                                  "predicate": canon,
+                                  "detail": "compartment used as a location, not a node"})
+                    if s_is_comp and not o_is_comp:
+                        continue
+                    if o_is_comp and not s_is_comp:
+                        continue
                     continue
                 s_ent = add_ent(s_label, s_span)
                 o_ent = add_ent(o_label, o_span)

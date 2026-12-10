@@ -132,6 +132,31 @@ def normalise(input_dir: Path, work_dir: Path) -> dict:
 
     mats, missing = _load_materials(input_dir, ordered)
 
+    # Inline source text is accepted so a minimal case only needs case.json.
+    # This mirrors the apparatus skill and keeps an embedded excerpt usable.
+    inline = (case.get("material_text") or case.get("source_text")
+              or case.get("text"))
+    if isinstance(inline, (list, tuple)):
+        inline = "\n".join(str(x) for x in inline)
+    if inline and str(inline).strip():
+        mats.append({"ref": "inline://case.json", "kind": "text",
+                     "path": "case.json", "name": "case.json",
+                     "chars": len(str(inline)), "text": str(inline),
+                     "detail": "inline material from case.json"})
+
+    # Undeclared but present prose is used rather than silently producing an
+    # empty figure; it is recorded so the run remains inspectable.
+    if not mats:
+        for cand in sorted(input_dir.glob("*")):
+            if cand.is_file() and cand.suffix.lower() in (".md", ".markdown",
+                                                          ".txt", ".rst"):
+                txt = read_text(cand)
+                mats.append({"ref": cand.name, "kind": "text",
+                             "path": cand.name, "name": cand.name,
+                             "chars": len(txt), "text": txt,
+                             "detail": "picked up from the case directory"})
+                break
+
     # An explicit spec wins over any extraction; it is still grounding-checked.
     spec = case.get("graph") or case.get("diagram") or case.get("spec")
     spec_path = (case.get("graph_file") or case.get("diagram_file")

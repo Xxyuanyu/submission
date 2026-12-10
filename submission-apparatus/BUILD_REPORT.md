@@ -35,7 +35,7 @@
 | case-02 步骤与回流 | 6 实体 / 5 关系 / 4 步骤 | 4 工作区、6 节点、5 边、4 徽标 | 16 pass / 0 warn / 0 fail | complete |
 | case-03 阶段路线 | 4 实体 / 3 关系 / 4 阶段 | 4 自定义阶段、4 节点、3 边 | 16 pass / 0 warn / 0 fail | complete |
 
-三组均无未映射契约字段、无 fail 门；SVG/PDF 双跑 SHA 一致。渲染后端为 matplotlib，PDF 页面尺寸与画布一致，PNG 为 300dpi。
+三组均无未映射契约字段、无 fail 门；SVG/PDF 双跑 SHA 一致。`scripts/run.py` 的失败路径也会写出可解析的 `result.json`（`status=failed` 加 abort 原因），评测器在异常输入下仍能读到结构化结果。渲染后端为 matplotlib，PDF 页面尺寸与画布一致，PNG 为 300dpi。
 
 ## 资源与自查
 
