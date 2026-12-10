@@ -1,0 +1,13 @@
+{
+  "schema": "change-log/v1",
+  "edits": [
+    {
+      "op": "",
+      "page": 3,
+      "ok": false,
+      "reason": "unsupported_op"
+    }
+  ],
+  "applied": 0,
+  "failed": 1
+}

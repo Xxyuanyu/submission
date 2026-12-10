@@ -1,0 +1,43 @@
+{
+  "schema": "ppt-change-log/v1",
+  "case_id": "ppt2-case-02",
+  "mode": "adapt_deck",
+  "source_deck": "starting-deck.pptx.b64.txt",
+  "version": 2,
+  "edits_applied": 2,
+  "edits_rejected": [],
+  "master_layout_theme_preserved": true,
+  "pages": [
+    {
+      "page": 3,
+      "mode": "retitle",
+      "before": [
+        "Research Question",
+        "Can Cu-CHA work at low T?",
+        "Evidence: S2"
+      ],
+      "after": [
+        "Can Cu-CHA Convert CO2 at Mild Temperature?",
+        "Can Cu-CHA work at low T?",
+        "Evidence: S2"
+      ]
+    },
+    {
+      "page": 4,
+      "mode": "append_bullet",
+      "before": [
+        "Method",
+        "Fixed bed reactor",
+        "GC analysis",
+        "Evidence: S3"
+      ],
+      "after": [
+        "Method",
+        "Fixed bed reactor",
+        "GC analysis",
+        "Evidence: S3",
+        "Four Cu loadings compared (1/2/4/6 wt percent)"
+      ]
+    }
+  ]
+}

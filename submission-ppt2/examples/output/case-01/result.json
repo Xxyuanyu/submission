@@ -1,0 +1,103 @@
+{
+  "schema": "result/v1",
+  "case_id": "ppt2-case-01",
+  "status": "complete",
+  "status_reason": "advisory warnings only",
+  "presentation": "presentation.pptx",
+  "slide_count": 7,
+  "audience": "lab seminar",
+  "time_minutes": 6,
+  "narrative_coverage": {
+    "roles_present": [
+      "question",
+      "method",
+      "result",
+      "conclusion"
+    ],
+    "content_pages": 6,
+    "with_evidence": 6,
+    "with_notes": 7
+  },
+  "artifacts": {
+    "editable_presentation": "presentation.pptx.b64.txt",
+    "evidence_map": "sources.json",
+    "speaker_notes": "presentation.pptx.b64.txt",
+    "preview": "deck-preview.png.b64.txt",
+    "export_report": "export_report.json",
+    "change_log": "change_log.json",
+    "slides": "deck.json",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 19,
+    "warn": 1,
+    "fail": 0
+  },
+  "mode": "apply_template",
+  "template": {
+    "file": "template.pptx.b64.txt",
+    "slide_size_emu": {
+      "cx": 12192120,
+      "cy": 6858000,
+      "type": "screen16x9"
+    },
+    "theme_colors": {
+      "dk1": "1A2430",
+      "lt1": "FFFFFF",
+      "dk2": "4A5568",
+      "lt2": "E7E6E6",
+      "accent1": "B5651D",
+      "accent2": "2C5F7C",
+      "accent3": "A5A5A5",
+      "accent4": "FFC000",
+      "accent5": "5B9BD5",
+      "accent6": "70AD47",
+      "hlink": "0563C1",
+      "folHlink": "954F72"
+    },
+    "theme_fonts": {
+      "major": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "minor": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      }
+    },
+    "layouts": [
+      "Title Slide",
+      "Title and Content",
+      "Two Content",
+      "Section Header",
+      "Closing"
+    ],
+    "masters": 1,
+    "template_valid": true
+  },
+  "page_diff": null,
+  "uncertainty": {
+    "notes": [
+      "Page-level claims are grounded to char spans / data cells in sources.json.",
+      "Speaker notes are generated to explain conditions, not to repeat on-slide text.",
+      "PDF/PNG preview backend is recorded in export_report.json."
+    ],
+    "missing_inputs": []
+  },
+  "packaging": {
+    "bundle_format": "text files only (submission bundle cap)",
+    "binaries": "presentation*.pptx / deck.pdf / deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, no .b64 suffix",
+    "note": "a real .pptx template / starting deck is shipped the same way (template.pptx.b64.txt); ingest decodes it before use"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "result/v1",
+  "case_id": "ppt2-case-03",
+  "status": "complete",
+  "status_reason": "advisory warnings only",
+  "presentation": "presentation.pptx",
+  "slide_count": 6,
+  "audience": "课题组组会",
+  "time_minutes": 8,
+  "narrative_coverage": {
+    "roles_present": [
+      "conclusion",
+      "content",
+      "limitation",
+      "method",
+      "question",
+      "result"
+    ],
+    "content_pages": 5,
+    "with_evidence": 6,
+    "with_notes": 6
+  },
+  "artifacts": {
+    "editable_presentation": "presentation.pptx.b64.txt",
+    "evidence_map": "sources.json",
+    "speaker_notes": "presentation.pptx.b64.txt",
+    "preview": "deck-preview.png.b64.txt",
+    "export_report": "export_report.json",
+    "change_log": "change_log.json",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 17,
+    "warn": 3,
+    "fail": 0
+  },
+  "mode": "build",
+  "template": null,
+  "page_diff": null,
+  "uncertainty": {
+    "notes": [
+      "Page-level claims are grounded to char spans / data cells in sources.json.",
+      "Speaker notes are generated to explain conditions, not to repeat on-slide text.",
+      "PDF/PNG preview backend is recorded in export_report.json."
+    ],
+    "missing_inputs": []
+  },
+  "packaging": {
+    "bundle_format": "text files only (submission bundle cap)",
+    "binaries": "presentation*.pptx / deck.pdf / deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, no .b64 suffix",
+    "note": "a real .pptx template / starting deck is shipped the same way (template.pptx.b64.txt); ingest decodes it before use"
+  }
+}

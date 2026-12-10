@@ -1,0 +1,19 @@
+{
+  "case_id": "ppt2-case-02",
+  "task": "老师给了你上一版草稿 starting-deck.pptx，请在保留原母版与版式的前提下改写：把研究问题页标题换成更明确的表述，并在方法页补一条要点，其余页面与母版不得改动。",
+  "audience": "conference audience",
+  "time_minutes": 10,
+  "max_slides": 8,
+  "venue": "International Conference",
+  "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+  "start_deck": "starting-deck.pptx.b64.txt",
+  "material": ["paper.md", "results.csv"],
+  "edits": [
+    {"page": 3, "mode": "retitle", "text": "Can Cu-CHA Convert CO2 at Mild Temperature?"},
+    {"page": 4, "mode": "append_bullet", "text": "Four Cu loadings compared (1/2/4/6 wt percent)"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "preview", "export_report", "change_log", "result"
+  ]
+}

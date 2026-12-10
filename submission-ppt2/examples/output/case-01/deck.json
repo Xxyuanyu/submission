@@ -1,0 +1,116 @@
+{
+  "schema": "deck-structure/v1",
+  "case_id": "ppt2-case-01",
+  "slide_count": 7,
+  "audience": "lab seminar",
+  "time_minutes": 6,
+  "minutes_per_slide": 0.9,
+  "language": "auto",
+  "slides": [
+    {
+      "layout": "title",
+      "title": "pH-Responsive Nanoparticles for Targeted Drug Delivery",
+      "subtitle": "Lab Seminar · 6 min",
+      "bullets": [],
+      "evidence": [],
+      "notes": "Opening: state the single question this work answers and why it matters. Set the scope; do not read the slide text aloud.",
+      "role": "title"
+    },
+    {
+      "layout": "content",
+      "title": "Research Question",
+      "bullets": [
+        "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tu…"
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[252:402]"
+      ],
+      "notes": "Frame the gap: what was unknown before this work and why answering it matters. Emphasise that the study tests a specific, falsifiable question.",
+      "role": "question"
+    },
+    {
+      "layout": "content",
+      "title": "Method",
+      "bullets": [
+        "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hyd…"
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[411:522]"
+      ],
+      "notes": "Explain the design choice briefly: why this method answers the question. Name the cohort/data and the key control; mention what was held constant.",
+      "role": "method"
+    },
+    {
+      "layout": "two_col",
+      "title": "Key Result",
+      "bullets": [
+        "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4,…",
+        "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin."
+      ],
+      "two_col": [
+        [
+          "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4,…"
+        ],
+        [
+          "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin."
+        ]
+      ],
+      "evidence": [
+        "source_text[898:1031]",
+        "source_text[1032:1120]"
+      ],
+      "notes": "Walk through the number, not the sentence: state the direction, magnitude and the condition (dataset / subgroup). If challenged, cite the evidence line.",
+      "role": "result"
+    },
+    {
+      "layout": "content",
+      "title": "Conclusion",
+      "bullets": [
+        "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic win…"
+      ],
+      "two_col": null,
+      "evidence": [
+        "source_text[1244:1408]"
+      ],
+      "notes": "State the conclusion with its scope. Connect it back to the question on slide 2.",
+      "role": "conclusion"
+    },
+    {
+      "layout": "content",
+      "title": "Limitations & Outlook",
+      "bullets": [
+        "Future work will evaluate the platform in larger animals."
+      ],
+      "evidence": [
+        "source_text[1625:1682]"
+      ],
+      "notes": "Be candid about scope. If asked, point to the exact condition under which the result holds; distinguish what was shown from what is inferred.",
+      "role": "limitation"
+    },
+    {
+      "layout": "closing",
+      "title": "Take-home Message",
+      "bullets": [
+        "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic win…"
+      ],
+      "evidence": [
+        "source_text[1244:1408]"
+      ],
+      "notes": "Close with the one sentence the audience should remember. Invite questions; refer back to the evidence line if a number is challenged.",
+      "role": "closing"
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "question",
+      "method",
+      "result",
+      "conclusion"
+    ],
+    "content_pages": 6,
+    "with_evidence": 6,
+    "with_notes": 7
+  }
+}

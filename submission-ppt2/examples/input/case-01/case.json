@@ -1,0 +1,18 @@
+{
+  "case_id": "ppt2-case-01",
+  "task": "把论文材料做成 6 分钟组会汇报，必须沿用实验室既有模板（template.pptx），不得改动母版配色与字体。",
+  "audience": "lab seminar",
+  "time_minutes": 6,
+  "max_slides": 7,
+  "venue": "Lab Seminar",
+  "title": "pH-Responsive Nanoparticles for Targeted Drug Delivery",
+  "template_file": "template.pptx.b64.txt",
+  "material": ["paper.md"],
+  "edits": [
+    {"page": 3, "mode": "retitle", "text": "The Core Question"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "preview", "export_report", "change_log", "result"
+  ]
+}

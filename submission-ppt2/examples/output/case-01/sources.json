@@ -1,0 +1,156 @@
+{
+  "schema": "evidence-map/v1",
+  "case_id": "ppt2-case-01",
+  "source_files": [
+    "paper.md",
+    "template.pptx.b64.txt"
+  ],
+  "missing": [],
+  "pages": [
+    {
+      "page": 1,
+      "title": "pH-Responsive Nanoparticles for Targeted Drug Delivery",
+      "role": "title",
+      "on_slide_evidence": [],
+      "source_links": [],
+      "notes": "Opening: state the single question this work answers and why it matters. Set the scope; do not read the slide text aloud."
+    },
+    {
+      "page": 2,
+      "title": "Research Question",
+      "role": "question",
+      "on_slide_evidence": [
+        "source_text[252:402]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 252,
+          "char_end": 402,
+          "quote": "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour microenvironment while sparing healthy tissue."
+        }
+      ],
+      "notes": "Frame the gap: what was unknown before this work and why answering it matters. Emphasise that the study tests a specific, falsifiable question."
+    },
+    {
+      "page": 3,
+      "title": "Method",
+      "role": "method",
+      "on_slide_evidence": [
+        "source_text[411:522]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 411,
+          "char_end": 522,
+          "quote": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 523,
+          "char_end": 621,
+          "quote": "The particles were characterised by dynamic light scattering and transmission electron microscopy."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 684,
+          "char_end": 799,
+          "quote": "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group)."
+        }
+      ],
+      "notes": "Explain the design choice briefly: why this method answers the question. Name the cohort/data and the key control; mention what was held constant."
+    },
+    {
+      "page": 4,
+      "title": "Key Result",
+      "role": "result",
+      "on_slide_evidence": [
+        "source_text[898:1031]",
+        "source_text[1032:1120]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 898,
+          "char_end": 1031,
+          "quote": "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4, indicating pH-triggered cleavage."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1032,
+          "char_end": 1120,
+          "quote": "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1121,
+          "char_end": 1164,
+          "quote": "Tumour inhibition was significant (p<0.01)."
+        }
+      ],
+      "notes": "Walk through the number, not the sentence: state the direction, magnitude and the condition (dataset / subgroup). If challenged, cite the evidence line."
+    },
+    {
+      "page": 5,
+      "title": "Conclusion",
+      "role": "conclusion",
+      "on_slide_evidence": [
+        "source_text[1244:1408]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1244,
+          "char_end": 1408,
+          "quote": "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window by concentrating drug release in the tumour microenvironment."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1409,
+          "char_end": 1490,
+          "quote": "This approach could provide a generalisable strategy for acid-triggered delivery."
+        }
+      ],
+      "notes": "State the conclusion with its scope. Connect it back to the question on slide 2."
+    },
+    {
+      "page": 6,
+      "title": "Limitations & Outlook",
+      "role": "limitation",
+      "on_slide_evidence": [
+        "source_text[1625:1682]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1625,
+          "char_end": 1682,
+          "quote": "Future work will evaluate the platform in larger animals."
+        }
+      ],
+      "notes": "Be candid about scope. If asked, point to the exact condition under which the result holds; distinguish what was shown from what is inferred."
+    },
+    {
+      "page": 7,
+      "title": "Take-home Message",
+      "role": "closing",
+      "on_slide_evidence": [
+        "source_text[1244:1408]"
+      ],
+      "source_links": [],
+      "notes": "Close with the one sentence the audience should remember. Invite questions; refer back to the evidence line if a number is challenged."
+    }
+  ],
+  "unmapped_claim_roles": []
+}
