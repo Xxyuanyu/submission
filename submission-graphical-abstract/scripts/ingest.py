@@ -13,11 +13,37 @@ from __future__ import annotations
 import csv
 import io
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 from _common import dump_json, load_json, read_text, slug
 
 TEXT_EXT = (".md", ".markdown", ".txt", ".text", ".rst")
+
+
+def _pdf_text(p: Path) -> str | None:
+    """Best-effort PDF text extraction; never fabricate a line if it fails."""
+    exe = shutil.which("pdftotext")
+    if exe:
+        try:
+            proc = subprocess.run([exe, "-layout", "-enc", "UTF-8", str(p), "-"],
+                                  capture_output=True, timeout=60)
+            if proc.returncode == 0 and proc.stdout:
+                return proc.stdout.decode("utf-8", "replace")
+        except Exception:
+            pass
+    for mod in ("pypdf", "PyPDF2", "fitz"):
+        try:
+            m = __import__(mod)
+            if mod == "fitz":
+                doc = m.open(str(p))
+                return "\n".join(page.get_text() for page in doc)
+            reader = m.PdfReader(str(p))
+            return "\n".join(page.extract_text() or "" for page in reader.pages)
+        except Exception:
+            continue
+    return None
 
 
 def _resolve(base: Path, ref: str) -> Path | None:
@@ -55,6 +81,18 @@ def _load_materials(base: Path, refs: list[str]) -> tuple[list[dict], list[str]]
             obj = load_json(p)
             mats.append({"ref": ref, "kind": "json", "path": str(p.name),
                          "name": p.name, "chars": len(read_text(p)), "object": obj})
+        elif p.suffix.lower() == ".pdf":
+            # The official harness may supply the actual paper as PDF without
+            # a pre-extracted answer layer; read its text layer if available.
+            text = _pdf_text(p)
+            if text and text.strip():
+                mats.append({"ref": ref, "kind": "text", "path": str(p.name),
+                             "name": p.name, "chars": len(text), "text": text,
+                             "detail": "extracted PDF text layer"})
+            else:
+                missing.append({"kind": "material", "ref": ref,
+                                "detail": "PDF text layer unavailable; install "
+                                          "pdftotext/pypdf or supply text material"})
         else:
             missing.append({"kind": "material", "ref": ref,
                             "detail": "unsupported material type %s" % p.suffix})
@@ -156,6 +194,35 @@ def normalise(input_dir: Path, work_dir: Path) -> dict:
                          "header": header, "rows": dv,
                          "raw": "", "detail": "inline table from case.json"})
             break
+
+    # Undeclared but present material files are picked up rather than silently
+    # yielding an empty figure. PDFs use the best available text layer.
+    if not mats and not inline:
+        for cand in sorted(input_dir.iterdir()):
+            if (not cand.is_file() or cand.name == "case.json"
+                    or cand.name.lower().startswith("task")):
+                continue
+            ext = cand.suffix.lower()
+            if ext in TEXT_EXT:
+                txt = read_text(cand)
+                mats.append({"ref": cand.name, "kind": "text",
+                             "path": cand.name, "name": cand.name,
+                             "chars": len(txt), "text": txt,
+                             "detail": "picked up from case directory"})
+                break
+            if ext == ".pdf":
+                txt = _pdf_text(cand)
+                if txt and txt.strip():
+                    mats.append({"ref": cand.name, "kind": "text",
+                                 "path": cand.name, "name": cand.name,
+                                 "chars": len(txt), "text": txt,
+                                 "detail": "picked up PDF text layer"})
+                    break
+                missing.append({
+                    "kind": "material", "ref": cand.name,
+                    "detail": "PDF found but no text layer could be extracted "
+                              "(pdftotext/pypdf/fitz unavailable); supply text material",
+                })
 
     # An explicit spec wins over any extraction; it is still grounding-checked.
     spec = case.get("graph") or case.get("diagram") or case.get("spec")
