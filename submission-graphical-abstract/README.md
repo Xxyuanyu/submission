@@ -28,6 +28,7 @@ scripts/
   result.py           结果汇总 + 契约映射
   _common.py          确定性 IO / 文本度量 / 颜色工具
   selfcheck.py        提交前资源与语法自检
+  bench_baseline.py   同渲染器 A/B 对照实验（baseline vs 本 Skill），产出 benchmark.json
 examples/
   input/case-01..03   输入示例（含材料/数据表）
   output/case-01..03  运行产物示例（含 base64 预览）
@@ -47,6 +48,17 @@ examples/
 - `panels.json` / `sources.json` / `change_log.json` / `export_report.json` / `check.json` 提供溯源与核验。
 - 示例输出里的 `.b64.txt` 是运行时二进制的 base64 预览（Skill 资源仅接受 UTF-8 文本）；`result.json#packaging` 记录了编码方式、sha256 与未随包发布的中间产物清单，`artifacts` 只列真实存在的文件。
 - 无 matplotlib 时 PNG 由 Pillow 按 layout 真实光栅化，不跳过预览；`export_report.json` 记录从 PNG 头读回的实际像素与有效 DPI。
+
+## 增益对照（`examples/output/benchmark.json`）
+
+`scripts/bench_baseline.py` 用**同一套 layout/SVG/export/check 代码**跑两臂，只换抽取方法，所以差异归因干净：
+
+```bash
+python scripts/bench_baseline.py --all --out examples/output/benchmark.json
+```
+
+- baseline = 不加载 Skill 的通用做法：材料按词数均分四段当四面板，不接地、不编码数据、无箭头、无编辑。
+- 实测 3 案例：门控 pass 33 → 42；要点接地率 0.0 → 1.0；数据编码条 0 → 15；可编辑文本节点 10 → 22–37。
 
 ## 失败清单（真实运行中踩到并已修）
 

@@ -126,9 +126,29 @@ python scripts/run.py all \
 cat /tmp/ga-out/case-01/result.json
 ```
 
-三个随包案例覆盖：case-01 生物机制英文材料 + 正文数值编码；case-02 CSV 数据表 + 多列数值条 + 编辑；case-03 中文材料 + CJK 字体回退 + 中文数值抽取。全部为脚本真实运行产物，非官方案例答案。
+三个随包案例覆盖：case-01 生物机制英文材料 + 正文数值编码 + 来源保留编辑；case-02 CSV 数据表 + 多列数值条；case-03 中文材料 + CJK 字体回退 + 中文数值抽取。全部为脚本真实运行产物，非官方案例答案。
 
-## 9. 证据原则
+## 9. 增益对照（benchmark.json，可复跑）
+
+`scripts/bench_baseline.py` 做同渲染器、同输入的 A/B 对照，用来证明增益不是自述：
+
+- **baseline**：模拟不加载本 Skill 的通用 Agent——把材料按词数均分四段、直接当四个面板，不接地、不编码数据、不做阅读箭头、不做编辑。
+- **with_skill**：本包完整管线。
+- 两臂共用 `layout.py / svg.py / export.py / check.py`，唯一差异是抽取方法，因此门控差异只能归因于抽取能力本身。
+
+复跑：`python scripts/bench_baseline.py --all --out examples/output/benchmark.json`
+
+实测（3 案例，本机实跑，见 `examples/output/benchmark.json`）：
+
+| 指标 | baseline | 本 Skill |
+|---|---|---|
+| 16 门控 pass 合计 | 33 | 42（首跑，含确定性基线项） |
+| 要点接地率 | 0.0 | 1.0 |
+| 数据编码条合计 | 0 | 15 |
+| 阅读顺序箭头 / 图例项 | 0 / 4 | 3 / 5（每案例） |
+| 可编辑文本节点 | 10 | 22–37 |
+
+## 10. 证据原则
 
 - 所有要点、数值、结论必须能在输入材料中精确命中；缺的进 `uncertainty` / notes，不补值。
 - `result.json.output_contract` 映射到真实存在的文件；`unmapped_contract_fields` 为空才算契约完整。

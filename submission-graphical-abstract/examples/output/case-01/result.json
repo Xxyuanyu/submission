@@ -239,7 +239,7 @@
       "layout.json",
       "edit_report.json"
     ],
-    "intermediates_note": "panels.json / layout.json / edit_report.json are produced into the output directory at runtime; omitted from this bundle only for the 50-file cap",
+    "intermediates_note": "panels.json / layout.json / edit_report.json are produced into the output directory at runtime; omitted from this bundle only for the 50-file cap; edit demonstration is bundled with case-01",
     "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file (no .b64 suffix)"
   }
 }
