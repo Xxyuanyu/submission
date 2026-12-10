@@ -13,7 +13,28 @@
     "check"
   ],
   "extraction_mode": "auto",
-  "element_edits": [],
+  "element_edits": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "Wnt–β-catenin 通路（中文材料自动抽取·校订）",
+      "status": "applied"
+    },
+    {
+      "op": "set_compartment",
+      "target": "node-E01",
+      "status": "applied",
+      "value": "extracellular",
+      "changed_bytes": 4
+    },
+    {
+      "op": "set_gene_style",
+      "target": "node-E06",
+      "status": "applied",
+      "value": "gene",
+      "changed_bytes": 5
+    }
+  ],
   "rejected_edits": [],
   "human_confirmation_required": [
     "confirm relation polarity where the source wording is neutral",

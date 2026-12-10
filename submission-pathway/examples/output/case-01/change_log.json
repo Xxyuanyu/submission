@@ -13,7 +13,21 @@
     "check"
   ],
   "extraction_mode": "spec",
-  "element_edits": [],
+  "element_edits": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "EGF–MAPK signalling with ERK2→RAF1 feedback (edited)",
+      "status": "applied"
+    },
+    {
+      "op": "set_edge_condition",
+      "target": "edge-R12",
+      "status": "applied",
+      "value": "perturbation-inferred",
+      "changed_bytes": 39
+    }
+  ],
   "rejected_edits": [],
   "human_confirmation_required": [
     "confirm relation polarity where the source wording is neutral",

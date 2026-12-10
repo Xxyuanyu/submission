@@ -7,15 +7,51 @@
   "species": "human",
   "material": "material.md",
   "declarations": {
-    "Frizzled": {"compartment": "plasma_membrane"},
-    "Wnt": {"compartment": "extracellular"},
-    "GSK3B": {"compartment": "cytoplasm"},
-    "MYC": {"compartment": "nucleus"}
+    "Frizzled": {
+      "compartment": "plasma_membrane"
+    },
+    "Wnt": {
+      "compartment": "extracellular"
+    },
+    "GSK3B": {
+      "compartment": "cytoplasm"
+    },
+    "MYC": {
+      "compartment": "nucleus"
+    }
   },
-  "canvas": {"width_mm": 190.0, "margin_mm": 8.0},
+  "canvas": {
+    "width_mm": 190.0,
+    "margin_mm": 8.0
+  },
   "output_contract": [
-    "editable_source", "export", "sources", "change_log",
-    "export_check", "check", "uncertainty", "status",
-    "entities", "relations", "legend", "compartments"
+    "editable_source",
+    "export",
+    "sources",
+    "change_log",
+    "export_check",
+    "check",
+    "uncertainty",
+    "status",
+    "entities",
+    "relations",
+    "legend",
+    "compartments"
+  ],
+  "edits": [
+    {
+      "op": "retitle",
+      "text": "Wnt–β-catenin 通路（中文材料自动抽取·校订）"
+    },
+    {
+      "op": "set_compartment",
+      "target": "node-E01",
+      "value": "extracellular"
+    },
+    {
+      "op": "set_gene_style",
+      "target": "node-E06",
+      "value": "gene"
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "demo-pathway-03",
-  "status": "partial",
-  "status_reason": "0 fail / 1 warn gates: G10_source_preserving",
+  "status": "complete",
+  "status_reason": "all 16 gates pass",
   "figure": {
     "id": "Figure 3",
     "kind": "biological_mechanism_pathway",
@@ -106,11 +106,15 @@
   "artifacts": {
     "change_log.json": {
       "path": "change_log.json",
-      "bytes": 571
+      "bytes": 1048
     },
     "check.json": {
       "path": "check.json",
-      "bytes": 4505
+      "bytes": 4589
+    },
+    "edit_report.json": {
+      "path": "edit_report.json",
+      "bytes": 970
     },
     "export_report.json": {
       "path": "export_report.json",
@@ -127,6 +131,10 @@
     "figure.svg": {
       "path": "figure.svg",
       "bytes": 14343
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 14360
     },
     "layout.json": {
       "path": "layout.json",
@@ -153,13 +161,13 @@
     "transport": 0,
     "feedback_edges": 0,
     "aliases": 0,
-    "gates_pass": 15,
-    "gates_warn": 1,
+    "gates_pass": 16,
+    "gates_warn": 0,
     "gates_fail": 0,
-    "edits_applied": 0
+    "edits_applied": 3
   },
   "verification": {
-    "verdict": "warn",
+    "verdict": "pass",
     "gates": [
       {
         "gate": "G1_svg_parse",
@@ -199,7 +207,7 @@
       },
       {
         "gate": "G10_source_preserving",
-        "status": "warn"
+        "status": "pass"
       },
       {
         "gate": "G11_color_contrast",
@@ -232,14 +240,7 @@
     "relations": 9,
     "aliases": 0
   },
-  "uncertainty": [
-    {
-      "kind": "gate_warn",
-      "gate": "G10_source_preserving",
-      "detail": "no edit requested for this case",
-      "action": "acceptable for inspection; not claimed as fully compliant"
-    }
-  ],
+  "uncertainty": [],
   "unmapped_contract_fields": [],
   "produced_by": "pathway-editor skill"
 }

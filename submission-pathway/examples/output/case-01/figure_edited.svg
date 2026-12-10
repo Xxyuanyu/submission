@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="200.00mm" height="386.10mm" viewBox="0 0 200.00 386.10" data-schema="pathway-svg/v1" data-case="demo-pathway-01" data-units="mm" shape-rendering="geometricPrecision">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 5 L 5 0 L 10 5 L 5 10 z" fill="context-stroke"/>
+    </marker>
+    <style type="text/css"><![CDATA[
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; }
+      .node-label { font-size: 8px; fill: #16202A; }
+      .edge-label { font-size: 6.4px; fill: #3A444C; }
+      .legend-label { font-size: 7px; fill: #1B2126; }
+      .band-label { font-size: 7px; fill: #6B7480; }
+      .title { font-size: 9px; font-weight: 600; fill: #10161B; }
+      .gene { font-style: italic; }
+    ]]></style>
+  </defs>
+  <g id="layer-title" class="figure-title">
+    <text class="title" x="8.00" y="6.00">EGF–MAPK signalling with ERK2→RAF1 feedback (edited)</text>
+  </g>
+  <g id="layer-bands" class="bands">
+    <g id="band-extracellular" class="band" data-compartment="extracellular" data-band-order="0">
+      <rect x="8.00" y="14.00" width="184.00" height="15.03" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="band-label" x="9.50" y="18.20">Extracellular</text>
+    </g>
+    <g id="band-plasma_membrane" class="band" data-compartment="plasma_membrane" data-band-order="1">
+      <rect x="8.00" y="45.53" width="184.00" height="36.56" fill="#FDECEF" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="band-label" x="9.50" y="49.73">Plasma membrane</text>
+    </g>
+    <g id="band-cytoplasm" class="band" data-compartment="cytoplasm" data-band-order="2">
+      <rect x="8.00" y="98.59" width="184.00" height="101.15" fill="#F2F7FD" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="band-label" x="9.50" y="102.79">Cytoplasm</text>
+    </g>
+    <g id="band-nucleus" class="band" data-compartment="nucleus" data-band-order="3">
+      <rect x="8.00" y="216.24" width="184.00" height="36.56" fill="#F6F0FB" stroke="#E3E7EC" stroke-width="0.5" rx="2"/>
+      <text class="band-label" x="9.50" y="220.44">Nucleus</text>
+    </g>
+  </g>
+  <g id="layer-edges" class="edges">
+    <g id="edge-R01" class="edge" data-relation-id="R01" data-from="E01" data-to="E02" data-predicate="binds" data-effect="binding" data-polarity="neutral" data-glyph="line" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 22.53 C 101.50 22.53, 101.50 45.53, 91.00 45.53" fill="none" stroke="#3F5566" stroke-width="1.0"/>
+      <circle cx="91.00" cy="45.53" r="1.2" fill="#3F5566"/>
+      <text class="edge-label" x="94.50" y="31.77" text-anchor="middle">binds</text>
+    </g>
+    <g id="edge-R02" class="edge" data-relation-id="R02" data-from="E02" data-to="E03" data-predicate="phosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct">
+      <path class="edge-path" d="M 91.00 54.06 C 91.00 54.06, 91.00 120.12, 91.00 120.12" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="84.00" y="84.83" text-anchor="middle">phosphorylates</text>
+    </g>
+    <g id="edge-R03" class="edge" data-relation-id="R03" data-from="E02" data-to="E04" data-predicate="recruits" data-effect="association" data-polarity="neutral" data-glyph="dashed" data-evidence="direct">
+      <path class="edge-path" d="M 91.00 54.06 C 112.00 54.06, 112.00 120.12, 133.00 120.12" fill="none" stroke="#3F5566" stroke-width="1.0" stroke-dasharray="2.4,1.6"/>
+      <text class="edge-label" x="105.00" y="84.83" text-anchor="middle">recruits</text>
+    </g>
+    <g id="edge-R04" class="edge" data-relation-id="R04" data-from="E04" data-to="E05" data-predicate="activates" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 133.00 120.12 C 122.50 120.12, 122.50 75.59, 112.00 75.59" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="115.50" y="95.59" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R05" class="edge" data-relation-id="R05" data-from="E05" data-to="E06" data-predicate="activates" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 75.59 C 112.00 75.59, 112.00 141.65, 112.00 141.65" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="105.00" y="106.36" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R06" class="edge" data-relation-id="R06" data-from="E06" data-to="E07" data-predicate="phosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 150.18 C 112.00 150.18, 112.00 163.18, 112.00 163.18" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="105.00" y="154.42" text-anchor="middle">phosphorylates</text>
+    </g>
+    <g id="edge-R07" class="edge" data-relation-id="R07" data-from="E07" data-to="E08" data-predicate="phosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 171.71 C 112.00 171.71, 112.00 184.71, 112.00 184.71" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="105.00" y="175.94" text-anchor="middle">phosphorylates</text>
+    </g>
+    <g id="edge-R08" class="edge" data-relation-id="R08" data-from="E08" data-to="E09" data-predicate="translocates" data-effect="transport" data-polarity="neutral" data-glyph="dashed" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 193.24 C 112.00 193.24, 112.00 216.24, 112.00 216.24" fill="none" stroke="#3F5566" stroke-width="1.0" stroke-dasharray="2.4,1.6"/>
+      <text class="edge-label" x="105.00" y="202.48" text-anchor="middle">translocates</text>
+    </g>
+    <g id="edge-R09" class="edge" data-relation-id="R09" data-from="E08" data-to="E09" data-predicate="activates" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 193.24 C 112.00 193.24, 112.00 216.24, 112.00 216.24" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="105.00" y="202.48" text-anchor="middle">activates</text>
+    </g>
+    <g id="edge-R10" class="edge" data-relation-id="R10" data-from="E09" data-to="E10" data-predicate="induces" data-effect="activation" data-polarity="positive" data-glyph="arrow" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 224.77 C 112.00 224.77, 112.00 237.77, 112.00 237.77" fill="none" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="105.00" y="229.00" text-anchor="middle">induces</text>
+    </g>
+    <g id="edge-R11" class="edge" data-relation-id="R11" data-from="E08" data-to="E06" data-predicate="phosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct" feedback="true">
+      <path class="edge-path" d="M 122.00 188.97 L 190.00 188.97 L 190.00 145.91 L 122.00 145.91" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="180.00" y="163.18" text-anchor="middle">phosphorylates [inhibitory site]</text>
+    </g>
+    <g data-condition="perturbation-inferred" id="edge-R12" class="edge" data-relation-id="R12" data-from="E08" data-to="E06" data-predicate="inhibits" data-effect="inhibition" data-polarity="negative" data-glyph="tee" data-evidence="inferred" feedback="true">
+      <path class="edge-path" d="M 122.00 188.97 L 190.00 188.97 L 190.00 145.91 L 122.00 145.91" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 119.40 145.91 L 124.60 145.91" stroke="#B3261E" stroke-width="1.2"/>
+      <text class="edge-label" x="180.00" y="163.18" text-anchor="middle">inhibits</text>
+    </g>
+    <g id="edge-R13" class="edge" data-relation-id="R13" data-from="E02" data-to="E03" data-predicate="forms_complex_with" data-effect="binding" data-polarity="neutral" data-glyph="line" data-evidence="direct">
+      <path class="edge-path" d="M 91.00 54.06 C 91.00 54.06, 91.00 120.12, 91.00 120.12" fill="none" stroke="#3F5566" stroke-width="1.0"/>
+      <circle cx="91.00" cy="120.12" r="1.2" fill="#3F5566"/>
+      <text class="edge-label" x="84.00" y="84.83" text-anchor="middle">forms complex with</text>
+    </g>
+    <g id="edge-R14" class="edge" data-relation-id="R14" data-from="E11" data-to="E12" data-predicate="dephosphorylates" data-effect="modification" data-polarity="neutral" data-glyph="diamond" data-evidence="direct">
+      <path class="edge-path" d="M 112.00 98.59 C 122.50 98.59, 122.50 54.06, 133.00 54.06" fill="none" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="edge-label" x="115.50" y="74.06" text-anchor="middle">dephosphorylates</text>
+    </g>
+    <g id="edge-R15" class="edge" data-relation-id="R15" data-from="E11" data-to="E12" data-predicate="inhibits" data-effect="inhibition" data-polarity="negative" data-glyph="tee" data-evidence="indirect">
+      <path class="edge-path" d="M 112.00 98.59 C 122.50 98.59, 122.50 54.06, 133.00 54.06" fill="none" stroke="#B3261E" stroke-width="1.0"/>
+      <path d="M 130.65 52.95 L 135.35 55.17" stroke="#B3261E" stroke-width="1.2"/>
+      <text class="edge-label" x="115.50" y="74.06" text-anchor="middle">inhibits</text>
+    </g>
+  </g>
+  <g id="layer-nodes" class="nodes">
+    <g id="node-E01" class="node" data-entity-id="E01" data-type="ligand" data-compartment="extracellular" data-compartment-source="declared" data-layer="0" data-species="human" data-aliases="" data-label="EGF">
+      <ellipse class="node-box" cx="112.00" cy="18.27" rx="10.00" ry="4.26" fill="#F1F8E9" stroke="#558B2F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="19.31">EGF</tspan></text>
+    </g>
+    <g id="node-E02" class="node" data-entity-id="E02" data-type="receptor" data-compartment="plasma_membrane" data-compartment-source="declared" data-layer="1" data-species="human" data-aliases="ErbB1" data-label="EGFR">
+      <rect class="node-box" x="81.00" y="45.53" width="20.00" height="8.53" rx="4.0" fill="#FCE4EC" stroke="#AD1457"/>
+      <text class="node-label" text-anchor="middle"><tspan x="91.00" y="50.84">EGFR</tspan></text>
+    </g>
+    <g id="node-E12" class="node" data-entity-id="E12" data-type="small_molecule" data-compartment="plasma_membrane" data-compartment-source="declared" data-layer="1" data-species="human" data-aliases="" data-label="PIP3">
+      <ellipse class="node-box" cx="133.00" cy="49.80" rx="10.00" ry="4.26" fill="#F5F5F5" stroke="#616161"/>
+      <text class="node-label" text-anchor="middle"><tspan x="133.00" y="50.84">PIP3</tspan></text>
+    </g>
+    <g id="node-E05" class="node" data-entity-id="E05" data-type="protein" data-compartment="plasma_membrane" data-compartment-source="declared" data-layer="3" data-species="human" data-aliases="" data-label="RAS">
+      <rect class="node-box" x="102.00" y="67.06" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="72.37">RAS</tspan></text>
+    </g>
+    <g id="node-E11" class="node" data-entity-id="E11" data-type="enzyme" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="0" data-species="human" data-aliases="" data-label="PTEN">
+      <rect class="node-box" x="102.00" y="98.59" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="103.90">PTEN</tspan></text>
+    </g>
+    <g id="node-E03" class="node" data-entity-id="E03" data-type="protein" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="2" data-species="human" data-aliases="" data-label="GRB2">
+      <rect class="node-box" x="81.00" y="120.12" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="91.00" y="125.43">GRB2</tspan></text>
+    </g>
+    <g id="node-E04" class="node" data-entity-id="E04" data-type="protein" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="2" data-species="human" data-aliases="Son of sevenless" data-label="SOS">
+      <rect class="node-box" x="123.00" y="120.12" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="133.00" y="125.43">SOS</tspan></text>
+    </g>
+    <g id="node-E06" class="node" data-entity-id="E06" data-type="enzyme" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="4" data-species="human" data-aliases="" data-label="RAF1">
+      <rect class="node-box" x="102.00" y="141.65" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="146.96">RAF1</tspan></text>
+    </g>
+    <g id="node-E07" class="node" data-entity-id="E07" data-type="enzyme" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="5" data-species="human" data-aliases="" data-label="MEK1">
+      <rect class="node-box" x="102.00" y="163.18" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="168.49">MEK1</tspan></text>
+    </g>
+    <g id="node-E08" class="node" data-entity-id="E08" data-type="enzyme" data-compartment="cytoplasm" data-compartment-source="declared" data-layer="6" data-species="human" data-aliases="" data-label="ERK2">
+      <rect class="node-box" x="102.00" y="184.71" width="20.00" height="8.53" rx="4.0" fill="#E0F7FA" stroke="#00838F"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="190.02">ERK2</tspan></text>
+    </g>
+    <g id="node-E09" class="node" data-entity-id="E09" data-type="protein" data-compartment="nucleus" data-compartment-source="declared" data-layer="7" data-species="human" data-aliases="" data-label="ELK1">
+      <rect class="node-box" x="102.00" y="216.24" width="20.00" height="8.53" rx="4.0" fill="#E3F2FD" stroke="#1565C0"/>
+      <text class="node-label" text-anchor="middle"><tspan x="112.00" y="221.55">ELK1</tspan></text>
+    </g>
+    <g id="node-E10" class="node" data-entity-id="E10" data-type="gene" data-compartment="nucleus" data-compartment-source="declared" data-layer="8" data-species="human" data-aliases="c-Fos" data-label="FOS">
+      <rect class="node-box" x="102.00" y="237.77" width="20.00" height="8.53" rx="4.0" fill="#EDE7F6" stroke="#5E35B1"/>
+      <text class="node-label gene" font-style="italic" text-anchor="middle"><tspan x="112.00" y="243.08">FOS</tspan></text>
+    </g>
+  </g>
+  <g id="layer-legend" class="legend" data-role="legend">
+    <text class="title" x="9.00" y="254.30">Legend</text>
+    <g data-legend-kind="relation" data-key="binds" data-effect="binding">
+      <path d="M 9.00 257.70 L 18.00 257.70" stroke="#3F5566" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="258.90">binds</text>
+    </g>
+    <g data-legend-kind="relation" data-key="phosphorylates" data-effect="modification">
+      <path d="M 9.00 263.90 L 18.00 263.90" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="legend-label" x="21.00" y="265.10">phosphorylates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="recruits" data-effect="association">
+      <path d="M 9.00 270.10 L 18.00 270.10" stroke="#3F5566" stroke-width="1.0" stroke-dasharray="2.4,1.6"/>
+      <text class="legend-label" x="21.00" y="271.30">recruits</text>
+    </g>
+    <g data-legend-kind="relation" data-key="activates" data-effect="activation">
+      <path d="M 9.00 276.30 L 18.00 276.30" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="277.50">activates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="translocates" data-effect="transport">
+      <path d="M 9.00 282.50 L 18.00 282.50" stroke="#3F5566" stroke-width="1.0" stroke-dasharray="2.4,1.6"/>
+      <text class="legend-label" x="21.00" y="283.70">translocates</text>
+    </g>
+    <g data-legend-kind="relation" data-key="induces" data-effect="activation">
+      <path d="M 9.00 288.70 L 18.00 288.70" stroke="#1B6B3A" stroke-width="1.0" marker-end="url(#arrow)"/>
+      <text class="legend-label" x="21.00" y="289.90">induces</text>
+    </g>
+    <g data-legend-kind="relation" data-key="inhibits" data-effect="inhibition">
+      <path d="M 9.00 294.90 L 18.00 294.90" stroke="#B3261E" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="296.10">inhibits</text>
+    </g>
+    <g data-legend-kind="relation" data-key="forms_complex_with" data-effect="binding">
+      <path d="M 9.00 301.10 L 18.00 301.10" stroke="#3F5566" stroke-width="1.0"/>
+      <text class="legend-label" x="21.00" y="302.30">forms complex with</text>
+    </g>
+    <g data-legend-kind="relation" data-key="dephosphorylates" data-effect="modification">
+      <path d="M 9.00 307.30 L 18.00 307.30" stroke="#3F5566" stroke-width="1.0" marker-end="url(#diamond)"/>
+      <text class="legend-label" x="21.00" y="308.50">dephosphorylates</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="ligand">
+      <ellipse cx="12.50" cy="313.50" rx="3.5" ry="2.4" fill="#F1F8E9" stroke="#558B2F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="314.70">ligand</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="receptor">
+      <rect x="9.00" y="317.30" width="7" height="4.8" rx="1.2" fill="#FCE4EC" stroke="#AD1457" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="320.90">receptor</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="small_molecule">
+      <ellipse cx="12.50" cy="325.90" rx="3.5" ry="2.4" fill="#F5F5F5" stroke="#616161" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="327.10">small_molecule</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="protein">
+      <rect x="9.00" y="329.70" width="7" height="4.8" rx="1.2" fill="#E3F2FD" stroke="#1565C0" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="333.30">protein</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="enzyme">
+      <rect x="9.00" y="335.90" width="7" height="4.8" rx="1.2" fill="#E0F7FA" stroke="#00838F" stroke-width="0.8"/>
+      <text class="legend-label" x="19.00" y="339.50">enzyme</text>
+    </g>
+    <g data-legend-kind="entity_type" data-key="gene">
+      <rect x="9.00" y="342.10" width="7" height="4.8" rx="1.2" fill="#EDE7F6" stroke="#5E35B1" stroke-width="0.8"/>
+      <text class="legend-label gene" x="19.00" y="345.70">gene</text>
+    </g>
+    <g data-legend-kind="compartment" data-key="extracellular">
+      <rect x="9.00" y="348.30" width="7" height="4.8" fill="#F4F9F4" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="351.90">Extracellular</text>
+    </g>
+    <g data-legend-kind="compartment" data-key="plasma_membrane">
+      <rect x="9.00" y="354.50" width="7" height="4.8" fill="#FDECEF" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="358.10">Plasma membrane</text>
+    </g>
+    <g data-legend-kind="compartment" data-key="cytoplasm">
+      <rect x="9.00" y="360.70" width="7" height="4.8" fill="#F2F7FD" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="364.30">Cytoplasm</text>
+    </g>
+    <g data-legend-kind="compartment" data-key="nucleus">
+      <rect x="9.00" y="366.90" width="7" height="4.8" fill="#F6F0FB" stroke="#E3E7EC" stroke-width="0.6"/>
+      <text class="legend-label" x="19.00" y="370.50">Nucleus</text>
+    </g>
+  </g>
+</svg>

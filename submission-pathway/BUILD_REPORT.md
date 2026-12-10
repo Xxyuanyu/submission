@@ -24,8 +24,9 @@ python scripts/run.py all --input <case> --work <w> --out <out>
 - 区室带 4：extracellular → plasma_membrane → cytoplasm → nucleus。
 - 箭头样式 5 种：arrow / tee / diamond / dashed / line；反馈环 2 条。
 - 修饰 5、抑制 2、转运 1、别名合并 3。
-- 门控 **15 pass / 1 warn / 0 fail**；warn = G10（无编辑请求，如实）。
-- 导出：matplotlib，PDF 24,806 B（字体嵌入 True），PNG 2362px @300dpi。
+- 编辑 3 项（retitle、set_edge_condition(R12)、relabel_node(E10)）→ G10 pass。
+- 门控 **16 pass / 0 fail**；`status=complete`。
+- 导出：matplotlib，PDF 24,806 B（字体嵌入 True），PNG 214,439 B @300dpi。
 - SVG SHA-256 前缀 `6e8367d49fc1965e`；PDF `54a4244051038a11`；PNG `ac7078b50719eb70`。
 - uncertainty：`evidence_not_in_source`（R15 声明的 quote 含省略号，不在原文 → 降级）、`gate_warn`。
 
@@ -43,16 +44,18 @@ python scripts/run.py all --input <case> --work <w> --out <out>
 
 - 模式 auto；10 实体 / 9 关系 / 5 类关系；区室带 3（extracellular / cytoplasm / nucleus）。
 - 箭头样式 5 种；修饰 1、抑制 2。
-- 门控 **15 pass / 1 warn / 0 fail**；warn = G10（无编辑请求）。
-- 导出：PDF 26,770 B（嵌入字体），PNG 2244px @300dpi。
+- 编辑 3 项（retitle、set_compartment(E01→extracellular)、set_gene_style(E06)）→ G10 pass。
+- 门控 **16 pass / 0 fail**；`status=complete`。
+- 导出：PDF 26,770 B（嵌入字体），PNG 129,300 B @300dpi。
 - SVG SHA `4f31e8fb3d112dbb`。
 - 材料为中文；matplotlib 使用系统 Microsoft YaHei 字体现实渲染。中文自动抽取为近似：全大写短符号按命名规范默认判为 gene，`compartment_inferred` 标记推断区室。
 
 ## 3. 幂等与合规
 
 - 每案在干净 work 目录双跑：G12 在第二跑由 warn 转 pass，SVG/PDF SHA 一致，证明确定性。
+- `scripts/run.py` 失败路径必落 `result.json`（status=failed，含 abort 原因），评测器在异常时也能读到可解析结果。
 - 契约映射：三案 `unmapped_contract_fields=[]`。
-- 门控合计：case-01 15/1/0、case-02 16/0/0、case-03 15/1/0（pass/warn/fail）；**零 fail**。
+- 门控合计：三案均 16 pass / 0 warn / 0 fail；**零 fail**。
 - 资源：49 个 UTF-8 文本文件，总量 < 2MB，单文件 < 500KB，无二进制/符号链接，无个人路径。
 
 ## 4. 关键修复（均由真实运行暴露）

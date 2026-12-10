@@ -5,18 +5,166 @@
   "figure_kind": "biological_mechanism_pathway",
   "caption": "p53-MDM2 negative feedback with DNA-damage input",
   "species": "human",
-  "graph_file": "graph.json",
   "material": "material.md",
-  "aliases": {"p53 gene": "TP53"},
-  "canvas": {"width_mm": 190.0, "margin_mm": 8.0},
+  "aliases": {
+    "p53 gene": "TP53"
+  },
+  "canvas": {
+    "width_mm": 190.0,
+    "margin_mm": 8.0
+  },
   "edits": [
-    {"op": "retitle", "text": "p53-MDM2 feedback (edited)"},
-    {"op": "set_evidence", "target": "edge-R01", "value": "indirect"},
-    {"op": "relabel_node", "target": "node-E06", "value": "p21 protein"}
+    {
+      "op": "retitle",
+      "text": "p53-MDM2 feedback (edited)"
+    },
+    {
+      "op": "set_evidence",
+      "target": "edge-R01",
+      "value": "indirect"
+    },
+    {
+      "op": "relabel_node",
+      "target": "node-E06",
+      "value": "p21 protein"
+    }
   ],
   "output_contract": [
-    "editable_source", "export", "sources", "change_log",
-    "export_check", "check", "uncertainty", "status",
-    "entities", "relations", "aliases", "legend"
-  ]
+    "editable_source",
+    "export",
+    "sources",
+    "change_log",
+    "export_check",
+    "check",
+    "uncertainty",
+    "status",
+    "entities",
+    "relations",
+    "aliases",
+    "legend"
+  ],
+  "graph": {
+    "entities": [
+      {
+        "id": "E01",
+        "label": "DNA damage",
+        "type": "process",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E02",
+        "label": "ATM",
+        "type": "enzyme",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E03",
+        "label": "TP53",
+        "type": "gene",
+        "compartment": "nucleus",
+        "species": "human",
+        "aliases": [
+          "p53 gene"
+        ]
+      },
+      {
+        "id": "E04",
+        "label": "p53",
+        "type": "protein",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E05",
+        "label": "CDKN1A",
+        "type": "gene",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E06",
+        "label": "p21",
+        "type": "protein",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E07",
+        "label": "MDM2",
+        "type": "enzyme",
+        "compartment": "nucleus"
+      },
+      {
+        "id": "E08",
+        "label": "UB",
+        "type": "small_molecule",
+        "compartment": "nucleus"
+      }
+    ],
+    "relations": [
+      {
+        "id": "R01",
+        "subject": "E01",
+        "predicate": "induces",
+        "object": "E02",
+        "evidence": "DNA damage stabilises the protein p53"
+      },
+      {
+        "id": "R02",
+        "subject": "E02",
+        "predicate": "phosphorylates",
+        "object": "E04",
+        "evidence": "ATM phosphorylates p53",
+        "evidence_strength": "direct"
+      },
+      {
+        "id": "R03",
+        "subject": "E03",
+        "predicate": "expresses",
+        "object": "E04",
+        "evidence": "p53 is encoded by the gene TP53"
+      },
+      {
+        "id": "R04",
+        "subject": "E04",
+        "predicate": "activates",
+        "object": "E05",
+        "evidence": "p53 activates the gene CDKN1A"
+      },
+      {
+        "id": "R05",
+        "subject": "E05",
+        "predicate": "expresses",
+        "object": "E06",
+        "evidence": "the p21 protein accumulates in the nucleus"
+      },
+      {
+        "id": "R06",
+        "subject": "E04",
+        "predicate": "activates",
+        "object": "E07",
+        "evidence": "p53 also activates MDM2"
+      },
+      {
+        "id": "R07",
+        "subject": "E07",
+        "predicate": "ubiquitinates",
+        "object": "E04",
+        "evidence": "MDM2 ubiquitinates p53",
+        "feedback": true
+      },
+      {
+        "id": "R08",
+        "subject": "E07",
+        "predicate": "degrades",
+        "object": "E04",
+        "evidence": "this ubiquitination degrades p53",
+        "feedback": true
+      },
+      {
+        "id": "R09",
+        "subject": "E07",
+        "predicate": "localizes_in",
+        "object": "E08",
+        "evidence": "MDM2 is an E3 ligase localised in the nucleus"
+      }
+    ]
+  }
 }

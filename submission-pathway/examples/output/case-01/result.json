@@ -1,7 +1,7 @@
 {
   "case_id": "demo-pathway-01",
-  "status": "partial",
-  "status_reason": "0 fail / 1 warn gates: G10_source_preserving",
+  "status": "complete",
+  "status_reason": "all 16 gates pass",
   "figure": {
     "id": "Figure 1",
     "kind": "biological_mechanism_pathway",
@@ -113,11 +113,15 @@
   "artifacts": {
     "change_log.json": {
       "path": "change_log.json",
-      "bytes": 572
+      "bytes": 910
     },
     "check.json": {
       "path": "check.json",
-      "bytes": 4631
+      "bytes": 4715
+    },
+    "edit_report.json": {
+      "path": "edit_report.json",
+      "bytes": 831
     },
     "export_report.json": {
       "path": "export_report.json",
@@ -134,6 +138,10 @@
     "figure.svg": {
       "path": "figure.svg",
       "bytes": 20534
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 20585
     },
     "layout.json": {
       "path": "layout.json",
@@ -160,13 +168,13 @@
     "transport": 1,
     "feedback_edges": 2,
     "aliases": 3,
-    "gates_pass": 15,
-    "gates_warn": 1,
+    "gates_pass": 16,
+    "gates_warn": 0,
     "gates_fail": 0,
-    "edits_applied": 0
+    "edits_applied": 2
   },
   "verification": {
-    "verdict": "warn",
+    "verdict": "pass",
     "gates": [
       {
         "gate": "G1_svg_parse",
@@ -206,7 +214,7 @@
       },
       {
         "gate": "G10_source_preserving",
-        "status": "warn"
+        "status": "pass"
       },
       {
         "gate": "G11_color_contrast",
@@ -249,12 +257,6 @@
         "detail": "declared evidence quote absent from source"
       },
       "action": "excluded from the figure; review if required"
-    },
-    {
-      "kind": "gate_warn",
-      "gate": "G10_source_preserving",
-      "detail": "no edit requested for this case",
-      "action": "acceptable for inspection; not claimed as fully compliant"
     }
   ],
   "unmapped_contract_fields": [],

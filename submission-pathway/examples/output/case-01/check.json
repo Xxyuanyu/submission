@@ -1,6 +1,6 @@
 {
   "schema": "pathway-check/v1",
-  "verdict": "warn",
+  "verdict": "pass",
   "gates": [
     {
       "gate": "G1_svg_parse",
@@ -89,8 +89,11 @@
     },
     {
       "gate": "G10_source_preserving",
-      "status": "warn",
-      "detail": "no edit requested for this case"
+      "status": "pass",
+      "detail": "edit applied in place without losing provenance",
+      "applied": 2,
+      "rejected": 0,
+      "changed_bytes": 51
     },
     {
       "gate": "G11_color_contrast",
@@ -173,8 +176,8 @@
     }
   ],
   "counts": {
-    "pass": 15,
-    "warn": 1,
+    "pass": 16,
+    "warn": 0,
     "fail": 0
   },
   "digests": {
