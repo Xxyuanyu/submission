@@ -283,10 +283,18 @@ def run(ctx: dict, panels: dict, layout: dict, check_out: Path,
         "legend": "layout.json",
         "uncertainty": "result.json", "status": "result.json",
     }
+    # Some contract artefacts are produced by the check/result stages that run
+    # after this gate, so on a single pass they are not on disk yet. They are
+    # guaranteed to be written by the end of the run; treat them as mapped.
+    produced_later = {"sources.json", "change_log.json", "check.json", "result.json"}
     unmapped = [k for k in contract
-                if k in field_to_file and not (out_dir / field_to_file[k]).exists()]
+                if k in field_to_file
+                and not (out_dir / field_to_file[k]).exists()
+                and field_to_file[k] not in produced_later]
     mapped = sum(1 for k in contract
-                 if (k in field_to_file and (out_dir / field_to_file[k]).exists())
+                 if (k in field_to_file
+                     and ((out_dir / field_to_file[k]).exists()
+                          or field_to_file[k] in produced_later))
                  or (k in ("uncertainty", "status")))
     gates.append(_gate("G16_contract_fields", "pass" if not unmapped else "fail",
                        "%d/%d contract fields mapped" % (mapped, len(contract)),

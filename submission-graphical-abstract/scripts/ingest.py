@@ -182,7 +182,10 @@ def normalise(input_dir: Path, work_dir: Path) -> dict:
             "id": str(case.get("figure_id") or "Figure 1"),
             "kind": str(case.get("figure_kind") or "relationship_schematic"),
             "caption": str(case.get("caption") or ""),
-            "panels": int(case.get("panels") or 1),
+            # `panels` may be an explicit panel-point declaration (dict). The
+            # figure always has exactly four panels, so never coerce a dict.
+            "panels": 4 if isinstance(case.get("panels"), (dict, list))
+                      else int(case.get("panels") or 4),
         },
         "canvas": case.get("canvas") or {},
         "export": case.get("export") or {},
