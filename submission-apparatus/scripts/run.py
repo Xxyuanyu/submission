@@ -83,6 +83,61 @@ def stage_check(args, ctx: dict, led: dict, lay: dict) -> dict:
     return res
 
 
+def _fallback_result(args, reason: str) -> None:
+    """Always leave a parseable result.json, even when the run aborts.
+
+    The evaluator reads result.json regardless of outcome. Writing an honest
+    failed record here keeps a broken case inspectable instead of producing
+    no artefact at all.
+    """
+    from _common import dump_json, load_json
+
+    out = Path(args.out)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return
+    ctx = {}
+    for cand in (Path(args.work) / "context.json",):
+        if cand.exists():
+            try:
+                ctx = load_json(cand)
+            except Exception:
+                ctx = {}
+            break
+    case_id = str(ctx.get("case_id") or "")
+    if not case_id:
+        try:
+            case = load_json(Path(args.input) / "case.json")
+            case_id = str(case.get("case_id") or Path(args.input).resolve().name)
+        except Exception:
+            case_id = Path(args.input).resolve().name
+    contract = ctx.get("output_contract") or []
+    if isinstance(contract, dict):
+        contract = list(contract.keys())
+    dump_json(out / "result.json", {
+        "schema": "apparatus-result/v1",
+        "case_id": case_id,
+        "status": "failed",
+        "status_reason": "run aborted before artefacts were produced: %s" % reason,
+        "figure": {},
+        "output_contract": {k: None for k in contract},
+        "output_contract_map": [{"field": k, "artifact": None,
+                                 "status": "unmapped",
+                                 "detail": "run aborted: %s" % reason}
+                                for k in contract],
+        "artifacts": [],
+        "counts": {"entities": 0, "relations": 0, "steps": 0, "zones": 0},
+        "verification": {"verdict": "failed",
+                         "gates": [],
+                         "detail": "no figure produced; see status_reason"},
+        "sources": {},
+        "uncertainty": ["run aborted: %s" % reason],
+        "unmapped_contract_fields": list(contract),
+        "produced_by": "apparatus-route-editor failure path (run.py)",
+    })
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", nargs="?", default="all",
@@ -123,9 +178,12 @@ def main() -> int:
         return 0 if res["status"] != "failed" else 1
     except SystemExit as exc:
         _log({"stage": "abort", "error": str(exc)})
+        _fallback_result(args, str(exc))
         return 1
     except Exception:
-        _log({"stage": "error", "traceback": traceback.format_exc()[-2000:]})
+        tb = traceback.format_exc()[-2000:]
+        _log({"stage": "error", "traceback": tb})
+        _fallback_result(args, tb.strip().splitlines()[-1] if tb.strip() else "unknown error")
         return 1
 
 
