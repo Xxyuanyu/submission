@@ -23,7 +23,7 @@
   },
   "output_contract": {
     "editable_source": "figure.svg",
-    "export": "figure.pdf",
+    "export": "figure.pdf.b64.txt",
     "sources": "sources.json",
     "change_log": "change_log.json",
     "export_check": "export_report.json",
@@ -40,9 +40,10 @@
     },
     {
       "field": "export",
-      "artifact": "figure.pdf",
+      "artifact": "figure.pdf.b64.txt",
       "from": "vector PDF; preview in figure.png",
-      "status": "mapped"
+      "status": "mapped",
+      "packaged_as": "base64 text of figure.pdf"
     },
     {
       "field": "sources",
@@ -82,49 +83,56 @@
     }
   ],
   "artifacts": {
-    "change_log.json": {
-      "path": "change_log.json",
-      "bytes": 736
+    "result.json": {
+      "path": "result.json",
+      "bytes": 4800,
+      "encoding": "utf-8"
     },
     "check.json": {
       "path": "check.json",
-      "bytes": 3632
-    },
-    "edit_report.json": {
-      "path": "edit_report.json",
-      "bytes": 647
-    },
-    "export_report.json": {
-      "path": "export_report.json",
-      "bytes": 536
-    },
-    "figure.pdf": {
-      "path": "figure.pdf",
-      "bytes": 34577
-    },
-    "figure.png": {
-      "path": "figure.png",
-      "bytes": 249626
-    },
-    "figure.svg": {
-      "path": "figure.svg",
-      "bytes": 11343
-    },
-    "figure_edited.svg": {
-      "path": "figure_edited.svg",
-      "bytes": 11325
-    },
-    "layout.json": {
-      "path": "layout.json",
-      "bytes": 11557
-    },
-    "panels.json": {
-      "path": "panels.json",
-      "bytes": 4503
+      "bytes": 3697,
+      "encoding": "utf-8"
     },
     "sources.json": {
       "path": "sources.json",
-      "bytes": 3432
+      "bytes": 3432,
+      "encoding": "utf-8"
+    },
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 736,
+      "encoding": "utf-8"
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 603,
+      "encoding": "utf-8"
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 11338,
+      "encoding": "utf-8"
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 11320,
+      "encoding": "utf-8"
+    },
+    "figure.pdf.b64.txt": {
+      "path": "figure.pdf.b64.txt",
+      "decodes_to": "figure.pdf",
+      "bytes": 6423,
+      "encoded_bytes": 8564,
+      "encoding": "base64",
+      "sha256": "306f660e60a8e176a2496960643af24c85b6bb7f67d686b6893de623014cebf0"
+    },
+    "figure.png.b64.txt": {
+      "path": "figure.png.b64.txt",
+      "decodes_to": "figure.png",
+      "bytes": 69895,
+      "encoded_bytes": 93196,
+      "encoding": "base64",
+      "sha256": "c9b740958673f0420686a68ca04a530781189e08ed2526388e4a1d437144f977"
     }
   },
   "counts": {
@@ -222,5 +230,16 @@
     }
   ],
   "unmapped_contract_fields": [],
-  "produced_by": "graphical-abstract-editor skill"
+  "produced_by": "graphical-abstract-editor skill",
+  "packaging": {
+    "bundle_format": "text files only (submission bundle cap)",
+    "binaries": "figure.pdf and figure.png ship as <name>.b64.txt, which is base64 of the byte-identical artefact; sha256 recorded per file",
+    "intermediates_not_shipped": [
+      "panels.json",
+      "layout.json",
+      "edit_report.json"
+    ],
+    "intermediates_note": "panels.json / layout.json / edit_report.json are produced into the output directory at runtime; omitted from this bundle only for the 50-file cap",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file (no .b64 suffix)"
+  }
 }

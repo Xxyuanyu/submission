@@ -82,8 +82,8 @@
       "media_box_pt": [
         0.0,
         0.0,
-        737.0078740157,
-        481.8897637795
+        737.01,
+        481.89
       ],
       "expected_pt": [
         737.01,
@@ -94,7 +94,9 @@
     {
       "gate": "G11_export_png",
       "status": "pass",
-      "detail": "PNG 3070x2007 @300dpi"
+      "detail": "PNG 1535x1004 (~150dpi), aspect matches canvas",
+      "requested_dpi": 150,
+      "effective_dpi": 150
     },
     {
       "gate": "G12_source_preserving",
@@ -118,14 +120,14 @@
       "status": "pass",
       "detail": "repeat run matches",
       "previous": {
-        "figure.svg": "aa1e47d0f0552d94c112e3f9ca84093c385e3b2f235dbd93a0dd2d7606a5076c",
-        "figure.pdf": "013b7dd4ce15814a56f64013c829797eb01cd92f8b12cd2aeed0b9d23c0b4c34",
-        "figure.png": "b0bc1d24e38ae0b264f70a0e0de32dfe300030eb7f505d354846ce69405abe20"
+        "figure.svg": "da878471c36b4710ed59ee295196bfbd128532a477fe6a22bff6b89f4e2fe827",
+        "figure.pdf": "306f660e60a8e176a2496960643af24c85b6bb7f67d686b6893de623014cebf0",
+        "figure.png": "c9b740958673f0420686a68ca04a530781189e08ed2526388e4a1d437144f977"
       },
       "current": {
-        "figure.svg": "aa1e47d0f0552d94c112e3f9ca84093c385e3b2f235dbd93a0dd2d7606a5076c",
-        "figure.pdf": "013b7dd4ce15814a56f64013c829797eb01cd92f8b12cd2aeed0b9d23c0b4c34",
-        "figure.png": "b0bc1d24e38ae0b264f70a0e0de32dfe300030eb7f505d354846ce69405abe20"
+        "figure.svg": "da878471c36b4710ed59ee295196bfbd128532a477fe6a22bff6b89f4e2fe827",
+        "figure.pdf": "306f660e60a8e176a2496960643af24c85b6bb7f67d686b6893de623014cebf0",
+        "figure.png": "c9b740958673f0420686a68ca04a530781189e08ed2526388e4a1d437144f977"
       }
     },
     {
@@ -141,8 +143,8 @@
     "fail": 0
   },
   "digests": {
-    "figure.svg": "aa1e47d0f0552d94c112e3f9ca84093c385e3b2f235dbd93a0dd2d7606a5076c",
-    "figure.pdf": "013b7dd4ce15814a56f64013c829797eb01cd92f8b12cd2aeed0b9d23c0b4c34",
-    "figure.png": "b0bc1d24e38ae0b264f70a0e0de32dfe300030eb7f505d354846ce69405abe20"
+    "figure.svg": "da878471c36b4710ed59ee295196bfbd128532a477fe6a22bff6b89f4e2fe827",
+    "figure.pdf": "306f660e60a8e176a2496960643af24c85b6bb7f67d686b6893de623014cebf0",
+    "figure.png": "c9b740958673f0420686a68ca04a530781189e08ed2526388e4a1d437144f977"
   }
 }

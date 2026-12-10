@@ -21,7 +21,7 @@ import os
 import zlib
 from pathlib import Path
 
-from _common import dump_json, esc, r2, write_text
+from _common import dump_json, esc, fmt_unit, r2, write_text
 
 MM = 72.0 / 25.4  # points per millimetre
 TYPE_FILL = {
@@ -243,7 +243,7 @@ def render_mpl(layout: dict, pdf_path: Path, png_path: Path, dpi: int) -> dict:
                                    facecolor=fill, zorder=3))
             val = n.get("value")
             unit = n.get("unit") or ""
-            valtxt = ("%g%s" % (val, unit)) if isinstance(val, (int, float)) else str(val or "")
+            valtxt = fmt_unit(val, unit) if isinstance(val, (int, float)) else str(val or "")
             ax.text(n["x"] + n["w"] + 2.0, n["y"] + n["h"] - 1.0,
                     "%s  %s" % (n["label"], valtxt),
                     fontsize=5.6, color="#17324D", ha="left", va="center", zorder=4)
@@ -316,7 +316,7 @@ def render_stdlib(layout: dict, pdf_path: Path) -> dict:
                        5.6, ln, (0.11, 0.13, 0.15))
         elif nt == "datum":
             val = n.get("value"); unit = n.get("unit") or ""
-            valtxt = ("%g%s" % (val, unit)) if isinstance(val, (int, float)) else str(val or "")
+            valtxt = fmt_unit(val, unit) if isinstance(val, (int, float)) else str(val or "")
             p.text((n["x"] + n["w"] + 2.0) * MM, (n["y"] + n["h"] - 1.0) * MM,
                    5.2, "%s %s" % (n["label"], valtxt), (0.09, 0.20, 0.30))
     if layout.get("title"):
@@ -351,6 +351,124 @@ def _svg_to_png(svg_path: Path, png_path: Path, width_px: int) -> bool:
         return False
 
 
+def _pil_font_path():
+    """Locate a CJK-capable TTF/TTC for Pillow, if the host has one."""
+    for cand in ("msyh.ttc", "msyh.ttf", "simhei.ttf", "simsun.ttc", "Deng.ttf",
+                 "PingFang.ttc", "Hiragino Sans GB.ttc",
+                 "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                 "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            from PIL import ImageFont
+            ImageFont.truetype(cand, 10)
+            return cand
+        except Exception:
+            continue
+    return None
+
+
+def render_pil(layout: dict, png_path: Path, dpi: int = 150) -> bool:
+    """Raster preview drawn straight from layout.json with Pillow.
+
+    Used when neither matplotlib nor cairosvg is installed, so a genuine PNG
+    preview exists on any host that has Pillow. It draws the same panel boxes,
+    wrapped point lines, data bars and legend that the SVG/PDF contain.
+    """
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return False
+    c = layout["canvas"]
+    scale = dpi / 25.4                      # px per mm
+    W = int(round(c["width_mm"] * scale))
+    H = int(round(c["height_mm"] * scale))
+    img = Image.new("RGB", (W, H), "white")
+    dr = ImageDraw.Draw(img)
+    fp = _pil_font_path()
+
+    def font(pt, bold=False):
+        px = max(6, int(round(pt * 0.3528 * scale * 1.0)))
+        if fp:
+            try:
+                return ImageFont.truetype(fp, px)
+            except Exception:
+                pass
+        try:
+            return ImageFont.load_default()
+        except Exception:
+            return None
+
+    def P(v):
+        return v * scale
+
+    for p in layout.get("panels", []):
+        dr.rounded_rectangle([P(p["x"]), P(p["y"]), P(p["x"] + p["w"]),
+                              P(p["y"] + p["h"])], radius=P(1.0),
+                             fill=p["fill"], outline=p["stroke"], width=1)
+
+    for e in layout.get("edges", []):
+        dr.line([P(e["x1"]), P(e["y1"]), P(e["x2"]), P(e["y2"])],
+                fill="#5A6672", width=1)
+
+    for n in layout.get("nodes", []):
+        nt = n["type"]
+        if nt == "panel":
+            continue
+        if nt == "header":
+            dr.rounded_rectangle([P(n["x"]), P(n["y"]), P(n["x"] + n["w"]),
+                                  P(n["y"] + n["h"])], radius=P(0.8),
+                                 fill=n.get("fill") or "#2F5D8A",
+                                 outline=n.get("stroke") or "#2F5D8A", width=1)
+            dr.text((P(n["x"] + 3.0), P(n["y"] + n["h"] / 2.0)),
+                    str(n.get("label") or ""), font=font(8.4, True),
+                    fill="white", anchor="lm")
+        elif nt == "point":
+            dr.rounded_rectangle([P(n["x"]), P(n["y"]), P(n["x"] + n["w"]),
+                                  P(n["y"] + n["h"])], radius=P(0.6),
+                                 fill=n.get("fill") or "#FFFFFF",
+                                 outline=n.get("stroke") or "#B8C2CC", width=1)
+            lines = n.get("lines") or [n.get("label") or ""]
+            lh = P(6.2 * 0.3528 * 1.28)
+            total = len(lines) * lh
+            y0 = P(n["y"]) + (P(n["h"]) - total) / 2.0 + lh * 0.5
+            for i, ln in enumerate(lines):
+                dr.text((P(n["x"] + 1.5), y0 + i * lh), str(ln),
+                        font=font(6.2), fill="#1B2126", anchor="lm")
+        elif nt == "datum":
+            dr.rectangle([P(n["x"]), P(n["y"]), P(n["x"] + n["w"]),
+                          P(n["y"] + n["h"])],
+                         fill=n.get("fill") or "#E8D5B7",
+                         outline=n.get("stroke") or "#B4741C", width=1)
+            val = n.get("value")
+            unit = n.get("unit") or ""
+            valtxt = fmt_unit(val, unit) if isinstance(val, (int, float)) else str(val or "")
+            dr.text((P(n["x"] + n["w"] + 2.0), P(n["y"] + n["h"] / 2.0)),
+                    "%s  %s" % (n.get("label") or "", valtxt),
+                    font=font(5.6), fill="#17324D", anchor="lm")
+
+    if layout.get("title"):
+        dr.text((P(c["margin_mm"]), P(c["margin_mm"] + 8.0)), str(layout["title"]),
+                font=font(12.5, True), fill="#10161B", anchor="lm")
+
+    band = layout.get("data_band") or {}
+    lx = c["margin_mm"] + (c["width_mm"] - 2 * c["margin_mm"]) * 0.66
+    ly = band.get("top_mm", c["height_mm"] - 50.0) + 8.0
+    dr.text((P(lx), P(ly)), "Legend", font=font(6.4, True), fill="#10161B", anchor="lm")
+    yy = ly + 4.6
+    for item in layout.get("legend", []):
+        dr.rectangle([P(lx), P(yy - 2.0), P(lx + 5.5), P(yy + 1.6)],
+                     fill=item["fill"], outline=item["stroke"], width=1)
+        dr.text((P(lx + 7.5), P(yy)), str(item["label"]).replace("_", " "),
+                font=font(5.6), fill="#1B2126", anchor="lm")
+        yy += 6.0
+    note = band.get("scale_note") or ""
+    if note:
+        dr.text((P(lx), P(yy + 1.0)), str(note), font=font(5.2), fill="#4A5560", anchor="lm")
+
+    img.save(str(png_path), format="PNG", optimize=False)
+    return png_path.exists()
+
+
 def export(layout: dict, svg_path: Path, out_dir: Path) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -376,6 +494,11 @@ def export(layout: dict, svg_path: Path, out_dir: Path) -> dict:
                     "pdf": None, "png": None,
                     "error": "pdf_export_failed: %s" % str(exc)[:300]}
     if not result.get("png"):
+        # Rasterise from the layout itself when no vector rasteriser exists.
+        if render_pil(layout, png_path, dpi=min(150, max(96, dpi // 2))):
+            result["png"] = True
+            backend += "+pillow"
+    if not result.get("png"):
         # Last resort: rasterise the SVG if a converter exists.
         c = layout["canvas"]
         px = int(round(c["width_mm"] / 25.4 * dpi))
@@ -385,6 +508,27 @@ def export(layout: dict, svg_path: Path, out_dir: Path) -> dict:
 
     def hash_of(p: Path) -> str | None:
         return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+
+    # Read the PNG back so the report states the size it actually has.
+    px_w = px_h = None
+    eff_dpi = None
+    if png_path.exists():
+        try:
+            from PIL import Image
+            with Image.open(png_path) as im:
+                px_w, px_h = im.size
+            eff_dpi = int(round(px_w / (layout["canvas"]["width_mm"] / 25.4)))
+        except Exception:
+            pass
+        if px_w is None:
+            try:                      # PNG IHDR: width/height at bytes 16..23
+                head = png_path.read_bytes()[:24]
+                if head[12:16] == b"IHDR":
+                    px_w = int.from_bytes(head[16:20], "big")
+                    px_h = int.from_bytes(head[20:24], "big")
+                    eff_dpi = int(round(px_w / (layout["canvas"]["width_mm"] / 25.4)))
+            except Exception:
+                pass
 
     report = {
         "schema": "diagram-export/v1",
@@ -403,8 +547,11 @@ def export(layout: dict, svg_path: Path, out_dir: Path) -> dict:
             "path": "figure.png" if png_path.exists() else None,
             "bytes": png_path.stat().st_size if png_path.exists() else None,
             "sha256": hash_of(png_path),
-            "dpi": dpi,
-            "pixel_width": int(round(layout["canvas"]["width_mm"] / 25.4 * dpi)),
+            "requested_dpi": dpi,
+            "dpi": eff_dpi or dpi,
+            "width": px_w,
+            "height": px_h,
+            "pixel_width": px_w,
         },
         "notes": [],
     }

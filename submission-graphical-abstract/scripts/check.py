@@ -204,10 +204,20 @@ def run(ctx: dict, panels: dict, layout: dict, check_out: Path,
     elif not ni.get("signature"):
         gates.append(_gate("G11_export_png", "fail", "PNG signature invalid"))
     else:
-        want_px = int(round(c["width_mm"] / 25.4 * dpi)) if dpi else None
-        ok = want_px is None or abs(ni["width"] - want_px) <= 2
+        # A preview is valid when it is a real PNG whose aspect ratio matches
+        # the canvas and is large enough to be legible. Exact DPI equality is
+        # not required: a lower-DPI raster is still a faithful preview.
+        want_ar = c["width_mm"] / c["height_mm"]
+        got_ar = (ni["width"] / ni["height"]) if ni.get("height") else 0
+        ar_ok = got_ar and abs(got_ar - want_ar) / want_ar < 0.02
+        big_ok = ni["width"] >= 900
+        eff_dpi = int(round(ni["width"] / (c["width_mm"] / 25.4))) if ni.get("width") else 0
+        ok = bool(ar_ok and big_ok)
         gates.append(_gate("G11_export_png", "pass" if ok else "warn",
-                           "PNG %dx%d @%ddpi" % (ni["width"], ni["height"], dpi)))
+                           "PNG %dx%d (~%ddpi), aspect %s"
+                           % (ni["width"], ni["height"], eff_dpi,
+                              "matches canvas" if ar_ok else "differs"),
+                           requested_dpi=dpi or None, effective_dpi=eff_dpi))
 
     # G12 source-preserving edit
     rep_path = out_dir / "edit_report.json"

@@ -146,6 +146,47 @@ def _try_libreoffice(pptx, out_dir):
     return None
 
 
+# Candidate CJK-capable font families, tried in order. Whatever the host has
+# (Windows: YaHei/SimHei, macOS: PingFang, Linux: Noto/Source Han/WQY) is used so
+# Chinese slide text renders as real glyphs instead of missing-glyph boxes.
+_CJK_FAMILIES = (
+    "Microsoft YaHei", "SimHei", "SimSun", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Source Han Sans CN",
+    "WenQuanYi Zen Hei", "WenQuanYi Micro Hei", "Arial Unicode MS", "DengXian",
+)
+
+_CJK_FILES = (
+    "msyh.ttc", "msyh.ttf", "msyhbd.ttc", "simhei.ttf", "simsun.ttc", "Deng.ttf",
+    "PingFang.ttc", "Hiragino Sans GB.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "/usr/share/fonts/truetype/arphic/uming.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+)
+
+
+def _cjk_family():
+    """Return a matplotlib-visible CJK font family name, or None."""
+    try:
+        from matplotlib import font_manager
+    except Exception:
+        return None
+    available = {f.name for f in font_manager.fontManager.ttflist}
+    for fam in _CJK_FAMILIES:
+        if fam in available:
+            return fam
+    # Try registering a font file we know about.
+    for cand in _CJK_FILES:
+        try:
+            path = cand if cand.startswith("/") else font_manager.findfont(
+                cand, fallback_to_default=False)
+            font_manager.fontManager.addfont(path)
+            return font_manager.FontProperties(fname=path).get_name()
+        except Exception:
+            continue
+    return None
+
+
 def _try_matplotlib(deck, out_dir):
     try:
         import matplotlib
@@ -154,6 +195,12 @@ def _try_matplotlib(deck, out_dir):
         from matplotlib.backends.backend_pdf import PdfPages
     except Exception:
         return None
+    cjk = _cjk_family()
+    if cjk:
+        matplotlib.rcParams["font.sans-serif"] = [cjk, "DejaVu Sans"]
+        matplotlib.rcParams["axes.unicode_minus"] = False
+    else:
+        matplotlib.rcParams["axes.unicode_minus"] = False
     slides = deck.get("slides") or []
     with PdfPages(str(out_dir / "deck.pdf")) as pdf:
         for i, s in enumerate(slides, 1):
@@ -199,9 +246,23 @@ def _pil_preview(deck, out_dir):
     W, H = 1280, 720
     img = Image.new("RGB", (W, H), "white")
     dr = ImageDraw.Draw(img)
+    cjk_path = None
+    for cand in _CJK_FILES:
+        try:
+            fp = cand if cand.startswith("/") else ImageFont.truetype(cand, 12).path
+            ImageFont.truetype(cand, 12)
+            cjk_path = cand
+            break
+        except Exception:
+            continue
+
     def font(sz, bold=False):
-        for name in (("dejavusansbd.ttf", "arialbd.ttf") if bold
-                     else ("dejavusans.ttf", "arial.ttf")):
+        names = []
+        if cjk_path:
+            names.append(cjk_path)
+        names += list(("dejavusansbd.ttf", "arialbd.ttf") if bold
+                      else ("dejavusans.ttf", "arial.ttf"))
+        for name in names:
             try:
                 return ImageFont.truetype(name, sz)
             except Exception:
@@ -243,6 +304,15 @@ def render(deck, pptx_path, work_dir, out_dir):
         info = _stdlib_pdf(deck, out_dir)
 
     pdf = out_dir / "deck.pdf"
+    # Does any rendered text need CJK coverage?
+    needs_cjk = any(
+        any(ord(ch) > 0x2E7F for ch in str(t))
+        for s in (deck.get("slides") or [])
+        for t in [s.get("title"), s.get("subtitle"), s.get("notes")]
+        + list(s.get("bullets") or [])
+        + [x for pair in (s.get("two_col") or [[], []]) for x in pair]
+    )
+    cjk_family = _cjk_family() if info["backend"] in ("libreoffice", "matplotlib") else None
     report = {
         "schema": "export-report/v1",
         "backend": info["backend"],
@@ -253,6 +323,8 @@ def render(deck, pptx_path, work_dir, out_dir):
         "pdf_sha256": _sha(pdf) if pdf.exists() else "",
         "font_embedded": info["backend"] in ("libreoffice", "matplotlib"),
         "png_pages": 0,
+        "needs_cjk_glyphs": needs_cjk,
+        "cjk_font_family": cjk_family,
     }
     # Real PNG preview of slide 1 drawn from deck content.
     made_png = _pil_preview(deck, out_dir)

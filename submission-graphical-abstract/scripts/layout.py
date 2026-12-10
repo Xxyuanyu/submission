@@ -157,7 +157,7 @@ def build(ctx: dict, panels: dict, ledger: dict, work_dir: Path) -> dict:
             by = band_y + 8.0 + i * row_h
             frac = clamp(bar.get("fraction", 0.0), 0.02, 1.0)
             bar_w = r2(max_w * frac)
-            label_lines = wrap_lines(bar["label"], bw * 0.30, LABEL_PT - 0.5)
+            label_lines = wrap_lines(bar["label"], bw * 0.52, LABEL_PT - 0.5)
             nodes.append({
                 "id": "BAR%02d" % (i + 1), "label": bar["label"],
                 "type": "datum", "role": "result",

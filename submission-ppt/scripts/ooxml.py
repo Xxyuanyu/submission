@@ -124,8 +124,12 @@ def _app_props(n_slides):
             '</Properties>') % (n_slides, n_slides)
 
 
-def _theme(colors, fonts):
-    """colours: dict with dk1/lt1/dk2/lt2/accent1..6 ; fonts: (major, minor)."""
+def _theme(colors, fonts, ea_font="Microsoft YaHei"):
+    """colours: dict with dk1/lt1/dk2/lt2/accent1..6 ; fonts: (major, minor).
+
+    ea_font covers East-Asian glyphs so Chinese text renders in PowerPoint
+    instead of falling back to a substituted default.
+    """
     major, minor = fonts
     def clr(tag, val):
         return '<a:%s><a:srgbClr val="%s"/></a:%s>' % (tag, val, tag)
@@ -142,8 +146,8 @@ def _theme(colors, fonts):
             '<a:themeElements>'
             '<a:clrScheme name="Academic">%s</a:clrScheme>'
             '<a:fontScheme name="Academic">'
-            '<a:majorFont><a:latin typeface="%s"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>'
-            '<a:minorFont><a:latin typeface="%s"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>'
+            '<a:majorFont><a:latin typeface="%s"/><a:ea typeface="%s"/><a:cs typeface=""/></a:majorFont>'
+            '<a:minorFont><a:latin typeface="%s"/><a:ea typeface="%s"/><a:cs typeface=""/></a:minorFont>'
             '</a:fontScheme>'
             '<a:fmtScheme name="Academic">'
             '<a:fillStyleLst>'
@@ -170,7 +174,12 @@ def _theme(colors, fonts):
             '<a:solidFill><a:schemeClr val="phClr"><a:tint val="85000"/></a:schemeClr></a:solidFill>'
             '</a:bgFillStyleLst>'
             '</a:fmtScheme></a:themeElements></a:theme>'
-        ) % (NS_A, scheme, esc(major), esc(minor))
+        ) % (NS_A, scheme, esc(major), esc(ea_font), esc(minor), esc(ea_font))
+
+
+def _lang_of(text: str) -> str:
+    """Tag a run with zh-CN when it actually contains CJK characters."""
+    return "zh-CN" if any("\u4e00" <= ch <= "\u9fff" for ch in str(text)) else "en-US"
 
 
 def _txbody(lines, *, size_pt, color, bold=False, align="l", bullet=False,
@@ -194,11 +203,12 @@ def _txbody(lines, *, size_pt, color, bold=False, align="l", bullet=False,
         if bullet:
             bullet_xml = ('<a:buFont typeface="Arial"/><a:buChar char="\u2022"/>')
             p_pr = p_pr.replace('<a:lnSpc>', bullet_xml + '<a:lnSpc>')
-        r = ('<a:r><a:rPr lang="en-US" sz="%d" b="%d" dirty="0">'
+        r = ('<a:r><a:rPr lang="%s" altLang="en-US" sz="%d" b="%d" dirty="0">'
              '<a:solidFill><a:srgbClr val="%s"/></a:solidFill>'
-             '<a:latin typeface="+mn-lt"/></a:rPr><a:t>%s</a:t></a:r>'
-             ) % (int(size_pt * 100), 1 if bold else 0, color, esc(text))
-        parts.append('<a:p>%s%s<a:endParaRPr lang="en-US"/></a:p>' % (p_pr, r))
+             '<a:latin typeface="+mn-lt"/><a:ea typeface="+mn-ea"/></a:rPr><a:t>%s</a:t></a:r>'
+             ) % (_lang_of(text), int(size_pt * 100), 1 if bold else 0, color, esc(text))
+        parts.append('<a:p>%s%s<a:endParaRPr lang="%s" altLang="en-US"/></a:p>'
+                     % (p_pr, r, _lang_of(text)))
     parts.append("</p:txBody>")
     return "".join(parts)
 

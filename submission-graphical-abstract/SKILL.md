@@ -82,15 +82,15 @@ python scripts/run.py check --input ... --work ... --out ... # 追加门控 + re
 | `layout.json` | 几何：面板框、要点盒、阅读箭头、数据条、图例、数据带 |
 | `sources.json` | 逐元素来源审计：要点引文/区间 + 数据条值/单位/单元格 |
 | `change_log.json` | 版本、面板模式、编辑记录、需人工确认项、输入摘要 |
-| `export_report.json` | 导出后端、字体、PDF/PNG 字节数与 SHA-256、DPI、是否嵌入字体、页尺寸 |
+| `export_report.json` | 导出后端、字体、PDF/PNG 字节数与 SHA-256、**从 PNG 头读回的实际像素尺寸**、DPI、是否嵌入字体、页尺寸 |
 | `check.json` | 16 项门控 pass/warn/fail 与 digests |
-| `result.json` | 汇总状态、`output_contract_map`、`unmapped_contract_fields`、`uncertainty` |
+| `result.json` | 汇总状态、`output_contract_map`、`unmapped_contract_fields`、`uncertainty`、`packaging` |
 
-> 提交包示例输出目录不含 PDF/PNG 二进制：Skill 资源仅接受 UTF-8 文本。示例里的 `figure.pdf.b64.txt` / `figure.png.b64.txt` 是 base64 预览（可解码核验），运行时脚本会重新生成真实二进制。
+> **打包与声明一致性**：提交包只接受 UTF-8 文本，所以 `figure.pdf` / `figure.png` 以 `<name>.b64.txt` 形式发布（base64 的字节级副本，`result.json#packaging` 记录 sha256 与解码方式）。`result.json#artifacts` 只列出**确实随包存在**的文件，不存在"声明了却没有"的条目；`panels.json` / `layout.json` / `edit_report.json` 是运行时中间产物，示例包为遵守 50 文件上限未收录，也在 `packaging` 中列明。真实运行会把 `output_contract` 声明的每个产物写成实际文件。
 
 ## 5. 16 项门控（check.json）
 
-G1 SVG 解析 · G2 文字可编辑 · G3 溯源属性 · G4 四面板齐全且顺序正确 · G5 要点接地 · G6 阅读顺序链 P1→P2→P3→P4 · G7 数据编码保真（值+单位+来源，条长∝数值）· G8 图例一致 · G9 版面无重叠越界 · G10 PDF 有效且页尺寸匹配 · G11 PNG 有效且 DPI 宽度匹配 · G12 来源保留编辑 · G13 面板配色对比度 · G14 单位/比例尺 · G15 双跑幂等 · G16 契约字段映射。
+G1 SVG 解析 · G2 文字可编辑 · G3 溯源属性 · G4 四面板齐全且顺序正确 · G5 要点接地 · G6 阅读顺序链 P1→P2→P3→P4 · G7 数据编码保真（值+单位+来源，条长∝数值）· G8 图例一致 · G9 版面无重叠越界 · G10 PDF 有效且页尺寸匹配 · G11 PNG 有效（签名 + 纵横比匹配画布 + 宽度≥900px，实际 DPI 由像素反算）· G12 来源保留编辑 · G13 面板配色对比度 · G14 单位/比例尺 · G15 双跑幂等 · G16 契约字段映射。
 
 - `fail`：数据保真、接地或溯源硬伤，必须修复。
 - `warn`：如无编辑请求、首跑基线、材料无数值可编码，属实记录。
@@ -99,8 +99,13 @@ G1 SVG 解析 · G2 文字可编辑 · G3 溯源属性 · G4 四面板齐全且�
 ## 6. 依赖与降级
 
 - **必需**：Python 3.8+ 标准库（json / re / csv / xml / hashlib / argparse / pathlib）。
-- **可选**：matplotlib + numpy。存在时走 matplotlib 后端（矢量 PDF 嵌入字体、300dpi PNG）；不存在时走纯标准库 PDF 兜底，报告如实标注 `backend`，不伪造 PNG。
-- **字体**：按图中字符自动探测；含 CJK 时探测系统字体，找不到如实记录。SVG 字体栈含 CJK 回退。
+- **可选增强，按可用性自动降级**（`export_report.json#backend` 如实记录实际用了哪条）：
+  1. `libreoffice` / `soffice`：直接排版真实文档为 PDF；
+  2. `matplotlib`：矢量 PDF（嵌入字体）+ 300dpi PNG；
+  3. **纯标准库**：PDF 1.4 手写器（标准 14 号字体，不嵌入，明确标注）；
+  4. **Pillow**：无 matplotlib 时按 `layout.json` 真实光栅化 PNG 预览（不是跳过、不是占位图）。
+- **字体**：按图中字符自动探测；含 CJK 时探测系统字体（YaHei / SimHei / Noto CJK / 思源等），找不到如实记录。SVG 字体栈含 CJK 回退。
+- **单位格式**：`fmt_unit()` 统一规范化（`38 percent → 38%`、`2.4 fold → 2.4-fold`），SVG / PDF / PNG 共用，避免同一数值三种写法。
 
 ## 7. 异常处理
 

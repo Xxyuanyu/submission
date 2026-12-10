@@ -82,8 +82,8 @@
       "media_box_pt": [
         0.0,
         0.0,
-        737.0078740157,
-        481.8897637795
+        737.01,
+        481.89
       ],
       "expected_pt": [
         737.01,
@@ -94,7 +94,9 @@
     {
       "gate": "G11_export_png",
       "status": "pass",
-      "detail": "PNG 3070x2007 @300dpi"
+      "detail": "PNG 1535x1004 (~150dpi), aspect matches canvas",
+      "requested_dpi": 150,
+      "effective_dpi": 150
     },
     {
       "gate": "G12_source_preserving",
@@ -118,14 +120,14 @@
       "status": "pass",
       "detail": "repeat run matches",
       "previous": {
-        "figure.svg": "4a047533cf1e520c045e0927fc4cef216a3fb17b2ee359e3ff16faea20e1ae01",
-        "figure.pdf": "1446d953d8f4eb9ad588bbcad82dd4ca8420696cf3987054709bf35d81f58c65",
-        "figure.png": "16289cf65bbf40f4964e757a2f42890109dc4c532683d269cfc87a56f8f3bb6d"
+        "figure.svg": "d8c25d0ce5ea16c6886e5f96b6e7d5d5f1d1d191db693efe255d3e85a5924980",
+        "figure.pdf": "4a95432bbd3751c4ffc64bcef9e756491b208ff90052d3bea19fe5d505bd1256",
+        "figure.png": "6ddf1868103a62ff039ca73b2ad5ca5a36faf60cb8928915f2ec3bcdd7b0a189"
       },
       "current": {
-        "figure.svg": "4a047533cf1e520c045e0927fc4cef216a3fb17b2ee359e3ff16faea20e1ae01",
-        "figure.pdf": "1446d953d8f4eb9ad588bbcad82dd4ca8420696cf3987054709bf35d81f58c65",
-        "figure.png": "16289cf65bbf40f4964e757a2f42890109dc4c532683d269cfc87a56f8f3bb6d"
+        "figure.svg": "d8c25d0ce5ea16c6886e5f96b6e7d5d5f1d1d191db693efe255d3e85a5924980",
+        "figure.pdf": "4a95432bbd3751c4ffc64bcef9e756491b208ff90052d3bea19fe5d505bd1256",
+        "figure.png": "6ddf1868103a62ff039ca73b2ad5ca5a36faf60cb8928915f2ec3bcdd7b0a189"
       }
     },
     {
@@ -141,8 +143,8 @@
     "fail": 0
   },
   "digests": {
-    "figure.svg": "4a047533cf1e520c045e0927fc4cef216a3fb17b2ee359e3ff16faea20e1ae01",
-    "figure.pdf": "1446d953d8f4eb9ad588bbcad82dd4ca8420696cf3987054709bf35d81f58c65",
-    "figure.png": "16289cf65bbf40f4964e757a2f42890109dc4c532683d269cfc87a56f8f3bb6d"
+    "figure.svg": "d8c25d0ce5ea16c6886e5f96b6e7d5d5f1d1d191db693efe255d3e85a5924980",
+    "figure.pdf": "4a95432bbd3751c4ffc64bcef9e756491b208ff90052d3bea19fe5d505bd1256",
+    "figure.png": "6ddf1868103a62ff039ca73b2ad5ca5a36faf60cb8928915f2ec3bcdd7b0a189"
   }
 }

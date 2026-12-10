@@ -90,12 +90,12 @@
     <g id="node-BAR01" class="datum" data-datum-id="BAR01" data-value="2.4" data-unit="fold" data-source="source_text" data-label="alpha overexpression">
       <rect x="10.00" y="122.00" width="1.19" height="9.40" rx="1.0" fill="#D9E4F0" stroke="#2F5D8A" stroke-width="0.6"/>
       <text class="datum-label" x="13.19" y="130.40">alpha overexpression</text>
-      <text class="value-label" x="13.19" y="130.40">2.4fold</text>
+      <text class="value-label" x="13.19" y="130.40">2.4-fold</text>
     </g>
     <g id="node-BAR02" class="datum" data-datum-id="BAR02" data-value="38.0" data-unit="percent" data-source="source_text" data-label="restoring mitophagy">
       <rect x="10.00" y="133.00" width="18.84" height="9.40" rx="1.0" fill="#D9E4F0" stroke="#2F5D8A" stroke-width="0.6"/>
       <text class="datum-label" x="30.84" y="141.40">restoring mitophagy</text>
-      <text class="value-label" x="30.84" y="141.40">38percent</text>
+      <text class="value-label" x="30.84" y="141.40">38%</text>
     </g>
   </g>
   <g id="layer-legend" class="legend" data-role="legend">

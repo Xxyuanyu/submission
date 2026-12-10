@@ -86,17 +86,17 @@
     <g id="node-BAR01" class="datum" data-datum-id="BAR01" data-value="42.0" data-unit="percent" data-source="source_text" data-label="度下的二氧化碳转化率">
       <rect x="10.00" y="122.00" width="10.14" height="9.07" rx="1.0" fill="#D9E4F0" stroke="#2F5D8A" stroke-width="0.6"/>
       <text class="datum-label" x="22.14" y="130.07">度下的二氧化碳转化率</text>
-      <text class="value-label" x="22.14" y="130.07">42percent</text>
+      <text class="value-label" x="22.14" y="130.07">42%</text>
     </g>
     <g id="node-BAR02" class="datum" data-datum-id="BAR02" data-value="78.0" data-unit="percent" data-source="source_text" data-label="甲醇选择性">
       <rect x="10.00" y="132.67" width="18.84" height="9.07" rx="1.0" fill="#D9E4F0" stroke="#2F5D8A" stroke-width="0.6"/>
       <text class="datum-label" x="30.84" y="140.74">甲醇选择性</text>
-      <text class="value-label" x="30.84" y="140.74">78percent</text>
+      <text class="value-label" x="30.84" y="140.74">78%</text>
     </g>
     <g id="node-BAR03" class="datum" data-datum-id="BAR03" data-value="19.0" data-unit="percent" data-source="source_text" data-label="对照样品的转化率">
       <rect x="10.00" y="143.33" width="4.59" height="9.07" rx="1.0" fill="#D9E4F0" stroke="#2F5D8A" stroke-width="0.6"/>
       <text class="datum-label" x="16.59" y="151.40">对照样品的转化率</text>
-      <text class="value-label" x="16.59" y="151.40">19percent</text>
+      <text class="value-label" x="16.59" y="151.40">19%</text>
     </g>
   </g>
   <g id="layer-legend" class="legend" data-role="legend">

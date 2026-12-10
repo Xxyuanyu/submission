@@ -16,7 +16,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from _common import esc, r2, write_text
+from _common import esc, fmt_unit, r2, write_text
 from layout import LABEL_PT, TITLE_PT, PANEL_TITLE_PT
 
 FONT_STACK = ("'Helvetica Neue', Helvetica, Arial, 'Noto Sans', "
@@ -98,7 +98,7 @@ def _point(n: dict) -> str:
 def _datum(n: dict) -> str:
     val = n.get("value")
     unit = n.get("unit") or ""
-    valtxt = ("%g%s" % (val, unit)) if isinstance(val, (int, float)) else str(val or "")
+    valtxt = fmt_unit(val, unit) if isinstance(val, (int, float)) else str(val or "")
     src = " | ".join(x for x in (n.get("source_file"),
                      ("%s!%s" % (n.get("column"), n.get("row")))
                      if n.get("column") else "") if x)

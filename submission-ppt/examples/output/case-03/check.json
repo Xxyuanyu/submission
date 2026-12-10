@@ -50,7 +50,7 @@
     {
       "gate": "G10_preview_pdf",
       "status": "pass",
-      "detail": "pdf exists=True bytes=3592"
+      "detail": "pdf exists=True bytes=57765"
     },
     {
       "gate": "G11_preview_png",

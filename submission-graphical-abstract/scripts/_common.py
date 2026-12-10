@@ -56,6 +56,30 @@ def text_width_mm(text: str, size_pt: float, bold: bool = False) -> float:
     return text_width_pt(text, size_pt, bold) * MM_PER_PT
 
 
+def fmt_unit(value, unit: str) -> str:
+    """Format a numeric value with its unit the way a figure should read.
+
+    '38 percent' -> '38%' ; '2.4 fold' -> '2.4-fold' ; otherwise '12 nm'.
+    """
+    if value is None:
+        return ""
+    try:
+        num = ("%g" % float(value))
+    except Exception:
+        return str(value)
+    u = (unit or "").strip()
+    if not u:
+        return num
+    low = u.lower()
+    if low in ("%", "percent", "pct"):
+        return num + "%"
+    if low in ("fold", "times", "x", "倍", "倍率"):
+        return num + "-fold"
+    if low in ("°c", "celsius"):
+        return num + " \u00b0C"
+    return num + " " + u
+
+
 def wrap_lines(text: str, max_mm: float, size_pt: float, bold: bool = False) -> list[str]:
     """Greedy wrap on spaces; a single over-long token is split hard."""
     words = text.split()

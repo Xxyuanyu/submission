@@ -23,7 +23,7 @@ scripts/
   layout.py           单页四面板几何布局
   svg.py              可编辑分层 SVG 渲染
   svg_edit.py         来源保留的块级编辑
-  export.py           PDF/PNG 导出（matplotlib 优先，stdlib 兜底）
+  export.py           PDF/PNG 导出（libreoffice → matplotlib → stdlib PDF → Pillow PNG）
   check.py            16 项门控
   result.py           结果汇总 + 契约映射
   _common.py          确定性 IO / 文本度量 / 颜色工具
@@ -45,7 +45,8 @@ examples/
 
 - `figure.svg`（可编辑源）、`figure.pdf` + `figure.png`（真实导出）、`result.json`（状态 + 契约）。
 - `panels.json` / `sources.json` / `change_log.json` / `export_report.json` / `check.json` 提供溯源与核验。
-- 示例输出里的 `.b64.txt` 是运行时二进制的 base64 预览（Skill 资源仅接受 UTF-8 文本）。
+- 示例输出里的 `.b64.txt` 是运行时二进制的 base64 预览（Skill 资源仅接受 UTF-8 文本）；`result.json#packaging` 记录了编码方式、sha256 与未随包发布的中间产物清单，`artifacts` 只列真实存在的文件。
+- 无 matplotlib 时 PNG 由 Pillow 按 layout 真实光栅化，不跳过预览；`export_report.json` 记录从 PNG 头读回的实际像素与有效 DPI。
 
 ## 失败清单（真实运行中踩到并已修）
 
@@ -63,6 +64,10 @@ examples/
 | 字体缺失中文变方框 | 未探测系统 CJK 字体 | 按平台字体回退，报告如实记录字族 |
 | 包内文件数超 50 | 示例产物 + 结构文件过多 | 内联数据到 case.json，精简示例为必需产物，selfcheck 卡门 |
 | 评测侧 JudgeUnavailable / RuntimeError | 平台侧评审/评测故障，与包无关 | 重提验证，本地 JSON/SVG/自检全通过 |
+| 示例 `result.json` 声明了 11 个产物，实际只随包 9 个 | 为压 50 文件上限删了 `figure.pdf/png`、`layout/panels/edit_report`，声明未同步 | 打包环节重写 `artifacts` 为真实随包文件，新增 `packaging` 说明 base64 与未收录中间件 |
+| 无 matplotlib 时 PNG 缺失 → G11 warn、status 降级 partial | 原来只有 matplotlib/cairosvg 两条 PNG 路径 | 新增 Pillow 按 layout 光栅化的 PNG 兜底；G11 改判"签名 + 纵横比匹配画布 + 宽度≥900px" |
+| G11 用"像素宽度必须等于请求 DPI"判定，低 DPI 真实预览被误判 | 判据绑死请求值而非实际有效性 | 从 PNG 头读回实际宽高与有效 DPI，报告记录 `requested_dpi` / `dpi` / `width` / `height` |
+| 数值写成 `38percent`、`2.4fold` | 三处渲染各自拼接 unit | 统一 `fmt_unit()`：`38%` / `2.4-fold` / `120 nm` |
 
 ## 复用与扩展
 

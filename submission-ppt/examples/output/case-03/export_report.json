@@ -1,19 +1,21 @@
 {
   "schema": "export-report/v1",
-  "backend": "stdlib",
+  "backend": "matplotlib",
   "page_size_mm": {
     "width": 338.67,
     "height": 190.5
   },
   "slide_count": 5,
   "pdf": "deck.pdf",
-  "pdf_bytes": 3592,
-  "pdf_sha256": "46a0498d5ce38fe88d6789422b40d4e86d810430440660b95a49314b9a5ce4f1",
-  "font_embedded": false,
+  "pdf_bytes": 57765,
+  "pdf_sha256": "f1f0628c52c8735a278015565f431b6193e00d8ab4cda7a19e15dfd2bf87d69a",
+  "font_embedded": true,
   "png_pages": 1,
+  "needs_cjk_glyphs": true,
+  "cjk_font_family": "Microsoft YaHei",
   "preview_png": "deck-preview.png",
-  "preview_png_bytes": 6550,
-  "preview_png_sha256": "ec67d165bf4a89835f7554538191d4c42c90537a52bcce43403f13dc1fcc1d01",
+  "preview_png_bytes": 35228,
+  "preview_png_sha256": "c0d2776ae681a9b3126cccbc6c9120a1cc19df55ac8f4a85d4e80e48b1962270",
   "preview_png_size": "1280x720",
   "png_note": "Slide-1 preview rendered from deck content via Pillow."
 }

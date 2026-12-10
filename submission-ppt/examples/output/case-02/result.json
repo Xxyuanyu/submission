@@ -19,12 +19,14 @@
     "with_notes": 7
   },
   "artifacts": {
-    "editable_presentation": "presentation.pptx",
+    "editable_presentation": "presentation.pptx.b64.txt",
     "evidence_map": "sources.json",
-    "speaker_notes": "presentation.pptx",
-    "preview": "deck-preview.png",
+    "speaker_notes": "presentation.pptx.b64.txt",
+    "preview": "deck-preview.png.b64.txt",
     "export_report": "export_report.json",
-    "change_log": "change_log.json"
+    "change_log": "change_log.json",
+    "slides": "deck.json",
+    "result": "result.json"
   },
   "output_contract": [
     "editable_presentation",
@@ -48,5 +50,19 @@
       "PDF/PNG preview backend is recorded in export_report.json."
     ],
     "missing_inputs": []
+  },
+  "packaging": {
+    "bundle_format": "text files only (submission bundle cap)",
+    "binaries": {
+      "presentation.pptx": "presentation.pptx.b64.txt = base64 of byte-identical presentation.pptx",
+      "deck.pdf": "deck.pdf.b64.txt = base64 of byte-identical deck.pdf",
+      "deck-preview.png": "deck-preview.png.b64.txt = base64 of byte-identical deck-preview.png"
+    },
+    "sha256": {
+      "presentation.pptx": "ecc5b4ac8a45622f23f921d9ad9ff8242bb4e07bbc606093ff74cf9806d36392",
+      "deck.pdf": "11ec7ff179588ff2a77802b9025dff3b3deb56a2fe092106a71b180841743cb9",
+      "deck-preview.png": "46ecc3a1d4e178f94f2a1980a188b1381d52145ae35f150b1696d061bbf1e75b"
+    },
+    "runtime_output_dir": "a real run writes presentation.pptx, deck.pdf and deck-preview.png as live files"
   }
 }
