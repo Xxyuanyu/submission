@@ -38,3 +38,16 @@ python scripts/selfcheck.py --skill .
 - PDF 仅提取已有文本层；扫描件需先提供文本材料，不做 OCR 猜测。
 - 不判断实验方案本身的科学合理性，也不做数值拟合。
 - 修改本体即可扩展到新的装置类型或连接语义；所有图元都带 `data-*` 溯源属性，便于二次开发。
+
+## 失败清单（真实运行中踩到并已修）
+
+| 现象 | 根因 | 处置 |
+|---|---|---|
+| `ingest: no case.json` | 输入目录没有 `case.json` 入口 | 中止但写 `result.json`（`status=failed` + 原因），不静默失败 |
+| 中文标签变方框 / 导出缺字 | 字体未回退到 CJK 字族 | `export.py` 按平台可用字体依次回退（YaHei → SimHei → DejaVu），`export_report.json` 记录实际字族 |
+| 同层节点重叠、连线穿过文字 | 单层宽度超画布 | 按 `(zone, y)` 分行 + 超宽自动拆行，G7 复检包围盒相交 |
+| 步骤编号与正文错位 | 抽取到序号但未建立 `n→n+1` | 步骤带数值 `number` 与可见徽标，G14 比对数字与徽标数 |
+| 回流被画成前进箭头 | 未区分 `recycles_to` 与 `flows_to` | 回流走回路路径并标 `feedback`，G6/G15 校验端点方向 |
+| PDF 生成但字体未嵌入 | 无 matplotlib，退回标准 14 字体 | 如实写 `font_embedded=false`，G8 记 warn 不伪造通过 |
+| 包内文件数超 50 | 示例产物过多 | 内联 `graph`/`material` 到 `case.json`，删重复记录，`selfcheck.py` 卡门 |
+| 评测读不到结果 | 异常路径无 `result.json` | `run.py` 失败路径必落可解析结果 |

@@ -58,3 +58,18 @@ python scripts/selfcheck.py --skill .
 - 自动抽取对复杂中文句式是近似；无法确认的关系进 uncertainty，不猜。
 - 未声明区室按类型保守推断并标 `compartment_inferred`，评审可据此复核。
 - PDF/PNG 不在提交包内（平台只允许 UTF-8 文本文件）；`export_report.json` 记录真实渲染的 SHA-256/字节/DPI/字体嵌入。运行时脚本会真实重新生成。
+
+## 失败清单（真实运行中踩到并已修）
+
+| 现象 | 根因 | 处置 |
+|---|---|---|
+| `ingest: no case.json` | 输入目录缺入口 | 中止但写 `result.json`（`status=failed` + 原因） |
+| SVG 解析失败 | 基因斜体属性误拼进 `class` 值 | 改为 `class="node-label gene"` + 独立 `font-style`，G1 卡门 |
+| 图例条目冲突、颜色与图形不一致 | 同色多条关系被分别入图例 | 图例按 `effect` 去重，G5 反查每条关系都能在图例找到 |
+| 反馈环方向画反 | 抑制边未区分 `tee` 端点 | 按 `inhibits/represses` 映射 `tee`，G6/G16 校验端型与证据强度 |
+| 基因符号未斜体、蛋白被误斜体 | 命名规范未落地 | `set_gene_style` + `data-type` 双写，G15 校验基因类节点带斜体 |
+| 区室归属错误 | 材料未显式声明区室 | 按实体类型保守推断并标 `compartment_inferred`，进 uncertainty |
+| 中文抽取出现脏标签 | 标题/状语被当作实体 | 抽取时剔除标题行与状语前缀，接地失败直接丢弃并在 `uncertainty` 说明 |
+| 新标签不在原文被拒 | `relabel_node` 要求标签可回溯 | 如实记 `label_not_in_source` 并拒绝，不硬改 |
+| 包内文件数超 50 | 示例产物 + 独立 `graph.json` 过多 | `graph` 内联进 `case.json`，删重复 `edit_report.json` |
+| 评测读不到结果 | 异常路径无 `result.json` | `run.py` 失败路径必落可解析结果 |
