@@ -1,0 +1,32 @@
+{
+  "case_id": "case-03",
+  "figure_id": "Graphical Abstract 3",
+  "caption": "氧空位调控单原子铜催化低温二氧化碳加氢",
+  "task": "从中文研究描述中抽取问题、方法、结果与结论，生成单页中文图形摘要，并编码关键转化率与选择性数值。",
+  "material": "material.md",
+  "canvas": {
+    "width_mm": 260.0,
+    "height_mm": 170.0,
+    "margin_mm": 8.0
+  },
+  "export": {
+    "png_dpi": 300
+  },
+  "output_contract": [
+    "editable_source",
+    "export",
+    "sources",
+    "change_log",
+    "export_check",
+    "check",
+    "uncertainty",
+    "status"
+  ],
+  "edits": [
+    {
+      "op": "retitle",
+      "value": "氧空位工程提升铜单原子低温加氢性能"
+    }
+  ],
+  "source": "示例材料：为演示构建的自洽合成段落，非平台正式案例"
+}

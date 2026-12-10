@@ -1,0 +1,102 @@
+{
+  "schema": "graphical-abstract-sources/v1",
+  "case_id": "case-01",
+  "elements": [
+    {
+      "kind": "panel_point",
+      "panel": "question",
+      "id": "P1",
+      "text": "We asked whether PGC-1alpha-dependent mitophagy controls the sensitivity of senescent cells to a BCL-2 family inhibitor",
+      "quote": "We asked whether PGC-1alpha-dependent mitophagy controls the sensitivity of senescent cells to a BCL-2 family inhibitor.",
+      "char_span": [
+        85,
+        204
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "question",
+      "id": "P1",
+      "text": "To address this question, we used a panel of senescent fibroblast lines and quantified mitophagy flux with a pH-sensitive reporter",
+      "quote": "To address this question, we used a panel of senescent fibroblast lines and quantified mitophagy flux with a pH-sensitive reporter.",
+      "char_span": [
+        206,
+        336
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "method",
+      "id": "P2",
+      "text": "We measured the abundance of PINK1 and Parkin by immunoblotting, and we inhibited DRP1 with Mdivi-1 to block mitochondrial fission",
+      "quote": "We measured the abundance of PINK1 and Parkin by immunoblotting, and we inhibited DRP1 with Mdivi-1 to block mitochondrial fission.",
+      "char_span": [
+        338,
+        468
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "We found that PGC-1alpha overexpression raised mitophagy flux by 2.4 fold and increased the sensitivity of senescent cells to the inhibitor",
+      "quote": "We found that PGC-1alpha overexpression raised mitophagy flux by 2.4 fold and increased the sensitivity of senescent cells to the inhibitor.",
+      "char_span": [
+        470,
+        609
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "These results show that mitophagy sets the threshold for senescent cell elimination",
+      "quote": "These results show that mitophagy sets the threshold for senescent cell elimination.",
+      "char_span": [
+        800,
+        883
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "conclusion",
+      "id": "P4",
+      "text": "We conclude that enhancing PGC-1alpha-dependent mitophagy is a promising strategy to improve senolytic therapy, and that mitophagy flux may serve as a predictive biomarker for treatment response",
+      "quote": "We conclude that enhancing PGC-1alpha-dependent mitophagy is a promising strategy to improve senolytic therapy, and that mitophagy flux may serve as a predictive biomarker for treatment response.",
+      "char_span": [
+        885,
+        1079
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "alpha overexpression",
+      "value": 2.4,
+      "unit": "fold",
+      "column": null,
+      "row": null,
+      "source_file": "source_text",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "restoring mitophagy",
+      "value": 38.0,
+      "unit": "percent",
+      "column": null,
+      "row": null,
+      "source_file": "source_text",
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "panel_points": 6,
+    "data_bars": 2
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "graphical-abstract-sources/v1",
+  "case_id": "case-02",
+  "elements": [
+    {
+      "kind": "panel_point",
+      "panel": "question",
+      "id": "P1",
+      "text": "We evaluated a photothermal nanoplatform for tumour therapy and asked whether hierarchical structuring improves both heating efficiency and drug release",
+      "quote": "We evaluated a photothermal nanoplatform for tumour therapy and asked whether hierarchical structuring improves both heating efficiency and drug release.",
+      "char_span": [
+        0,
+        152
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "method",
+      "id": "P2",
+      "text": "We further recorded the tumour volume reduction after treatment",
+      "quote": "We further recorded the tumour volume reduction after treatment.",
+      "char_span": [
+        368,
+        431
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "We measured the photothermal conversion efficiency under near-infrared irradiation and quantified the cumulative drug release at 24 hours",
+      "quote": "We measured the photothermal conversion efficiency under near-infrared irradiation and quantified the cumulative drug release at 24 hours.",
+      "char_span": [
+        229,
+        366
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "The results showed that the hierarchical structure achieved the highest conversion efficiency and the greatest drug release",
+      "quote": "The results showed that the hierarchical structure achieved the highest conversion efficiency and the greatest drug release.",
+      "char_span": [
+        433,
+        556
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "conclusion",
+      "id": "P4",
+      "text": "We conclude that hierarchical structuring is an effective strategy to enhance photothermal theranostics, offering a route to combined imaging and therapy",
+      "quote": "We conclude that hierarchical structuring is an effective strategy to enhance photothermal theranostics, offering a route to combined imaging and therapy.",
+      "char_span": [
+        639,
+        792
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Plain nanoparticles",
+      "value": 18.2,
+      "unit": "%",
+      "column": "Conversion_efficiency_percent",
+      "row": 2,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "PEGylated",
+      "value": 25.6,
+      "unit": "%",
+      "column": "Conversion_efficiency_percent",
+      "row": 3,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Porous",
+      "value": 34.8,
+      "unit": "%",
+      "column": "Conversion_efficiency_percent",
+      "row": 4,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Hierarchical",
+      "value": 48.3,
+      "unit": "%",
+      "column": "Conversion_efficiency_percent",
+      "row": 5,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Plain nanoparticles",
+      "value": 24.5,
+      "unit": "%",
+      "column": "Drug_release_24h_percent",
+      "row": 2,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "PEGylated",
+      "value": 38.1,
+      "unit": "%",
+      "column": "Drug_release_24h_percent",
+      "row": 3,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Porous",
+      "value": 55.7,
+      "unit": "%",
+      "column": "Drug_release_24h_percent",
+      "row": 4,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Hierarchical",
+      "value": 72.4,
+      "unit": "%",
+      "column": "Drug_release_24h_percent",
+      "row": 5,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "Plain nanoparticles",
+      "value": 21.0,
+      "unit": "%",
+      "column": "Tumour_reduction_percent",
+      "row": 2,
+      "source_file": "data.csv",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "PEGylated",
+      "value": 33.4,
+      "unit": "%",
+      "column": "Tumour_reduction_percent",
+      "row": 3,
+      "source_file": "data.csv",
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "panel_points": 5,
+    "data_bars": 10
+  }
+}

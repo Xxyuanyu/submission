@@ -1,0 +1,32 @@
+{
+  "schema": "graphical-abstract-changelog/v1",
+  "case_id": "case-03",
+  "version": "1.0",
+  "generated_by": "graphical-abstract-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "panels",
+    "layout",
+    "svg",
+    "edit",
+    "export",
+    "check"
+  ],
+  "panel_mode": "auto",
+  "element_edits": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "氧空位工程提升铜单原子低温加氢性能",
+      "status": "applied"
+    }
+  ],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "confirm panel assignment where cue phrases are ambiguous",
+    "confirm units for bars whose unit was inferred from a column header"
+  ],
+  "inputs_digest": {
+    "material.md": 239
+  }
+}

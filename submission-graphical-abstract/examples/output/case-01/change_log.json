@@ -1,0 +1,32 @@
+{
+  "schema": "graphical-abstract-changelog/v1",
+  "case_id": "case-01",
+  "version": "1.0",
+  "generated_by": "graphical-abstract-editor skill (deterministic scripts)",
+  "pipeline": [
+    "ingest",
+    "panels",
+    "layout",
+    "svg",
+    "edit",
+    "export",
+    "check"
+  ],
+  "panel_mode": "auto",
+  "element_edits": [
+    {
+      "op": "retitle",
+      "target": "layer-title",
+      "value": "Mitophagy controls senolytic sensitivity",
+      "status": "applied"
+    }
+  ],
+  "rejected_edits": [],
+  "human_confirmation_required": [
+    "confirm panel assignment where cue phrases are ambiguous",
+    "confirm units for bars whose unit was inferred from a column header"
+  ],
+  "inputs_digest": {
+    "material.md": 1081
+  }
+}

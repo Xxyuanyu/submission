@@ -1,0 +1,148 @@
+{
+  "schema": "graphical-abstract-check/v1",
+  "verdict": "pass",
+  "gates": [
+    {
+      "gate": "G1_svg_parse",
+      "status": "pass",
+      "detail": "SVG parses; viewBox present"
+    },
+    {
+      "gate": "G2_text_editable",
+      "status": "pass",
+      "detail": "37 editable text nodes",
+      "text_nodes": 37
+    },
+    {
+      "gate": "G3_provenance_attrs",
+      "status": "pass",
+      "detail": "panels=14 points=5 data=10"
+    },
+    {
+      "gate": "G4_panel_completeness",
+      "status": "pass",
+      "detail": "roles in reading order: question,method,result,conclusion",
+      "roles": [
+        "question",
+        "method",
+        "result",
+        "conclusion"
+      ]
+    },
+    {
+      "gate": "G5_grounding",
+      "status": "pass",
+      "detail": "5/5 grounded points",
+      "ungrounded": []
+    },
+    {
+      "gate": "G6_reading_order",
+      "status": "pass",
+      "detail": "flow chain P1->P2->P3->P4",
+      "flows": [
+        [
+          "P1",
+          "P2"
+        ],
+        [
+          "P2",
+          "P3"
+        ],
+        [
+          "P3",
+          "P4"
+        ]
+      ]
+    },
+    {
+      "gate": "G7_data_encoding",
+      "status": "pass",
+      "detail": "10 bars: value+unit+cell provenance, length matches"
+    },
+    {
+      "gate": "G8_legend_consistency",
+      "status": "pass",
+      "detail": "legend covers 4 roles + data key",
+      "legend_roles": [
+        "conclusion",
+        "method",
+        "question",
+        "result"
+      ]
+    },
+    {
+      "gate": "G9_geometry",
+      "status": "pass",
+      "detail": "15 boxes inside canvas, 0 overlaps"
+    },
+    {
+      "gate": "G10_export_pdf",
+      "status": "pass",
+      "detail": "PDF valid; page matches canvas",
+      "media_box_pt": [
+        0.0,
+        0.0,
+        737.0078740157,
+        708.6614173228
+      ],
+      "expected_pt": [
+        737.01,
+        708.66
+      ],
+      "font_embedded": false
+    },
+    {
+      "gate": "G11_export_png",
+      "status": "pass",
+      "detail": "PNG 3070x2952 @300dpi"
+    },
+    {
+      "gate": "G12_source_preserving",
+      "status": "pass",
+      "detail": "edit in place, provenance kept",
+      "applied": 1
+    },
+    {
+      "gate": "G13_color_contrast",
+      "status": "pass",
+      "detail": "panel ink/fill >=4.5:1",
+      "issues": []
+    },
+    {
+      "gate": "G14_units_scale",
+      "status": "pass",
+      "detail": "units labelled: %"
+    },
+    {
+      "gate": "G15_determinism",
+      "status": "pass",
+      "detail": "repeat run matches",
+      "previous": {
+        "figure.svg": "634f7e85e1f3f351d60c44ba29136efd932acb33eb2791a7b44b22c70258fc99",
+        "figure.pdf": "ea13f4f6fbb823f7197314ebf219094c89d78cc3f237a6832dcaf8c521e83429",
+        "figure.png": "1bacc5e0cefd24b1dcce2f5225e2b4de3b811a24ecfbbc208108a3e7741677fb"
+      },
+      "current": {
+        "figure.svg": "634f7e85e1f3f351d60c44ba29136efd932acb33eb2791a7b44b22c70258fc99",
+        "figure.pdf": "ea13f4f6fbb823f7197314ebf219094c89d78cc3f237a6832dcaf8c521e83429",
+        "figure.png": "1bacc5e0cefd24b1dcce2f5225e2b4de3b811a24ecfbbc208108a3e7741677fb"
+      }
+    },
+    {
+      "gate": "G16_contract_fields",
+      "status": "pass",
+      "detail": "8/8 contract fields mapped",
+      "unmapped": []
+    }
+  ],
+  "counts": {
+    "pass": 16,
+    "warn": 0,
+    "fail": 0
+  },
+  "digests": {
+    "figure.svg": "634f7e85e1f3f351d60c44ba29136efd932acb33eb2791a7b44b22c70258fc99",
+    "figure.pdf": "ea13f4f6fbb823f7197314ebf219094c89d78cc3f237a6832dcaf8c521e83429",
+    "figure.png": "1bacc5e0cefd24b1dcce2f5225e2b4de3b811a24ecfbbc208108a3e7741677fb"
+  }
+}

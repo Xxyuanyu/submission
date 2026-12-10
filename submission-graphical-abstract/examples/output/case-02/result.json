@@ -1,0 +1,235 @@
+{
+  "case_id": "case-02",
+  "status": "complete",
+  "status_reason": "16/16 gates pass",
+  "figure": {
+    "id": "Graphical Abstract 2",
+    "kind": "graphical_abstract",
+    "canvas_mm": [
+      260.0,
+      250.0
+    ],
+    "panels": [
+      "question",
+      "method",
+      "result",
+      "conclusion"
+    ],
+    "panel_count": 4,
+    "nodes": 23,
+    "flow_arrows": 3,
+    "legend_items": 5,
+    "data_bars": 10
+  },
+  "output_contract": {
+    "editable_source": "figure.svg",
+    "export": "figure.pdf",
+    "sources": "sources.json",
+    "change_log": "change_log.json",
+    "export_check": "export_report.json",
+    "check": "check.json",
+    "uncertainty": "result.json#uncertainty",
+    "status": "result.json#status"
+  },
+  "output_contract_map": [
+    {
+      "field": "editable_source",
+      "artifact": "figure.svg",
+      "from": "layered SVG with data-* provenance",
+      "status": "mapped"
+    },
+    {
+      "field": "export",
+      "artifact": "figure.pdf",
+      "from": "vector PDF; preview in figure.png",
+      "status": "mapped"
+    },
+    {
+      "field": "sources",
+      "artifact": "sources.json",
+      "from": "per-element source quotes and spans",
+      "status": "mapped"
+    },
+    {
+      "field": "change_log",
+      "artifact": "change_log.json",
+      "from": "version, panel edits, confirmations",
+      "status": "mapped"
+    },
+    {
+      "field": "export_check",
+      "artifact": "export_report.json",
+      "from": "backend, size, font embedding, DPI",
+      "status": "mapped"
+    },
+    {
+      "field": "check",
+      "artifact": "check.json",
+      "from": "16 gates with pass/warn/fail",
+      "status": "mapped"
+    },
+    {
+      "field": "uncertainty",
+      "artifact": "result.json#uncertainty",
+      "from": "explicit unresolved items",
+      "status": "mapped"
+    },
+    {
+      "field": "status",
+      "artifact": "result.json#status",
+      "from": "complete | partial | failed",
+      "status": "mapped"
+    }
+  ],
+  "artifacts": {
+    "change_log.json": {
+      "path": "change_log.json",
+      "bytes": 766
+    },
+    "check.json": {
+      "path": "check.json",
+      "bytes": 3624
+    },
+    "edit_report.json": {
+      "path": "edit_report.json",
+      "bytes": 657
+    },
+    "export_report.json": {
+      "path": "export_report.json",
+      "bytes": 536
+    },
+    "figure.pdf": {
+      "path": "figure.pdf",
+      "bytes": 33208
+    },
+    "figure.png": {
+      "path": "figure.png",
+      "bytes": 261480
+    },
+    "figure.svg": {
+      "path": "figure.svg",
+      "bytes": 13980
+    },
+    "figure_edited.svg": {
+      "path": "figure_edited.svg",
+      "bytes": 13971
+    },
+    "layout.json": {
+      "path": "layout.json",
+      "bytes": 14225
+    },
+    "panels.json": {
+      "path": "panels.json",
+      "bytes": 5735
+    },
+    "sources.json": {
+      "path": "sources.json",
+      "bytes": 4759
+    }
+  },
+  "counts": {
+    "points": 5,
+    "grounded_points": 5,
+    "data_bars": 10,
+    "empty_panels": 0,
+    "gates_pass": 16,
+    "gates_warn": 0,
+    "gates_fail": 0,
+    "edits_applied": 1
+  },
+  "verification": {
+    "verdict": "pass",
+    "gates": [
+      {
+        "gate": "G1_svg_parse",
+        "status": "pass"
+      },
+      {
+        "gate": "G2_text_editable",
+        "status": "pass"
+      },
+      {
+        "gate": "G3_provenance_attrs",
+        "status": "pass"
+      },
+      {
+        "gate": "G4_panel_completeness",
+        "status": "pass"
+      },
+      {
+        "gate": "G5_grounding",
+        "status": "pass"
+      },
+      {
+        "gate": "G6_reading_order",
+        "status": "pass"
+      },
+      {
+        "gate": "G7_data_encoding",
+        "status": "pass"
+      },
+      {
+        "gate": "G8_legend_consistency",
+        "status": "pass"
+      },
+      {
+        "gate": "G9_geometry",
+        "status": "pass"
+      },
+      {
+        "gate": "G10_export_pdf",
+        "status": "pass"
+      },
+      {
+        "gate": "G11_export_png",
+        "status": "pass"
+      },
+      {
+        "gate": "G12_source_preserving",
+        "status": "pass"
+      },
+      {
+        "gate": "G13_color_contrast",
+        "status": "pass"
+      },
+      {
+        "gate": "G14_units_scale",
+        "status": "pass"
+      },
+      {
+        "gate": "G15_determinism",
+        "status": "pass"
+      },
+      {
+        "gate": "G16_contract_fields",
+        "status": "pass"
+      }
+    ]
+  },
+  "sources": {
+    "panel_points": 5,
+    "data_bars": 10
+  },
+  "uncertainty": [
+    {
+      "kind": "panel_positional_fallback",
+      "detail": {
+        "kind": "panel_positional_fallback",
+        "role": "method",
+        "detail": "no cue phrase; assigned by document position"
+      },
+      "action": "recorded; review if required"
+    },
+    {
+      "kind": "data_bars",
+      "detail": {
+        "kind": "data_bars",
+        "count": 12,
+        "detail": "bars encoded from numeric cells / prose claims"
+      },
+      "action": "recorded; review if required"
+    }
+  ],
+  "unmapped_contract_fields": [],
+  "produced_by": "graphical-abstract-editor skill"
+}

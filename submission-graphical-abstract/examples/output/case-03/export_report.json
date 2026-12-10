@@ -1,0 +1,24 @@
+{
+  "schema": "diagram-export/v1",
+  "backend": "matplotlib",
+  "pdf": {
+    "path": "figure.pdf",
+    "bytes": 90002,
+    "sha256": "1446d953d8f4eb9ad588bbcad82dd4ca8420696cf3987054709bf35d81f58c65",
+    "vector": true,
+    "text_selectable": true,
+    "font_embedded": true,
+    "page_size_mm": [
+      260.0,
+      170.0
+    ]
+  },
+  "png": {
+    "path": "figure.png",
+    "bytes": 260950,
+    "sha256": "16289cf65bbf40f4964e757a2f42890109dc4c532683d269cfc87a56f8f3bb6d",
+    "dpi": 300,
+    "pixel_width": 3071
+  },
+  "notes": []
+}

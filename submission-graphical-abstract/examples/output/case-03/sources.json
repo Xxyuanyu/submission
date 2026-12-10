@@ -1,0 +1,100 @@
+{
+  "schema": "graphical-abstract-sources/v1",
+  "case_id": "case-03",
+  "elements": [
+    {
+      "kind": "panel_point",
+      "panel": "question",
+      "id": "P1",
+      "text": "本研究旨在探究负载型单原子催化剂在低温二氧化碳加氢中的构效关系",
+      "quote": "本研究旨在探究负载型单原子催化剂在低温二氧化碳加氢中的构效关系。",
+      "char_span": [
+        0,
+        31
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "method",
+      "id": "P2",
+      "text": "我们采用浸渍法制备了一系列以二氧化铈为载体的铜单原子催化剂，并通过原位红外光谱表征活性位点",
+      "quote": "我们采用浸渍法制备了一系列以二氧化铈为载体的铜单原子催化剂，并通过原位红外光谱表征活性位点。",
+      "char_span": [
+        32,
+        77
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "实验测得催化剂在180摄氏度下的二氧化碳转化率为42 percent，甲醇选择性达到78 percent",
+      "quote": "实验测得催化剂在180摄氏度下的二氧化碳转化率为42 percent，甲醇选择性达到78 percent。",
+      "char_span": [
+        78,
+        130
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "result",
+      "id": "P3",
+      "text": "结果表明，氧空位丰富的载体能够稳定铜单原子并促进甲酸盐中间体的生成",
+      "quote": "结果表明，氧空位丰富的载体能够稳定铜单原子并促进甲酸盐中间体的生成。",
+      "char_span": [
+        152,
+        185
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "panel_point",
+      "panel": "conclusion",
+      "id": "P4",
+      "text": "综上，我们得出结论：调控载体氧空位是提升单原子催化性能的有效途径，为设计高效低温加氢催化剂提供了新思路",
+      "quote": "综上，我们得出结论：调控载体氧空位是提升单原子催化性能的有效途径，为设计高效低温加氢催化剂提供了新思路。",
+      "char_span": [
+        186,
+        237
+      ],
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "度下的二氧化碳转化率",
+      "value": 42.0,
+      "unit": "percent",
+      "column": null,
+      "row": null,
+      "source_file": "source_text",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "甲醇选择性",
+      "value": 78.0,
+      "unit": "percent",
+      "column": null,
+      "row": null,
+      "source_file": "source_text",
+      "status": "grounded"
+    },
+    {
+      "kind": "data_bar",
+      "label": "对照样品的转化率",
+      "value": 19.0,
+      "unit": "percent",
+      "column": null,
+      "row": null,
+      "source_file": "source_text",
+      "status": "grounded"
+    }
+  ],
+  "counts": {
+    "panel_points": 5,
+    "data_bars": 3
+  }
+}
