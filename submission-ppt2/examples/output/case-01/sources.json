@@ -2,8 +2,7 @@
   "schema": "evidence-map/v1",
   "case_id": "ppt2-case-01",
   "source_files": [
-    "paper.md",
-    "template.pptx.b64.txt"
+    "paper.md"
   ],
   "missing": [],
   "pages": [

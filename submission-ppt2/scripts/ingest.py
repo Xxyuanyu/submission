@@ -30,17 +30,103 @@ def _pdf_text(p: Path):
                 return proc.stdout.decode("utf-8", "replace")
         except Exception:
             pass
-    for mod in ("pypdf", "PyPDF2", "fitz"):
+    # Alternate CLI names a sandboxed tool layer might install.
+    for name in ("pdftotext", "pdf-text-tool", "pdftext", "mutool"):
+        exe = shutil.which(name)
+        if not exe:
+            continue
+        args = ([exe, "draw", "-F", "txt", str(p)] if name == "mutool"
+                else [exe, "-layout", "-enc", "UTF-8", str(p), "-"])
         try:
-            m = __import__(mod)
+            proc = subprocess.run(args, capture_output=True, timeout=60)
+            if proc.returncode == 0 and proc.stdout.strip():
+                return proc.stdout.decode("utf-8", "replace")
+        except Exception:
+            pass
+    for mod in ("pypdf", "PyPDF2", "fitz", "pdfminer.high_level"):
+        try:
+            m = __import__(mod, fromlist=["*"])
             if mod == "fitz":
                 doc = m.open(str(p))
                 return "\n".join(page.get_text() for page in doc)
+            if mod.startswith("pdfminer"):
+                return m.extract_text(str(p))
             reader = m.PdfReader(str(p))
             return "\n".join(page.extract_text() or "" for page in reader.pages)
         except Exception:
             continue
-    return None
+    # Last resort: stdlib-only text-layer scrape (works for FlateDecode PDFs).
+    return _pdf_text_stdlib(p)
+
+
+def _pdf_text_stdlib(p: Path):
+    """Extract visible text from a PDF's content streams with only stdlib.
+
+    Decompresses FlateDecode streams and pulls the string operands of the Tj /
+    TJ / ' / " text operators. This is deliberately conservative: it returns
+    None rather than guessing when no text layer exists (scanned PDFs), so the
+    caller reports "no text layer" honestly instead of inventing content.
+    """
+    import re
+    import zlib
+    try:
+        raw = Path(p).read_bytes()
+    except Exception:
+        return None
+    if not raw.startswith(b"%PDF"):
+        return None
+    chunks = []
+    for m in re.finditer(rb"stream\r?\n", raw):
+        start = m.end()
+        end = raw.find(b"endstream", start)
+        if end < 0:
+            continue
+        body = raw[start:end]
+        data = body
+        if body[:2] == b"\x78\x9c" or body[:1] == b"\x78":
+            try:
+                data = zlib.decompress(body)
+            except Exception:
+                try:
+                    data = zlib.decompressobj().decompress(body)
+                except Exception:
+                    continue
+        if b"BT" not in data and b"Tj" not in data and b"TJ" not in data:
+            continue
+        chunks.append(data)
+    if not chunks:
+        return None
+    out = []
+    for data in chunks:
+        text = data.decode("latin-1", "replace")
+        for tm in re.finditer(r"\((?:\\.|[^\\()])*\)\s*Tj|\[(?:[^\[\]]|\\.)*\]\s*TJ", text):
+            seg = tm.group(0)
+            for sm in re.finditer(r"\(((?:\\.|[^\\()])*)\)", seg):
+                lit = sm.group(1)
+                lit = (lit.replace("\\(", "(").replace("\\)", ")")
+                          .replace("\\\\", "\\"))
+                lit = re.sub(r"\\([0-7]{1,3})",
+                             lambda m2: chr(int(m2.group(1), 8)), lit)
+                out.append(lit)
+            out.append(" ")
+        out.append("\n")
+    joined = "".join(out)
+    # Require a plausible amount of real characters before trusting it.
+    letters = sum(1 for ch in joined if ch.isalnum() or ch.isspace())
+    if letters < 40:
+        return None
+    return re.sub(r"[ \t]{2,}", " ", joined).strip()
+
+
+def _is_b64_presentation(p: Path) -> bool:
+    """True for <name>.pptx.b64.txt style blobs.
+
+    These carry a whole presentation as base64. They must never be read as
+    prose material, or the paper text gets drowned in base64 and every
+    downstream quote becomes garbage.
+    """
+    name = p.name.lower()
+    return any(name.endswith(e + ".b64.txt") for e in PPTX_EXT)
 
 
 def _resolve(base: Path, ref: str):
@@ -63,6 +149,8 @@ def _load_materials(base: Path, refs: list):
                             "detail": "declared material not found under the case directory"})
             continue
         ext = p.suffix.lower()
+        if _is_b64_presentation(p):
+            continue
         if ext in TEXT_EXT:
             text = read_text(p)
             mats.append({"ref": ref, "kind": "text", "path": p.name,
@@ -246,6 +334,8 @@ def normalise(input_dir: Path, work_dir: Path) -> dict:
                     or cand.name.lower().startswith("task")):
                 continue
             ext = cand.suffix.lower()
+            if _is_b64_presentation(cand):
+                continue
             if ext in TEXT_EXT:
                 txt = read_text(cand)
                 mats.append({"ref": cand.name, "kind": "text", "path": cand.name,

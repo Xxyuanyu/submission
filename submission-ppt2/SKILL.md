@@ -68,7 +68,8 @@ G01 包有效 · G02 部件齐备 · G03 母版+版式 · G04 文本可编辑 ·
 
 ## 6. 依赖与降级
 
-- **必需**：Python 3.8+ 标准库（zipfile / xml.etree / json / re / hashlib）。
+- **必需**：Python 3.8+ 标准库（zipfile / xml.etree / json / re / hashlib / zlib）。
+- **PDF 材料**：优先 `pdftotext`（含 `pdf-text-tool` / `mutool` 等别名）→ `pypdf`/`PyPDF2`/`fitz`/`pdfminer` → **纯标准库文本层抽取**（FlateDecode + Tj/TJ 操作符），三级兜底；扫描件无文本层时如实报 `missing`，不编造内容。
 - **可选增强**：`soffice`/`libreoffice` 直接排版 PDF；`matplotlib` 出矢量 PDF + 300dpi PNG；
   `Pillow` 按 deck 结构真实光栅化 PNG 预览；`python-pptx` 仅用于自检读回，不是运行依赖。
 - **字体**：主题声明 `latin` + `ea`（东亚）字体；中文 run 自动打 `lang="zh-CN"`，避免 PowerPoint 回退错字体。

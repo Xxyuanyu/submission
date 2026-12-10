@@ -79,6 +79,8 @@ examples/
 | `zipfile` UnboundLocalError | 函数内局部 import 遮蔽模块名 | 改用 `zipfile as _zf17` |
 | 副标题出现 "Lab Seminar · for lab seminar" | venue 与 audience 同义重复 | 去重后只显示一次 |
 | 标题页大标题被截断 | 固定截断 42 字符 | 改用按宽度换行，最多两行 |
+| 论文正文被 base64 淹没（source 21251 字符） | 模板的 `.pptx.b64.txt` 被当成正文材料读入 | `_is_b64_presentation()` 排除；source 降到 1682 字符 |
+| 无 pdftotext/pypdf/fitz 时 PDF 材料读不出 | 只依赖外部工具 | 增加纯标准库 PDF 文本层抽取（FlateDecode + Tj/TJ），实测 2149 字符 |
 
 ## 复用与扩展
 
