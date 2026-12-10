@@ -1,0 +1,272 @@
+{
+  "schema": "deck-structure/v2",
+  "case_id": "deckplan-case-02",
+  "language": "en",
+  "audience": "课题组组会（同组师生）",
+  "time_minutes": 12,
+  "goal": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+  "slide_count": 10,
+  "stage_slide_count": 8,
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+      "subtitle": "课题组组会 · 课题组组会（同组师生） · 12 min",
+      "claim": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+      "bullets": [],
+      "evidence": [],
+      "notes": "⏱ 30s | purpose: state in one sentence what this talk settles. Give the title and the goal; one sentence on what the audience gets. Do not read affiliations. Transition: move to the gap, then the question.",
+      "role": "title",
+      "beat": "open",
+      "seconds": 30,
+      "evidence_strength": "direct-qualitative"
+    },
+    {
+      "layout": "content",
+      "title": "The Question",
+      "claim": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions",
+      "bullets": [
+        "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions",
+        "Evidence: § Question"
+      ],
+      "evidence": [
+        "source_text[224:339]"
+      ],
+      "citation": [
+        "§ Question"
+      ],
+      "notes": "⏱ 65s | purpose: narrow the background to one falsifiable question. Compress the setup into one falsifiable question; pause after it so the question lands. Say 'suggests', not 'proves'; keep the verb at the evidence level. Transition: now show why this method can answer it.",
+      "role": "question",
+      "beat": "question",
+      "seconds": 65,
+      "evidence_strength": "indirect",
+      "claim_source": {
+        "char_start": 224,
+        "char_end": 339,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Approach",
+      "claim": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor",
+      "bullets": [
+        "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor",
+        "Evidence: § Methods"
+      ],
+      "evidence": [
+        "source_text[348:426]"
+      ],
+      "citation": [
+        "§ Methods"
+      ],
+      "notes": "⏱ 110s | purpose: let the audience restate the design and the key control. Say why this design answers the question, then the key control and the measured condition. Leave parameters for Q&A. Describe the observation; do not promote it to a mechanism. Transition: design settled, go straight to the main result.",
+      "role": "method",
+      "beat": "approach",
+      "seconds": 110,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 348,
+        "char_end": 426,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Key Result",
+      "claim": "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+      "bullets": [
+        "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+        "Evidence: results.csv!Methanol_selectivity_percent"
+      ],
+      "evidence": [
+        "results.csv!Methanol_selectivity_percent:r0"
+      ],
+      "citation": [
+        "results.csv!Methanol_selectivity_percent"
+      ],
+      "notes": "⏱ 130s | purpose: give the headline number with its condition. Direction and magnitude first, condition immediately after (system / time / control). Do not make the audience find the point in the plot. Say the number together with its condition, never alone. Transition: straight from the number to the condition it holds under.",
+      "role": "result",
+      "beat": "evidence",
+      "seconds": 130,
+      "evidence_strength": "direct-quantitative",
+      "claim_source": {
+        "char_start": null,
+        "char_end": null,
+        "kind": "data"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Key Result",
+      "claim": "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+      "bullets": [
+        "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+        "Evidence: results.csv!Methanol_selectivity_percent"
+      ],
+      "evidence": [
+        "results.csv!Methanol_selectivity_percent:r0"
+      ],
+      "citation": [
+        "results.csv!Methanol_selectivity_percent"
+      ],
+      "notes": "⏱ 130s | purpose: add a second independent line of evidence. Direction and magnitude first, condition immediately after (system / time / control). Do not make the audience find the point in the plot. Say the number together with its condition, never alone. Transition: straight from the number to the condition it holds under.",
+      "role": "result",
+      "beat": "evidence-2",
+      "seconds": 130,
+      "evidence_strength": "direct-quantitative",
+      "claim_source": {
+        "char_start": null,
+        "char_end": null,
+        "kind": "data"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Limits & Outlook",
+      "claim": "The long-term stability under fluctuating feed was not addressed",
+      "bullets": [
+        "The long-term stability under fluctuating feed was not addressed",
+        "Evidence: § Limitations"
+      ],
+      "evidence": [
+        "source_text[1039:1113]"
+      ],
+      "citation": [
+        "§ Limitations"
+      ],
+      "notes": "⏱ 50s | purpose: draw the boundary before the audience does. State the boundary and what was not measured, calmly. This defuses the sharpest question before it is asked. Describe the observation; do not promote it to a mechanism. Transition: inside that boundary, one sentence remains.",
+      "role": "limitation",
+      "beat": "boundary",
+      "seconds": 50,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 1039,
+        "char_end": 1113,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Conclusion",
+      "claim": "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation",
+      "bullets": [
+        "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation",
+        "Evidence: § Conclusion"
+      ],
+      "evidence": [
+        "source_text[870:966]"
+      ],
+      "citation": [
+        "§ Conclusion"
+      ],
+      "notes": "⏱ 70s | purpose: leave the one sentence to remember, no stronger than the evidence. One sentence to remember, verb strength matched to the evidence. Add no new numbers here. This is a synthesis; add no new numbers here. Transition: stop here and take questions.",
+      "role": "conclusion",
+      "beat": "takeaway",
+      "seconds": 70,
+      "evidence_strength": "inferred",
+      "claim_source": {
+        "char_start": 870,
+        "char_end": 966,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "closing",
+      "title": "Questions",
+      "claim": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+      "bullets": [
+        "Numbers → slide 4",
+        "Mechanism → slide 3",
+        "Scope → slide 6"
+      ],
+      "evidence": [],
+      "notes": "⏱ 30s | purpose: route questions to a page instead of re-telling the talk. Stop. Point to the page that answers the follow-up instead of re-telling the talk.",
+      "role": "closing",
+      "beat": "close",
+      "seconds": 30,
+      "evidence_strength": "inferred"
+    },
+    {
+      "layout": "content",
+      "title": "Backup | Result detail",
+      "claim": "open this if asked about controls, repeats or conditions",
+      "bullets": [
+        "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity",
+        "Conversion reached 48.2 percent while selectivity reached 83.5 percent for the 2 wt formulation",
+        "The catalyst remained stable over 50 hours on stream",
+        "Cu-CHA-1wt formulation = Cu-CHA-1wt",
+        "Evidence: § Results · results.csv!formulation"
+      ],
+      "evidence": [
+        "source_text[623:706]",
+        "source_text[707:803]",
+        "source_text[804:857]",
+        "results.csv!formulation:r0"
+      ],
+      "citation": [
+        "§ Results",
+        "§ Results",
+        "§ Results",
+        "results.csv!formulation"
+      ],
+      "notes": "open this if asked about controls, repeats or conditions",
+      "role": "backup",
+      "beat": "backup",
+      "seconds": 0,
+      "evidence_strength": "direct-qualitative",
+      "backup": true,
+      "backup_id": "BQ1"
+    },
+    {
+      "layout": "content",
+      "title": "Backup | Method & controls",
+      "claim": "open this for protocol detail; keep the same wording as the method page",
+      "bullets": [
+        "Catalytic tests were performed at 250 degrees Celsius and 20 bar",
+        "Products were quantified by gas chromatography",
+        "Selectivity and conversion were measured for four catalyst formulations",
+        "Evidence: § Methods"
+      ],
+      "evidence": [
+        "source_text[427:492]",
+        "source_text[493:540]",
+        "source_text[541:613]"
+      ],
+      "citation": [
+        "§ Methods",
+        "§ Methods",
+        "§ Methods"
+      ],
+      "notes": "open this for protocol detail; keep the same wording as the method page",
+      "role": "backup",
+      "beat": "backup",
+      "seconds": 0,
+      "evidence_strength": "direct-qualitative",
+      "backup": true,
+      "backup_id": "BQ2"
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 5,
+      "indirect": 1,
+      "direct-quantitative": 2,
+      "inferred": 2
+    }
+  },
+  "backup_count": 2
+}

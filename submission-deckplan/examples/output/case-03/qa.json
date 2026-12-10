@@ -1,0 +1,200 @@
+{
+  "schema": "qa-prep/v1",
+  "case_id": "deckplan-case-03",
+  "language": "zh",
+  "counts": {
+    "total": 6,
+    "answerable": 5,
+    "unanswerable": 1,
+    "categories": [
+      "control",
+      "data",
+      "limitation",
+      "mechanism",
+      "method",
+      "novelty"
+    ],
+    "with_page": 6,
+    "with_backup": 3
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "data",
+      "label": "数字与条件",
+      "short": "数字",
+      "question": "这个数字是在什么条件下得到的？重复了几次、对照是什么？",
+      "why_asked": "评委会先确认数字可比，再谈结论",
+      "answer_points": [
+        "器件的光电转换效率达到23.4%。",
+        "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。",
+        "然而，长期光照稳定性尚未验证。"
+      ],
+      "answered_on_slide": 5,
+      "backup_slide": null,
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 175,
+          "char_end": 192,
+          "quote": "器件的光电转换效率达到23.4%。"
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 110,
+          "char_end": 145,
+          "quote": "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。"
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 264,
+          "char_end": 279,
+          "quote": "然而，长期光照稳定性尚未验证。"
+        }
+      ],
+      "backup_key": "data",
+      "page_strength": "direct-quantitative",
+      "answer_verb": "shows"
+    },
+    {
+      "id": "Q2",
+      "category": "mechanism",
+      "label": "机制",
+      "short": "机制",
+      "question": "为什么这个方法能支撑这个结论？关键假设是什么？",
+      "why_asked": "方法页给了设计，但听众仍会追问假设",
+      "answer_points": [
+        "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。"
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ1",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 110,
+          "char_end": 145,
+          "quote": "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。"
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    },
+    {
+      "id": "Q3",
+      "category": "control",
+      "label": "对照与混杂",
+      "short": "对照",
+      "question": "对照是怎么设的？有没有混杂因素没排除？",
+      "why_asked": "对照是这类工作最常被攻击的点",
+      "answer_points": [
+        "设置未钝化的对照器件，并进行弯折1000次循环测试。"
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ1",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 145,
+          "char_end": 171,
+          "quote": "设置未钝化的对照器件，并进行弯折1000次循环测试。"
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    },
+    {
+      "id": "Q4",
+      "category": "limitation",
+      "label": "外推与局限",
+      "short": "外推",
+      "question": "这个结论能外推到别的体系或条件吗？",
+      "why_asked": "答辩与评审都会问边界",
+      "answer_points": [
+        "然而，长期光照稳定性尚未验证。"
+      ],
+      "answered_on_slide": 7,
+      "backup_slide": null,
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 264,
+          "char_end": 279,
+          "quote": "然而，长期光照稳定性尚未验证。"
+        }
+      ],
+      "backup_key": "limit",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows"
+    },
+    {
+      "id": "Q5",
+      "category": "novelty",
+      "label": "与已有工作差别",
+      "short": "创新点",
+      "question": "和你之前或已有的方法比，差别在哪里？",
+      "why_asked": "评委要判断增量，而不是工作量",
+      "answer_points": [
+        "界面钝化显著提升了柔性器件的弯折稳定性。"
+      ],
+      "answered_on_slide": 8,
+      "backup_slide": null,
+      "answerable": false,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 224,
+          "char_end": 244,
+          "quote": "界面钝化显著提升了柔性器件的弯折稳定性。"
+        }
+      ],
+      "fallback": "材料未报告与具体基线的直接对照。如实说“我们没有测/没有报告这一项”，并说明需要什么数据才能回答；不要临场给一个数字。",
+      "backup_key": "data",
+      "page_strength": "inferred",
+      "answer_verb": "suggests"
+    },
+    {
+      "id": "Q6",
+      "category": "method",
+      "label": "方法细节",
+      "short": "细节",
+      "question": "具体参数、样品量或流程细节是什么？",
+      "why_asked": "这些细节台上不讲，但一定会被问",
+      "answer_points": [
+        "设置未钝化的对照器件，并进行弯折1000次循环测试。"
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ1",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 145,
+          "char_end": 171,
+          "quote": "设置未钝化的对照器件，并进行弯折1000次循环测试。"
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    }
+  ],
+  "unhandled_challenges": [],
+  "policy": "答问只用本页已讲的数字与材料里能定位的句子；材料没有的，说“未测量”，不补数字。"
+}

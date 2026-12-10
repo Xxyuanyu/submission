@@ -1,0 +1,16 @@
+{
+  "case_id": "deckplan-case-03",
+  "task": "项目评审：15 分钟，评审专家要判断结论的证据强度与可复现性，不接受叙事替代证据。没有模板，请自带母版与版式，用中文成稿。",
+  "audience": "项目评审专家",
+  "venue": "项目评审会",
+  "time_minutes": 15,
+  "max_slides": 12,
+  "language": "zh",
+  "title": "柔性钙钛矿太阳能电池的界面工程",
+  "material": ["paper_zh.md"],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "narrative_plan", "qa_prep", "script", "preview", "export_report",
+    "change_log", "result"
+  ]
+}

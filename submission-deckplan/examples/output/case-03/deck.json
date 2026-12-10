@@ -1,0 +1,260 @@
+{
+  "schema": "deck-structure/v2",
+  "case_id": "deckplan-case-03",
+  "language": "zh",
+  "audience": "项目评审专家",
+  "time_minutes": 15,
+  "goal": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+  "slide_count": 10,
+  "stage_slide_count": 9,
+  "slides": [
+    {
+      "layout": "title",
+      "title": "柔性钙钛矿太阳能电池的界面工程",
+      "subtitle": "项目评审会 · 项目评审专家 · 15 分钟",
+      "claim": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+      "bullets": [],
+      "evidence": [],
+      "notes": "⏱ 35 秒｜本页目的：一句话说清这次要讲什么、听完应该记住什么。 先报题目与目标，一句说清听完能得到什么；不要念作者单位。 过渡：先给缺口，再给问题。",
+      "role": "title",
+      "beat": "open",
+      "seconds": 35,
+      "evidence_strength": "direct-qualitative"
+    },
+    {
+      "layout": "content",
+      "title": "背景与缺口",
+      "claim": "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战",
+      "bullets": [
+        "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战",
+        "证据：paper_zh.md"
+      ],
+      "evidence": [
+        "source_text[19:59]"
+      ],
+      "citation": [
+        "paper_zh.md"
+      ],
+      "notes": "⏱ 65 秒｜本页目的：把听众的已知边界推到本研究起点。 先给一句听众已知的事实，再指出它解释不了的地方；这一页只做铺垫，别抢结果的戏。 说的是观察到的现象，不说成机制。 过渡：由此落到一个可检验的问题上。",
+      "role": "background",
+      "beat": "gap",
+      "seconds": 65,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 19,
+        "char_end": 59,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "研究问题",
+      "claim": "我们旨在解决如何在反复弯折条件下保持器件效率的问题",
+      "bullets": [
+        "我们旨在解决如何在反复弯折条件下保持器件效率的问题",
+        "证据：§ 研究问题"
+      ],
+      "evidence": [
+        "source_text[65:91]"
+      ],
+      "citation": [
+        "§ 研究问题"
+      ],
+      "notes": "⏱ 70 秒｜本页目的：把背景收窄成一个可否证的问题。 把铺垫收成一句可否证的问题，说完停两秒，让听众反应过来问题是什么。 说的是观察到的现象，不说成机制。 过渡：下面说明为什么这个方法能回答它。",
+      "role": "question",
+      "beat": "question",
+      "seconds": 70,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 65,
+        "char_end": 91,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "方法",
+      "claim": "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件",
+      "bullets": [
+        "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件",
+        "证据：§ 方法"
+      ],
+      "evidence": [
+        "source_text[110:145]"
+      ],
+      "citation": [
+        "§ 方法"
+      ],
+      "notes": "⏱ 125 秒｜本页目的：让听众能复述设计与关键对照。 先讲为什么这样设计，再讲关键对照与测量条件；参数留给答问，不在台上报流水账。 说的是观察到的现象，不说成机制。 过渡：设计讲完，直接给主结果。",
+      "role": "method",
+      "beat": "approach",
+      "seconds": 125,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 110,
+        "char_end": 145,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "核心结果",
+      "claim": "弯折1000次后仍保持92%的初始效率，显著优于对照组",
+      "bullets": [
+        "弯折1000次后仍保持92%的初始效率，显著优于对照组",
+        "证据：§ 结果"
+      ],
+      "evidence": [
+        "source_text[192:220]"
+      ],
+      "citation": [
+        "§ 结果"
+      ],
+      "notes": "⏱ 150 秒｜本页目的：给出带条件与量级的核心数字。 先报方向与量级，再立刻补条件（体系/时间/对照）；不要先讲图，再让听众自己找结论。 数字要连同条件一起说，不单独抛结论。 过渡：数字之后立刻说清它成立的条件。",
+      "role": "result",
+      "beat": "evidence",
+      "seconds": 150,
+      "evidence_strength": "direct-quantitative",
+      "claim_source": {
+        "char_start": 192,
+        "char_end": 220,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "核心结果",
+      "claim": "器件的光电转换效率达到23.4%",
+      "bullets": [
+        "器件的光电转换效率达到23.4%",
+        "证据：§ 结果"
+      ],
+      "evidence": [
+        "source_text[175:192]"
+      ],
+      "citation": [
+        "§ 结果"
+      ],
+      "notes": "⏱ 150 秒｜本页目的：补一条独立证据/细节，支撑同一主张而不重复上一页。 先报方向与量级，再立刻补条件（体系/时间/对照）；不要先讲图，再让听众自己找结论。 数字要连同条件一起说，不单独抛结论。 过渡：接着看它成立的条件。",
+      "role": "result",
+      "beat": "extend-result",
+      "seconds": 150,
+      "evidence_strength": "direct-quantitative",
+      "claim_source": {
+        "char_start": 175,
+        "char_end": 192,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "局限与展望",
+      "claim": "长期光照稳定性尚未验证",
+      "bullets": [
+        "长期光照稳定性尚未验证",
+        "证据：§ 局限"
+      ],
+      "evidence": [
+        "source_text[264:279]"
+      ],
+      "citation": [
+        "§ 局限"
+      ],
+      "notes": "⏱ 60 秒｜本页目的：主动划边界，把可能的追问前置。 主动说出边界与未测量项，语气平稳；这会把最锋利的追问提前卸掉。 说的是观察到的现象，不说成机制。 过渡：边界之内，留下这一句结论。",
+      "role": "limitation",
+      "beat": "boundary",
+      "seconds": 60,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 264,
+        "char_end": 279,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "结论",
+      "claim": "界面钝化显著提升了柔性器件的弯折稳定性",
+      "bullets": [
+        "界面钝化显著提升了柔性器件的弯折稳定性",
+        "证据：§ 结论"
+      ],
+      "evidence": [
+        "source_text[224:244]"
+      ],
+      "citation": [
+        "§ 结论"
+      ],
+      "notes": "⏱ 80 秒｜本页目的：留下唯一一句要记住的话，强度不超出证据。 只留一句要记住的话，动词强度跟证据走；不要在这里加新数字。 这是综合判断，不要在这里加新的数字。 过渡：停在这里，进入提问。",
+      "role": "conclusion",
+      "beat": "takeaway",
+      "seconds": 80,
+      "evidence_strength": "inferred",
+      "claim_source": {
+        "char_start": 224,
+        "char_end": 244,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "closing",
+      "title": "提问与追问",
+      "claim": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+      "bullets": [
+        "问 数字 → 第 5 页",
+        "问 机制 → 第 4 页",
+        "问 对照 → 第 4 页"
+      ],
+      "evidence": [],
+      "notes": "⏱ 30 秒｜本页目的：把追问引到具体页，而不是重新讲一遍。 停在这里，指向能回答追问的页，不重复陈述。",
+      "role": "closing",
+      "beat": "close",
+      "seconds": 30,
+      "evidence_strength": "inferred"
+    },
+    {
+      "layout": "content",
+      "title": "备用｜方法与对照",
+      "claim": "被追问实验细节时翻到这里，口径与第 3 页一致",
+      "bullets": [
+        "设置未钝化的对照器件，并进行弯折1000次循环测试",
+        "证据：§ 方法"
+      ],
+      "evidence": [
+        "source_text[145:171]"
+      ],
+      "citation": [
+        "§ 方法"
+      ],
+      "notes": "被追问实验细节时翻到这里，口径与第 3 页一致",
+      "role": "backup",
+      "beat": "backup",
+      "seconds": 0,
+      "evidence_strength": "direct-qualitative",
+      "backup": true,
+      "backup_id": "BQ1"
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "background",
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 6,
+      "direct-quantitative": 2,
+      "inferred": 2
+    }
+  },
+  "backup_count": 1
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "evidence-map/v2",
+  "case_id": "deckplan-case-02",
+  "source_files": [
+    "paper.md",
+    "results.csv"
+  ],
+  "missing": [],
+  "pages": [
+    {
+      "page": 1,
+      "title": "Catalytic CO2 Conversion over Cu-Zeolite",
+      "role": "title",
+      "claim": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+      "claim_strength": "direct-qualitative",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 30,
+      "on_slide_evidence": [],
+      "source_links": [],
+      "notes": "⏱ 30s | purpose: state in one sentence what this talk settles. Give the title and the goal; one sentence on what the audience gets. Do not read affiliations. Transition: move to the gap, then the question."
+    },
+    {
+      "page": 2,
+      "title": "The Question",
+      "role": "question",
+      "claim": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions",
+      "claim_strength": "indirect",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 65,
+      "on_slide_evidence": [
+        "source_text[224:339]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 224,
+          "char_end": 339,
+          "quote": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions."
+        }
+      ],
+      "notes": "⏱ 65s | purpose: narrow the background to one falsifiable question. Compress the setup into one falsifiable question; pause after it so the question lands. Say 'suggests', not 'proves'; keep the verb at the evidence level. Transition: now show why this method can answer it."
+    },
+    {
+      "page": 3,
+      "title": "Approach",
+      "role": "method",
+      "claim": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor",
+      "claim_strength": "direct-qualitative",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 110,
+      "on_slide_evidence": [
+        "source_text[348:426]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 348,
+          "char_end": 426,
+          "quote": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+        }
+      ],
+      "notes": "⏱ 110s | purpose: let the audience restate the design and the key control. Say why this design answers the question, then the key control and the measured condition. Leave parameters for Q&A. Describe the observation; do not promote it to a mechanism. Transition: design settled, go straight to the main result."
+    },
+    {
+      "page": 4,
+      "title": "Key Result",
+      "role": "result",
+      "claim": "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+      "claim_strength": "direct-quantitative",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 130,
+      "on_slide_evidence": [
+        "results.csv!Methanol_selectivity_percent:r0"
+      ],
+      "source_links": [
+        {
+          "type": "data_cell",
+          "source_file": "results.csv",
+          "column": "Methanol_selectivity_percent",
+          "row": 0,
+          "value": "68.0",
+          "unit": "%"
+        }
+      ],
+      "notes": "⏱ 130s | purpose: give the headline number with its condition. Direction and magnitude first, condition immediately after (system / time / control). Do not make the audience find the point in the plot. Say the number together with its condition, never alone. Transition: straight from the number to the condition it holds under."
+    },
+    {
+      "page": 5,
+      "title": "Key Result",
+      "role": "result",
+      "claim": "Cu-CHA-1wt Methanol selectivity % = 68.0 %",
+      "claim_strength": "direct-quantitative",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 130,
+      "on_slide_evidence": [
+        "results.csv!Methanol_selectivity_percent:r0"
+      ],
+      "source_links": [
+        {
+          "type": "data_cell",
+          "source_file": "results.csv",
+          "column": "Methanol_selectivity_percent",
+          "row": 0,
+          "value": "68.0",
+          "unit": "%"
+        }
+      ],
+      "notes": "⏱ 130s | purpose: add a second independent line of evidence. Direction and magnitude first, condition immediately after (system / time / control). Do not make the audience find the point in the plot. Say the number together with its condition, never alone. Transition: straight from the number to the condition it holds under."
+    },
+    {
+      "page": 6,
+      "title": "Limits & Outlook",
+      "role": "limitation",
+      "claim": "The long-term stability under fluctuating feed was not addressed",
+      "claim_strength": "direct-qualitative",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 50,
+      "on_slide_evidence": [
+        "source_text[1039:1113]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1039,
+          "char_end": 1113,
+          "quote": "However, the long-term stability under fluctuating feed was not addressed."
+        }
+      ],
+      "notes": "⏱ 50s | purpose: draw the boundary before the audience does. State the boundary and what was not measured, calmly. This defuses the sharpest question before it is asked. Describe the observation; do not promote it to a mechanism. Transition: inside that boundary, one sentence remains."
+    },
+    {
+      "page": 7,
+      "title": "Conclusion",
+      "role": "conclusion",
+      "claim": "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation",
+      "claim_strength": "inferred",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 70,
+      "on_slide_evidence": [
+        "source_text[870:966]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 870,
+          "char_end": 966,
+          "quote": "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation."
+        }
+      ],
+      "notes": "⏱ 70s | purpose: leave the one sentence to remember, no stronger than the evidence. One sentence to remember, verb strength matched to the evidence. Add no new numbers here. This is a synthesis; add no new numbers here. Transition: stop here and take questions."
+    },
+    {
+      "page": 8,
+      "title": "Questions",
+      "role": "closing",
+      "claim": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+      "claim_strength": "inferred",
+      "on_stage": true,
+      "backup_id": null,
+      "seconds": 30,
+      "on_slide_evidence": [],
+      "source_links": [],
+      "notes": "⏱ 30s | purpose: route questions to a page instead of re-telling the talk. Stop. Point to the page that answers the follow-up instead of re-telling the talk."
+    },
+    {
+      "page": 9,
+      "title": "Backup | Result detail",
+      "role": "backup",
+      "claim": "open this if asked about controls, repeats or conditions",
+      "claim_strength": "direct-qualitative",
+      "on_stage": false,
+      "backup_id": "BQ1",
+      "seconds": 0,
+      "on_slide_evidence": [
+        "source_text[623:706]",
+        "source_text[707:803]",
+        "source_text[804:857]",
+        "results.csv!formulation:r0"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 623,
+          "char_end": 706,
+          "quote": "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 707,
+          "char_end": 803,
+          "quote": "Conversion reached 48.2 percent while selectivity reached 83.5 percent for the 2 wt formulation."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 804,
+          "char_end": 857,
+          "quote": "The catalyst remained stable over 50 hours on stream."
+        },
+        {
+          "type": "data_cell",
+          "source_file": "results.csv",
+          "column": "formulation",
+          "row": 0,
+          "value": "Cu-CHA-1wt",
+          "unit": ""
+        }
+      ],
+      "notes": "open this if asked about controls, repeats or conditions"
+    },
+    {
+      "page": 10,
+      "title": "Backup | Method & controls",
+      "role": "backup",
+      "claim": "open this for protocol detail; keep the same wording as the method page",
+      "claim_strength": "direct-qualitative",
+      "on_stage": false,
+      "backup_id": "BQ2",
+      "seconds": 0,
+      "on_slide_evidence": [
+        "source_text[427:492]",
+        "source_text[493:540]",
+        "source_text[541:613]"
+      ],
+      "source_links": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 427,
+          "char_end": 492,
+          "quote": "Catalytic tests were performed at 250 degrees Celsius and 20 bar."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 493,
+          "char_end": 540,
+          "quote": "Products were quantified by gas chromatography."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 541,
+          "char_end": 613,
+          "quote": "Selectivity and conversion were measured for four catalyst formulations."
+        }
+      ],
+      "notes": "open this for protocol detail; keep the same wording as the method page"
+    }
+  ],
+  "qa_links": [
+    {
+      "question": "Under what condition was that number obtained, what were the repeats and controls?",
+      "page": 4,
+      "backup": "BQ1",
+      "answerable": true
+    },
+    {
+      "question": "Why does this method support the conclusion, and what is the key assumption?",
+      "page": 3,
+      "backup": "BQ2",
+      "answerable": true
+    },
+    {
+      "question": "Does this hold outside the tested system or condition?",
+      "page": 6,
+      "backup": null,
+      "answerable": true
+    },
+    {
+      "question": "What were the exact parameters, sample sizes and protocol steps?",
+      "page": 3,
+      "backup": "BQ2",
+      "answerable": true
+    }
+  ],
+  "claim_without_source": [
+    1,
+    8
+  ]
+}

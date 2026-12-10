@@ -1,0 +1,273 @@
+{
+  "schema": "deck-structure/v2",
+  "case_id": "deckplan-case-01",
+  "language": "en",
+  "audience": "答辩委员会（评委专家）",
+  "time_minutes": 8,
+  "goal": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+  "slide_count": 10,
+  "stage_slide_count": 8,
+  "slides": [
+    {
+      "layout": "title",
+      "title": "pH-Responsive Nanoparticles for Targeted Drug Delivery",
+      "subtitle": "学位答辩 · 答辩委员会（评委专家） · 8 min",
+      "claim": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+      "bullets": [],
+      "evidence": [],
+      "notes": "⏱ 20s | purpose: state in one sentence what this talk settles. Give the title and the goal; one sentence on what the audience gets. Do not read affiliations. Transition: move to the gap, then the question.",
+      "role": "title",
+      "beat": "open",
+      "seconds": 20,
+      "evidence_strength": "direct-qualitative"
+    },
+    {
+      "layout": "content",
+      "title": "Background & Gap",
+      "claim": "Conventional chemotherapy distributes systemically and causes severe off-target toxicity",
+      "bullets": [
+        "Conventional chemotherapy distributes systemically and causes severe off-target toxicity",
+        "Evidence: paper.md"
+      ],
+      "evidence": [
+        "source_text[67:232]"
+      ],
+      "citation": [
+        "paper.md"
+      ],
+      "notes": "⏱ 45s | purpose: move the audience's known boundary up to the study's start. Start from one fact the audience already accepts, then name what it cannot explain. This page only sets up the gap. Describe the observation; do not promote it to a mechanism. Transition: land on one testable question.",
+      "role": "background",
+      "beat": "gap",
+      "seconds": 45,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 67,
+        "char_end": 232,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "The Question",
+      "claim": "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour…",
+      "bullets": [
+        "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour…",
+        "Evidence: § Question"
+      ],
+      "evidence": [
+        "source_text[252:402]"
+      ],
+      "citation": [
+        "§ Question"
+      ],
+      "notes": "⏱ 50s | purpose: narrow the background to one falsifiable question. Compress the setup into one falsifiable question; pause after it so the question lands. Say 'suggests', not 'proves'; keep the verb at the evidence level. Transition: now show why this method can answer it.",
+      "role": "question",
+      "beat": "question",
+      "seconds": 50,
+      "evidence_strength": "indirect",
+      "claim_source": {
+        "char_start": 252,
+        "char_end": 402,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Approach",
+      "claim": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond",
+      "bullets": [
+        "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond",
+        "Evidence: § Methods"
+      ],
+      "evidence": [
+        "source_text[411:522]"
+      ],
+      "citation": [
+        "§ Methods"
+      ],
+      "notes": "⏱ 80s | purpose: let the audience restate the design and the key control. Say why this design answers the question, then the key control and the measured condition. Leave parameters for Q&A. Describe the observation; do not promote it to a mechanism. Transition: design settled, go straight to the main result.",
+      "role": "method",
+      "beat": "approach",
+      "seconds": 80,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 411,
+        "char_end": 522,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Key Result",
+      "claim": "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4",
+      "bullets": [
+        "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4",
+        "Evidence: § Results"
+      ],
+      "evidence": [
+        "source_text[898:1031]"
+      ],
+      "citation": [
+        "§ Results"
+      ],
+      "notes": "⏱ 100s | purpose: give the headline number with its condition. Direction and magnitude first, condition immediately after (system / time / control). Do not make the audience find the point in the plot. Say the number together with its condition, never alone. Transition: straight from the number to the condition it holds under.",
+      "role": "result",
+      "beat": "evidence",
+      "seconds": 100,
+      "evidence_strength": "direct-quantitative",
+      "claim_source": {
+        "char_start": 898,
+        "char_end": 1031,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Limits & Outlook",
+      "claim": "The murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed",
+      "bullets": [
+        "The murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed",
+        "Evidence: § Limitations"
+      ],
+      "evidence": [
+        "source_text[1504:1624]"
+      ],
+      "citation": [
+        "§ Limitations"
+      ],
+      "notes": "⏱ 40s | purpose: draw the boundary before the audience does. State the boundary and what was not measured, calmly. This defuses the sharpest question before it is asked. Describe the observation; do not promote it to a mechanism. Transition: inside that boundary, one sentence remains.",
+      "role": "limitation",
+      "beat": "boundary",
+      "seconds": 40,
+      "evidence_strength": "direct-qualitative",
+      "claim_source": {
+        "char_start": 1504,
+        "char_end": 1624,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "content",
+      "title": "Conclusion",
+      "claim": "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window…",
+      "bullets": [
+        "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window…",
+        "Evidence: § Conclusion"
+      ],
+      "evidence": [
+        "source_text[1244:1408]"
+      ],
+      "citation": [
+        "§ Conclusion"
+      ],
+      "notes": "⏱ 50s | purpose: leave the one sentence to remember, no stronger than the evidence. One sentence to remember, verb strength matched to the evidence. Add no new numbers here. This is a synthesis; add no new numbers here. Transition: stop here and take questions.",
+      "role": "conclusion",
+      "beat": "takeaway",
+      "seconds": 50,
+      "evidence_strength": "inferred",
+      "claim_source": {
+        "char_start": 1244,
+        "char_end": 1408,
+        "kind": "prose"
+      }
+    },
+    {
+      "layout": "closing",
+      "title": "Questions",
+      "claim": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+      "bullets": [
+        "Numbers → slide 5",
+        "Mechanism → slide 4",
+        "Controls → slide 4"
+      ],
+      "evidence": [],
+      "notes": "⏱ 20s | purpose: route questions to a page instead of re-telling the talk. Stop. Point to the page that answers the follow-up instead of re-telling the talk.",
+      "role": "closing",
+      "beat": "close",
+      "seconds": 20,
+      "evidence_strength": "inferred"
+    },
+    {
+      "layout": "content",
+      "title": "Backup | Result detail",
+      "claim": "open this if asked about controls, repeats or conditions",
+      "bullets": [
+        "The nanoparticles had an average diameter of 120 nm with a polydispersity index of 0.18",
+        "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin",
+        "Tumour inhibition was significant (p<0.01)",
+        "Body weight loss was significantly lower than the free-drug group",
+        "Evidence: § Results"
+      ],
+      "evidence": [
+        "source_text[809:897]",
+        "source_text[1032:1120]",
+        "source_text[1121:1164]",
+        "source_text[1165:1231]"
+      ],
+      "citation": [
+        "§ Results",
+        "§ Results",
+        "§ Results",
+        "§ Results"
+      ],
+      "notes": "open this if asked about controls, repeats or conditions",
+      "role": "backup",
+      "beat": "backup",
+      "seconds": 0,
+      "evidence_strength": "direct-qualitative",
+      "backup": true,
+      "backup_id": "BQ1"
+    },
+    {
+      "layout": "content",
+      "title": "Backup | Method & controls",
+      "claim": "open this for protocol detail; keep the same wording as the method page",
+      "bullets": [
+        "The particles were characterised by dynamic light scattering and transmission electron microscopy",
+        "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours",
+        "We evaluated antitumour efficacy in a murine xenograft model with a randomised",
+        "Evidence: § Methods"
+      ],
+      "evidence": [
+        "source_text[523:621]",
+        "source_text[622:683]",
+        "source_text[684:799]"
+      ],
+      "citation": [
+        "§ Methods",
+        "§ Methods",
+        "§ Methods"
+      ],
+      "notes": "open this for protocol detail; keep the same wording as the method page",
+      "role": "backup",
+      "beat": "backup",
+      "seconds": 0,
+      "evidence_strength": "direct-qualitative",
+      "backup": true,
+      "backup_id": "BQ2"
+    }
+  ],
+  "coverage": {
+    "roles_present": [
+      "background",
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 6,
+      "indirect": 1,
+      "direct-quantitative": 1,
+      "inferred": 2
+    }
+  },
+  "backup_count": 2
+}

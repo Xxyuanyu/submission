@@ -1,0 +1,301 @@
+{
+  "schema": "benchmark-suite/v1",
+  "kind": "structural A/B on identical source material (not an official score)",
+  "how_to_reproduce": "python scripts/bench.py --work <work-dir> --out <out-dir>",
+  "cases": [
+    {
+      "schema": "benchmark/v1",
+      "case_id": "deckplan-case-01",
+      "kind": "structural A/B on identical source material (not an official score)",
+      "baseline": {
+        "name": "naive: one claim per page, notes = slide text, no citation, no time budget, no Q&A",
+        "metrics": {
+          "pages": 15,
+          "content_pages": 15,
+          "pages_over_cap": 6,
+          "avg_bullets_per_page": 1.0,
+          "pages_with_citation": 0,
+          "citation_rate": 0.0,
+          "notes_repeating_slide": 15,
+          "notes_repeat_rate": 1.0,
+          "time_fit_seconds": 0,
+          "time_target_seconds": 408,
+          "time_fit_ratio": 0.0,
+          "seconds_per_page_max": 0,
+          "qa_questions": 0,
+          "qa_with_page": 0,
+          "qa_unanswerable_marked": 0,
+          "cuts_recorded": 0,
+          "goal_checks_met": 0,
+          "goal_checks_total": 0
+        },
+        "pages_sample": [
+          {
+            "role": "background",
+            "claim": "Conventional chemotherapy distributes systemically and causes severe off-target toxicity, so achieving selective accumulation at the tumour site remains a challenge.",
+            "bullets": [
+              "Conventional chemotherapy distributes systemically and causes severe off-target toxicity, so achieving selective accumulation at the tumour site remains a challenge."
+            ],
+            "notes": "Conventional chemotherapy distributes systemically and causes severe off-target toxicity, so achieving selective accumulation at the tumour site remains a challenge.",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "question",
+            "claim": "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour microenvironment while sparing healthy tissue.",
+            "bullets": [
+              "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour microenvironment while sparing healthy tissue."
+            ],
+            "notes": "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour microenvironment while sparing healthy tissue.",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "method",
+            "claim": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond.",
+            "bullets": [
+              "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond."
+            ],
+            "notes": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond.",
+            "citation": [],
+            "seconds": null
+          }
+        ]
+      },
+      "skill": {
+        "name": "plan -> deck -> qa -> gates",
+        "metrics": {
+          "pages": 8,
+          "content_pages": 6,
+          "pages_over_cap": 0,
+          "avg_bullets_per_page": 2.0,
+          "pages_with_citation": 6,
+          "citation_rate": 1.0,
+          "notes_repeating_slide": 0,
+          "notes_repeat_rate": 0.0,
+          "time_fit_seconds": 405,
+          "time_target_seconds": 408,
+          "time_fit_ratio": 0.99,
+          "seconds_per_page_max": 100,
+          "qa_questions": 6,
+          "qa_with_page": 6,
+          "qa_unanswerable_marked": 1,
+          "cuts_recorded": 8,
+          "goal_checks_met": 6,
+          "goal_checks_total": 6,
+          "pages_total_with_backup": 10
+        }
+      },
+      "delta": {
+        "pages": -7,
+        "pages_over_cap": -6,
+        "avg_bullets_per_page": 1.0,
+        "citation_rate": 1.0,
+        "notes_repeat_rate": -1.0,
+        "time_fit_ratio": 0.99,
+        "seconds_per_page_max": 100,
+        "qa_questions": 6,
+        "qa_with_page": 6,
+        "cuts_recorded": 8,
+        "goal_checks_met": 6
+      },
+      "how_to_reproduce": "python scripts/bench.py --work <work-dir> --out <out-dir>"
+    },
+    {
+      "schema": "benchmark/v1",
+      "case_id": "deckplan-case-02",
+      "kind": "structural A/B on identical source material (not an official score)",
+      "baseline": {
+        "name": "naive: one claim per page, notes = slide text, no citation, no time budget, no Q&A",
+        "metrics": {
+          "pages": 27,
+          "content_pages": 27,
+          "pages_over_cap": 17,
+          "avg_bullets_per_page": 1.0,
+          "pages_with_citation": 0,
+          "citation_rate": 0.0,
+          "notes_repeating_slide": 27,
+          "notes_repeat_rate": 1.0,
+          "time_fit_seconds": 0,
+          "time_target_seconds": 612,
+          "time_fit_ratio": 0.0,
+          "seconds_per_page_max": 0,
+          "qa_questions": 0,
+          "qa_with_page": 0,
+          "qa_unanswerable_marked": 0,
+          "cuts_recorded": 0,
+          "goal_checks_met": 0,
+          "goal_checks_total": 0
+        },
+        "pages_sample": [
+          {
+            "role": "question",
+            "claim": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions.",
+            "bullets": [
+              "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions."
+            ],
+            "notes": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions.",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "method",
+            "claim": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor.",
+            "bullets": [
+              "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+            ],
+            "notes": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor.",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "method",
+            "claim": "Catalytic tests were performed at 250 degrees Celsius and 20 bar.",
+            "bullets": [
+              "Catalytic tests were performed at 250 degrees Celsius and 20 bar."
+            ],
+            "notes": "Catalytic tests were performed at 250 degrees Celsius and 20 bar.",
+            "citation": [],
+            "seconds": null
+          }
+        ]
+      },
+      "skill": {
+        "name": "plan -> deck -> qa -> gates",
+        "metrics": {
+          "pages": 8,
+          "content_pages": 6,
+          "pages_over_cap": 0,
+          "avg_bullets_per_page": 2.0,
+          "pages_with_citation": 6,
+          "citation_rate": 1.0,
+          "notes_repeating_slide": 0,
+          "notes_repeat_rate": 0.0,
+          "time_fit_seconds": 615,
+          "time_target_seconds": 612,
+          "time_fit_ratio": 1.0,
+          "seconds_per_page_max": 130,
+          "qa_questions": 4,
+          "qa_with_page": 4,
+          "qa_unanswerable_marked": 0,
+          "cuts_recorded": 8,
+          "goal_checks_met": 6,
+          "goal_checks_total": 6,
+          "pages_total_with_backup": 10
+        }
+      },
+      "delta": {
+        "pages": -19,
+        "pages_over_cap": -17,
+        "avg_bullets_per_page": 1.0,
+        "citation_rate": 1.0,
+        "notes_repeat_rate": -1.0,
+        "time_fit_ratio": 1.0,
+        "seconds_per_page_max": 130,
+        "qa_questions": 4,
+        "qa_with_page": 4,
+        "cuts_recorded": 8,
+        "goal_checks_met": 6
+      },
+      "how_to_reproduce": "python scripts/bench.py --work <work-dir> --out <out-dir>"
+    },
+    {
+      "schema": "benchmark/v1",
+      "case_id": "deckplan-case-03",
+      "kind": "structural A/B on identical source material (not an official score)",
+      "baseline": {
+        "name": "naive: one claim per page, notes = slide text, no citation, no time budget, no Q&A",
+        "metrics": {
+          "pages": 10,
+          "content_pages": 10,
+          "pages_over_cap": 0,
+          "avg_bullets_per_page": 1.0,
+          "pages_with_citation": 0,
+          "citation_rate": 0.0,
+          "notes_repeating_slide": 10,
+          "notes_repeat_rate": 1.0,
+          "time_fit_seconds": 0,
+          "time_target_seconds": 768,
+          "time_fit_ratio": 0.0,
+          "seconds_per_page_max": 0,
+          "qa_questions": 0,
+          "qa_with_page": 0,
+          "qa_unanswerable_marked": 0,
+          "cuts_recorded": 0,
+          "goal_checks_met": 0,
+          "goal_checks_total": 0
+        },
+        "pages_sample": [
+          {
+            "role": "background",
+            "claim": "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战。",
+            "bullets": [
+              "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战。"
+            ],
+            "notes": "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战。",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "question",
+            "claim": "我们旨在解决如何在反复弯折条件下保持器件效率的问题。",
+            "bullets": [
+              "我们旨在解决如何在反复弯折条件下保持器件效率的问题。"
+            ],
+            "notes": "我们旨在解决如何在反复弯折条件下保持器件效率的问题。",
+            "citation": [],
+            "seconds": null
+          },
+          {
+            "role": "question",
+            "claim": "界面缺陷被认为是主要限制因素。",
+            "bullets": [
+              "界面缺陷被认为是主要限制因素。"
+            ],
+            "notes": "界面缺陷被认为是主要限制因素。",
+            "citation": [],
+            "seconds": null
+          }
+        ]
+      },
+      "skill": {
+        "name": "plan -> deck -> qa -> gates",
+        "metrics": {
+          "pages": 9,
+          "content_pages": 7,
+          "pages_over_cap": 0,
+          "avg_bullets_per_page": 2.0,
+          "pages_with_citation": 7,
+          "citation_rate": 1.0,
+          "notes_repeating_slide": 0,
+          "notes_repeat_rate": 0.0,
+          "time_fit_seconds": 765,
+          "time_target_seconds": 768,
+          "time_fit_ratio": 1.0,
+          "seconds_per_page_max": 150,
+          "qa_questions": 6,
+          "qa_with_page": 6,
+          "qa_unanswerable_marked": 1,
+          "cuts_recorded": 3,
+          "goal_checks_met": 6,
+          "goal_checks_total": 6,
+          "pages_total_with_backup": 10
+        }
+      },
+      "delta": {
+        "pages": -1,
+        "pages_over_cap": 0,
+        "avg_bullets_per_page": 1.0,
+        "citation_rate": 1.0,
+        "notes_repeat_rate": -1.0,
+        "time_fit_ratio": 1.0,
+        "seconds_per_page_max": 150,
+        "qa_questions": 6,
+        "qa_with_page": 6,
+        "cuts_recorded": 3,
+        "goal_checks_met": 6
+      },
+      "how_to_reproduce": "python scripts/bench.py --work <work-dir> --out <out-dir>"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "schema": "result/v2",
+  "case_id": "deckplan-case-02",
+  "status": "complete",
+  "status_reason": "all gates passed",
+  "presentation": "presentation_edited.pptx",
+  "slide_count": 10,
+  "stage_slide_count": 8,
+  "backup_slide_count": 2,
+  "audience": "课题组组会（同组师生）",
+  "time_minutes": 12,
+  "goal": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+  "narrative_coverage": {
+    "roles_present": [
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 5,
+      "indirect": 1,
+      "direct-quantitative": 2,
+      "inferred": 2
+    }
+  },
+  "plan": {
+    "goal_type": "group",
+    "goal_statement": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+    "checks_met": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "id": "C1",
+        "check": "opening states the goal and what the audience gets",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "question-method-result-conclusion present and ordered for this audience",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "every number on a slide resolves to a figure/table/char span",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 2,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "conclusion is no stronger than the evidence",
+        "needs": [
+          "strength"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "limits or unmeasured items said out loud on stage",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 6,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "anticipated questions have a page and a consistent answer",
+        "needs": [
+          "qa"
+        ],
+        "slide": 4,
+        "met": true
+      }
+    ],
+    "audience": {
+      "label": "课题组组会（同组师生）",
+      "prior_knowledge": "peer",
+      "care_about": [
+        "method and experimental detail",
+        "whether the result is trustworthy",
+        "next step and where help is needed"
+      ],
+      "evidence_depth": "medium",
+      "background_budget": "at most 1 background page, ≤ 8% of the slot"
+    },
+    "time": {
+      "total_minutes": 12.0,
+      "qa_reserve_minutes": 1.8,
+      "allocated_seconds": 615,
+      "actual_slide_count": 10
+    },
+    "beats": [
+      {
+        "beat": "open",
+        "role": "title",
+        "seconds": 30,
+        "claims": 0
+      },
+      {
+        "beat": "question",
+        "role": "question",
+        "seconds": 65,
+        "claims": 1
+      },
+      {
+        "beat": "approach",
+        "role": "method",
+        "seconds": 110,
+        "claims": 1
+      },
+      {
+        "beat": "evidence",
+        "role": "result",
+        "seconds": 130,
+        "claims": 1
+      },
+      {
+        "beat": "evidence-2",
+        "role": "result",
+        "seconds": 130,
+        "claims": 1
+      },
+      {
+        "beat": "boundary",
+        "role": "limitation",
+        "seconds": 50,
+        "claims": 1
+      },
+      {
+        "beat": "takeaway",
+        "role": "conclusion",
+        "seconds": 70,
+        "claims": 1
+      },
+      {
+        "beat": "close",
+        "role": "closing",
+        "seconds": 30,
+        "claims": 0
+      }
+    ],
+    "cuts": [
+      {
+        "claim": "Catalytic tests were performed at 250 degrees Celsius and 20 bar.",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[427:492]"
+      },
+      {
+        "claim": "Products were quantified by gas chromatography.",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[493:540]"
+      },
+      {
+        "claim": "Selectivity and conversion were measured for four catalyst formulations.",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[541:613]"
+      },
+      {
+        "claim": "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[623:706]"
+      },
+      {
+        "claim": "Conversion reached 48.2 percent while selectivity reached 83.5 percent for the 2 wt formulation.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[707:803]"
+      },
+      {
+        "claim": "The catalyst remained stable over 50 hours on stream.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[804:857]"
+      },
+      {
+        "claim": "Cu-CHA-1wt / formulation = Cu-CHA-1wt",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "results.csv!formulation:r0"
+      },
+      {
+        "claim": "Cu-CHA-1wt / Conversion_percent = 32.5 %",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "results.csv!Conversion_percent:r0"
+      }
+    ],
+    "cut_count": 8,
+    "backup_count": 2,
+    "evidence_strength_max": "direct-quantitative"
+  },
+  "qa": {
+    "counts": {
+      "total": 4,
+      "answerable": 4,
+      "unanswerable": 0,
+      "categories": [
+        "data",
+        "limitation",
+        "mechanism",
+        "method"
+      ],
+      "with_page": 4,
+      "with_backup": 3
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "data",
+        "question": "Under what condition was that number obtained, what were the repeats and controls?",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ1",
+        "answerable": true
+      },
+      {
+        "id": "Q2",
+        "category": "mechanism",
+        "question": "Why does this method support the conclusion, and what is the key assumption?",
+        "answered_on_slide": 3,
+        "backup_slide": "BQ2",
+        "answerable": true
+      },
+      {
+        "id": "Q3",
+        "category": "limitation",
+        "question": "Does this hold outside the tested system or condition?",
+        "answered_on_slide": 6,
+        "backup_slide": null,
+        "answerable": true
+      },
+      {
+        "id": "Q4",
+        "category": "method",
+        "question": "What were the exact parameters, sample sizes and protocol steps?",
+        "answered_on_slide": 3,
+        "backup_slide": "BQ2",
+        "answerable": true
+      }
+    ],
+    "unhandled_challenges": [
+      {
+        "challenge": "was that control necessary?",
+        "category": "control",
+        "handled": false,
+        "why": "no matching evidence; say it was not done"
+      }
+    ],
+    "policy": "Answers reuse numbers already on the page and sentences locatable in the material; if the material is silent, say 'not measured' and add no number."
+  },
+  "artifacts": {
+    "editable_presentation": "presentation_edited.pptx.b64.txt",
+    "slides": "deck.json",
+    "evidence_map": "sources.json",
+    "speaker_notes": "presentation_edited.pptx.b64.txt",
+    "narrative_plan": "plan.json",
+    "qa_prep": "qa.json",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "narrative_plan",
+    "qa_prep",
+    "script",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 28,
+    "warn": 0,
+    "fail": 0
+  },
+  "mode": "adapt_deck",
+  "template": null,
+  "page_diff": {
+    "source_deck": "_dec_starting-deck.pptx",
+    "slides_total": 5,
+    "edits_applied": 2,
+    "edits_rejected": [],
+    "master_layout_theme_preserved": true,
+    "pages": [
+      {
+        "page": 3,
+        "mode": "retitle",
+        "before": [
+          "Research Question",
+          "Can Cu-CHA work at low T?",
+          "Evidence: S2"
+        ],
+        "after": [
+          "Can Cu-CHA Convert CO2 at Mild Temperature?",
+          "Can Cu-CHA work at low T?",
+          "Evidence: S2"
+        ],
+        "changed_runs": 1
+      },
+      {
+        "page": 4,
+        "mode": "append_bullet",
+        "before": [
+          "Method",
+          "Fixed bed reactor",
+          "GC analysis",
+          "Evidence: S3"
+        ],
+        "after": [
+          "Method",
+          "Fixed bed reactor",
+          "GC analysis",
+          "Evidence: S3",
+          "Four Cu loadings compared (1/2/4/6 wt percent)"
+        ],
+        "changed_runs": 1
+      }
+    ]
+  },
+  "uncertainty": {
+    "notes": [
+      "Every on-slide claim is grounded to a char span, data cell or figure/table label in sources.json.",
+      "Speaker notes are a talk track (purpose / timing / transition), not a copy of the slide text.",
+      "Pages cut from the stage are kept as hidden backup pages; the cut list is in plan.json.",
+      "PDF/PNG preview backend and effective DPI are recorded in export_report.json."
+    ],
+    "missing_inputs": [],
+    "not_measured": [
+      {
+        "challenge": "was that control necessary?",
+        "category": "control",
+        "handled": false,
+        "why": "no matching evidence; say it was not done"
+      }
+    ]
+  },
+  "example_notice": "Example output produced by a real local run on the bundled demo material. Not an official case answer and not a platform score.",
+  "packaging": {
+    "bundle_format": "text files only (skill resource cap)",
+    "binaries": "presentation*.pptx and deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, with no .b64 suffix",
+    "template": "template.pptx / starting-deck.pptx ship the same way; ingest decodes them before use"
+  }
+}

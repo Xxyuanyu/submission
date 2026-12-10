@@ -1,0 +1,202 @@
+{
+  "schema": "qa-prep/v1",
+  "case_id": "deckplan-case-01",
+  "language": "en",
+  "counts": {
+    "total": 6,
+    "answerable": 5,
+    "unanswerable": 1,
+    "categories": [
+      "control",
+      "data",
+      "limitation",
+      "mechanism",
+      "method",
+      "novelty"
+    ],
+    "with_page": 6,
+    "with_backup": 5
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "data",
+      "label": "numbers",
+      "short": "numbers",
+      "question": "Under what condition was that number obtained, what were the repeats and controls?",
+      "why_asked": "reviewers check comparability before the claim",
+      "answer_points": [
+        "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4, indicating pH-triggered cleavage.",
+        "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours.",
+        "However, the murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed."
+      ],
+      "answered_on_slide": 5,
+      "backup_slide": "BQ1",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 898,
+          "char_end": 1031,
+          "quote": "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4, indicating pH-triggered cleavage."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 622,
+          "char_end": 683,
+          "quote": "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1504,
+          "char_end": 1624,
+          "quote": "However, the murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed."
+        }
+      ],
+      "backup_key": "data",
+      "page_strength": "direct-quantitative",
+      "answer_verb": "shows",
+      "backup_page": 9
+    },
+    {
+      "id": "Q2",
+      "category": "mechanism",
+      "label": "mechanism",
+      "short": "mechanism",
+      "question": "Why does this method support the conclusion, and what is the key assumption?",
+      "why_asked": "the method page shows the design; the assumption still needs stating",
+      "answer_points": [
+        "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond."
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ2",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 411,
+          "char_end": 522,
+          "quote": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond."
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    },
+    {
+      "id": "Q3",
+      "category": "control",
+      "label": "controls",
+      "short": "controls",
+      "question": "How was the control set up, and which confounders remain?",
+      "why_asked": "controls are the usual attack surface",
+      "answer_points": [
+        "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group)."
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ2",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 684,
+          "char_end": 799,
+          "quote": "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group)."
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    },
+    {
+      "id": "Q4",
+      "category": "limitation",
+      "label": "generalisation",
+      "short": "scope",
+      "question": "Does this hold outside the tested system or condition?",
+      "why_asked": "both defense and review ask where it stops",
+      "answer_points": [
+        "However, the murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed."
+      ],
+      "answered_on_slide": 6,
+      "backup_slide": null,
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1504,
+          "char_end": 1624,
+          "quote": "However, the murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed."
+        }
+      ],
+      "backup_key": "limit",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows"
+    },
+    {
+      "id": "Q5",
+      "category": "novelty",
+      "label": "novelty",
+      "short": "novelty",
+      "question": "How is this different from your earlier or the existing approach?",
+      "why_asked": "the panel judges the delta, not the effort",
+      "answer_points": [
+        "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window by concentrating drug release in the tumour microenvironment."
+      ],
+      "answered_on_slide": 7,
+      "backup_slide": "BQ1",
+      "answerable": false,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1244,
+          "char_end": 1408,
+          "quote": "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window by concentrating drug release in the tumour microenvironment."
+        }
+      ],
+      "fallback": "The material does not report a direct comparison against a named baseline. Say that it was not measured or not reported, state what data would answer it, and add no number on the spot.",
+      "backup_key": "data",
+      "page_strength": "inferred",
+      "answer_verb": "suggests",
+      "backup_page": 9
+    },
+    {
+      "id": "Q6",
+      "category": "method",
+      "label": "method detail",
+      "short": "detail",
+      "question": "What were the exact parameters, sample sizes and protocol steps?",
+      "why_asked": "detail kept off-stage is exactly what gets asked",
+      "answer_points": [
+        "The particles were characterised by dynamic light scattering and transmission electron microscopy."
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ2",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 523,
+          "char_end": 621,
+          "quote": "The particles were characterised by dynamic light scattering and transmission electron microscopy."
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    }
+  ],
+  "unhandled_challenges": [],
+  "policy": "Answers reuse numbers already on the page and sentences locatable in the material; if the material is silent, say 'not measured' and add no number."
+}

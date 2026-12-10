@@ -1,0 +1,389 @@
+{
+  "schema": "talk-plan/v1",
+  "case_id": "deckplan-case-02",
+  "language": "en",
+  "goal": {
+    "type": "group",
+    "label": "group meeting",
+    "statement": "Goal of this group meeting: let the group see what was done, what the result means, and what comes next.",
+    "source": "case.json#task",
+    "checks": [
+      {
+        "id": "C1",
+        "check": "opening states the goal and what the audience gets",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "question-method-result-conclusion present and ordered for this audience",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "every number on a slide resolves to a figure/table/char span",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 2,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "conclusion is no stronger than the evidence",
+        "needs": [
+          "strength"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "limits or unmeasured items said out loud on stage",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 6,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "anticipated questions have a page and a consistent answer",
+        "needs": [
+          "qa"
+        ],
+        "slide": 4,
+        "met": true
+      }
+    ],
+    "checks_met": 6,
+    "checks_total": 6
+  },
+  "audience": {
+    "label": "课题组组会（同组师生）",
+    "prior_knowledge": "peer",
+    "care_about": [
+      "method and experimental detail",
+      "whether the result is trustworthy",
+      "next step and where help is needed"
+    ],
+    "likely_challenges": [
+      "was that control necessary?",
+      "how many repeats?",
+      "why not do it the other way?"
+    ],
+    "evidence_depth": "medium",
+    "background_budget": "at most 1 background page, ≤ 8% of the slot",
+    "glossary": [
+      "Catalytic",
+      "Conversion over",
+      "Cu-Zeolite",
+      "Background"
+    ]
+  },
+  "time": {
+    "total_minutes": 12.0,
+    "qa_reserve_minutes": 1.8,
+    "speaking_seconds": 612,
+    "allocated_seconds": 615,
+    "underfill_seconds": 0,
+    "underfill_reason": "",
+    "seconds_per_slide_avg": 76.9,
+    "max_seconds_per_slide": 150,
+    "note": "slide count derives from the slot; no page may swallow the slot",
+    "actual_slide_count": 10
+  },
+  "stage": [
+    {
+      "beat": "open",
+      "role": "title",
+      "claims": [],
+      "purpose": "state in one sentence what this talk settles",
+      "transition": "move to the gap, then the question.",
+      "seconds": 30
+    },
+    {
+      "beat": "question",
+      "role": "question",
+      "claims": [
+        {
+          "role": "question",
+          "text": "We asked whether a copper-exchanged zeolite could convert CO2 to methanol with high selectivity at mild conditions.",
+          "source_file": "source_text",
+          "char_start": 224,
+          "char_end": 339,
+          "score": 2,
+          "kind": "prose",
+          "section": "question"
+        }
+      ],
+      "purpose": "narrow the background to one falsifiable question",
+      "transition": "now show why this method can answer it.",
+      "seconds": 65
+    },
+    {
+      "beat": "approach",
+      "role": "method",
+      "claims": [
+        {
+          "role": "method",
+          "text": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor.",
+          "source_file": "source_text",
+          "char_start": 348,
+          "char_end": 426,
+          "score": 3,
+          "kind": "prose",
+          "section": "method"
+        }
+      ],
+      "purpose": "let the audience restate the design and the key control",
+      "transition": "design settled, go straight to the main result.",
+      "seconds": 110
+    },
+    {
+      "beat": "evidence",
+      "role": "result",
+      "claims": [
+        {
+          "role": "result",
+          "label": "Cu-CHA-1wt",
+          "text": "Cu-CHA-1wt / Methanol_selectivity_percent = 68.0 %",
+          "source_file": "results.csv",
+          "column": "Methanol_selectivity_percent",
+          "row": 0,
+          "value": "68.0",
+          "unit": "%",
+          "kind": "data"
+        }
+      ],
+      "purpose": "give the headline number with its condition",
+      "transition": "straight from the number to the condition it holds under.",
+      "seconds": 130
+    },
+    {
+      "beat": "evidence-2",
+      "role": "result",
+      "claims": [
+        {
+          "role": "result",
+          "label": "Cu-CHA-1wt",
+          "text": "Cu-CHA-1wt / Methanol_selectivity_percent = 68.0 %",
+          "source_file": "results.csv",
+          "column": "Methanol_selectivity_percent",
+          "row": 0,
+          "value": "68.0",
+          "unit": "%",
+          "kind": "data"
+        }
+      ],
+      "purpose": "add a second independent line of evidence",
+      "transition": "straight from the number to the condition it holds under.",
+      "seconds": 130
+    },
+    {
+      "beat": "boundary",
+      "role": "limitation",
+      "claims": [
+        {
+          "role": "limitation",
+          "text": "However, the long-term stability under fluctuating feed was not addressed.",
+          "source_file": "source_text",
+          "char_start": 1039,
+          "char_end": 1113,
+          "score": 1,
+          "kind": "prose",
+          "section": "limitation"
+        }
+      ],
+      "purpose": "draw the boundary before the audience does",
+      "transition": "inside that boundary, one sentence remains.",
+      "seconds": 50
+    },
+    {
+      "beat": "takeaway",
+      "role": "conclusion",
+      "claims": [
+        {
+          "role": "conclusion",
+          "text": "These results suggest that Cu-CHA is a promising catalyst for low-temperature CO2 hydrogenation.",
+          "source_file": "source_text",
+          "char_start": 870,
+          "char_end": 966,
+          "score": 3,
+          "kind": "prose",
+          "section": "conclusion"
+        }
+      ],
+      "purpose": "leave the one sentence to remember, no stronger than the evidence",
+      "transition": "stop here and take questions.",
+      "seconds": 70
+    },
+    {
+      "beat": "close",
+      "role": "closing",
+      "claims": [],
+      "purpose": "route questions to a page instead of re-telling the talk",
+      "transition": "",
+      "seconds": 30
+    }
+  ],
+  "cuts": [
+    {
+      "claim": "Catalytic tests were performed at 250 degrees Celsius and 20 bar.",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[427:492]"
+    },
+    {
+      "claim": "Products were quantified by gas chromatography.",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[493:540]"
+    },
+    {
+      "claim": "Selectivity and conversion were measured for four catalyst formulations.",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[541:613]"
+    },
+    {
+      "claim": "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[623:706]"
+    },
+    {
+      "claim": "Conversion reached 48.2 percent while selectivity reached 83.5 percent for the 2 wt formulation.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[707:803]"
+    },
+    {
+      "claim": "The catalyst remained stable over 50 hours on stream.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[804:857]"
+    },
+    {
+      "claim": "Cu-CHA-1wt / formulation = Cu-CHA-1wt",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "results.csv!formulation:r0"
+    },
+    {
+      "claim": "Cu-CHA-1wt / Conversion_percent = 32.5 %",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "results.csv!Conversion_percent:r0"
+    }
+  ],
+  "backup_specs": [
+    {
+      "id": "BQ1",
+      "key": "data",
+      "role": "result",
+      "title": "Backup | Result detail",
+      "purpose": "open this if asked about controls, repeats or conditions",
+      "claims": [
+        {
+          "role": "result",
+          "text": "The Cu-CHA catalyst with 2 wt percent copper gave the highest methanol selectivity.",
+          "source_file": "source_text",
+          "char_start": 623,
+          "char_end": 706,
+          "score": 1,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "text": "Conversion reached 48.2 percent while selectivity reached 83.5 percent for the 2 wt formulation.",
+          "source_file": "source_text",
+          "char_start": 707,
+          "char_end": 803,
+          "score": 2,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "text": "The catalyst remained stable over 50 hours on stream.",
+          "source_file": "source_text",
+          "char_start": 804,
+          "char_end": 857,
+          "score": 0,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "label": "Cu-CHA-1wt",
+          "text": "Cu-CHA-1wt / formulation = Cu-CHA-1wt",
+          "source_file": "results.csv",
+          "column": "formulation",
+          "row": 0,
+          "value": "Cu-CHA-1wt",
+          "unit": "",
+          "kind": "data"
+        }
+      ]
+    },
+    {
+      "id": "BQ2",
+      "key": "method",
+      "role": "method",
+      "title": "Backup | Method & controls",
+      "purpose": "open this for protocol detail; keep the same wording as the method page",
+      "claims": [
+        {
+          "role": "method",
+          "text": "Catalytic tests were performed at 250 degrees Celsius and 20 bar.",
+          "source_file": "source_text",
+          "char_start": 427,
+          "char_end": 492,
+          "score": 1,
+          "kind": "prose",
+          "section": "method"
+        },
+        {
+          "role": "method",
+          "text": "Products were quantified by gas chromatography.",
+          "source_file": "source_text",
+          "char_start": 493,
+          "char_end": 540,
+          "score": 3,
+          "kind": "prose",
+          "section": "method"
+        },
+        {
+          "role": "method",
+          "text": "Selectivity and conversion were measured for four catalyst formulations.",
+          "source_file": "source_text",
+          "char_start": 541,
+          "char_end": 613,
+          "score": 1,
+          "kind": "prose",
+          "section": "method"
+        }
+      ]
+    }
+  ],
+  "slide_target": 10,
+  "evidence_strength_max": "direct-quantitative"
+}

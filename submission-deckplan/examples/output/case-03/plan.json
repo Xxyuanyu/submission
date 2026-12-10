@@ -1,0 +1,296 @@
+{
+  "schema": "talk-plan/v1",
+  "case_id": "deckplan-case-03",
+  "language": "zh",
+  "goal": {
+    "type": "review",
+    "label": "项目评审",
+    "statement": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+    "source": "case.json#task",
+    "checks": [
+      {
+        "id": "C1",
+        "check": "开场一句话说清这次汇报的目标与听众收益",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "问题—方法—结果—结论主线齐全，且顺序服务听众",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 8,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "页面上的数字都能回到材料位置（图/表/字符区间）",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 5,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "结论强度不超过证据强度",
+        "needs": [
+          "strength"
+        ],
+        "slide": 8,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "局限或未测量项在台上明确说出",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "预判追问有对应页与口径一致的答法",
+        "needs": [
+          "qa"
+        ],
+        "slide": 5,
+        "met": true
+      }
+    ],
+    "checks_met": 6,
+    "checks_total": 6
+  },
+  "audience": {
+    "label": "项目评审专家",
+    "prior_knowledge": "expert",
+    "care_about": [
+      "每个结论的证据等级",
+      "可复现性",
+      "未测量与不确定项"
+    ],
+    "likely_challenges": [
+      "样本量与统计检验是什么？",
+      "这个效应有多大实际意义？",
+      "有没有未报告的失败条件？"
+    ],
+    "evidence_depth": "deep",
+    "background_budget": "最多 1 页背景，占比 ≤ 15%",
+    "glossary": []
+  },
+  "time": {
+    "total_minutes": 15.0,
+    "qa_reserve_minutes": 2.2,
+    "speaking_seconds": 768,
+    "allocated_seconds": 765,
+    "underfill_seconds": 3,
+    "underfill_reason": "",
+    "seconds_per_slide_avg": 85.0,
+    "max_seconds_per_slide": 150,
+    "note": "页数由时长反推，单页超过上限会自动拆分时间段，而不是让一页讲十分钟",
+    "actual_slide_count": 10
+  },
+  "stage": [
+    {
+      "beat": "open",
+      "role": "title",
+      "claims": [],
+      "purpose": "一句话说清这次要讲什么、听完应该记住什么",
+      "transition": "先给缺口，再给问题。",
+      "seconds": 35
+    },
+    {
+      "beat": "gap",
+      "role": "background",
+      "claims": [
+        {
+          "role": "background",
+          "text": "柔性钙钛矿太阳能电池在可穿戴设备中应用前景广阔，但弯折条件下的效率衰减仍是挑战。",
+          "source_file": "source_text",
+          "char_start": 19,
+          "char_end": 59,
+          "score": 1,
+          "kind": "prose",
+          "section": null
+        }
+      ],
+      "purpose": "把听众的已知边界推到本研究起点",
+      "transition": "由此落到一个可检验的问题上。",
+      "seconds": 65
+    },
+    {
+      "beat": "question",
+      "role": "question",
+      "claims": [
+        {
+          "role": "question",
+          "text": "我们旨在解决如何在反复弯折条件下保持器件效率的问题。",
+          "source_file": "source_text",
+          "char_start": 65,
+          "char_end": 91,
+          "score": 1,
+          "kind": "prose",
+          "section": "question"
+        }
+      ],
+      "purpose": "把背景收窄成一个可否证的问题",
+      "transition": "下面说明为什么这个方法能回答它。",
+      "seconds": 70
+    },
+    {
+      "beat": "approach",
+      "role": "method",
+      "claims": [
+        {
+          "role": "method",
+          "text": "我们引入二维材料钝化层修饰钙钛矿与传输层的界面，采用旋涂工艺制备器件。",
+          "source_file": "source_text",
+          "char_start": 110,
+          "char_end": 145,
+          "score": 3,
+          "kind": "prose",
+          "section": "method"
+        }
+      ],
+      "purpose": "让听众能复述设计与关键对照",
+      "transition": "设计讲完，直接给主结果。",
+      "seconds": 125
+    },
+    {
+      "beat": "evidence",
+      "role": "result",
+      "claims": [
+        {
+          "role": "result",
+          "text": "弯折1000次后仍保持92%的初始效率，显著优于对照组。",
+          "source_file": "source_text",
+          "char_start": 192,
+          "char_end": 220,
+          "score": 2,
+          "kind": "prose",
+          "section": "result"
+        }
+      ],
+      "purpose": "给出带条件与量级的核心数字",
+      "transition": "数字之后立刻说清它成立的条件。",
+      "seconds": 150
+    },
+    {
+      "beat": "extend-result",
+      "role": "result",
+      "claims": [
+        {
+          "role": "result",
+          "text": "器件的光电转换效率达到23.4%。",
+          "source_file": "source_text",
+          "char_start": 175,
+          "char_end": 192,
+          "score": 1,
+          "kind": "prose",
+          "section": "result"
+        }
+      ],
+      "purpose": "补一条独立证据/细节，支撑同一主张而不重复上一页",
+      "transition": "接着看它成立的条件。",
+      "seconds": 150
+    },
+    {
+      "beat": "boundary",
+      "role": "limitation",
+      "claims": [
+        {
+          "role": "limitation",
+          "text": "然而，长期光照稳定性尚未验证。",
+          "source_file": "source_text",
+          "char_start": 264,
+          "char_end": 279,
+          "score": 1,
+          "kind": "prose",
+          "section": "limitation"
+        }
+      ],
+      "purpose": "主动划边界，把可能的追问前置",
+      "transition": "边界之内，留下这一句结论。",
+      "seconds": 60
+    },
+    {
+      "beat": "takeaway",
+      "role": "conclusion",
+      "claims": [
+        {
+          "role": "conclusion",
+          "text": "界面钝化显著提升了柔性器件的弯折稳定性。",
+          "source_file": "source_text",
+          "char_start": 224,
+          "char_end": 244,
+          "score": 1,
+          "kind": "prose",
+          "section": "conclusion"
+        }
+      ],
+      "purpose": "留下唯一一句要记住的话，强度不超出证据",
+      "transition": "停在这里，进入提问。",
+      "seconds": 80
+    },
+    {
+      "beat": "close",
+      "role": "closing",
+      "claims": [],
+      "purpose": "把追问引到具体页，而不是重新讲一遍",
+      "transition": "",
+      "seconds": 30
+    }
+  ],
+  "cuts": [
+    {
+      "claim": "界面缺陷被认为是主要限制因素。",
+      "role": "question",
+      "why": "与已选页重复，避免背景挤占结果时间",
+      "destination": "omit",
+      "evidence": "source_text[91:106]"
+    },
+    {
+      "claim": "设置未钝化的对照器件，并进行弯折1000次循环测试。",
+      "role": "method",
+      "why": "方法细节留作答问，台上只留能复述的主干",
+      "destination": "backup",
+      "evidence": "source_text[145:171]"
+    },
+    {
+      "claim": "这一方法为可穿戴光伏提供了可能。",
+      "role": "conclusion",
+      "why": "结论/局限同类表述只保留一条，避免重复强调",
+      "destination": "omit",
+      "evidence": "source_text[244:260]"
+    }
+  ],
+  "backup_specs": [
+    {
+      "id": "BQ1",
+      "key": "method",
+      "role": "method",
+      "title": "备用｜方法与对照",
+      "purpose": "被追问实验细节时翻到这里，口径与第 3 页一致",
+      "claims": [
+        {
+          "role": "method",
+          "text": "设置未钝化的对照器件，并进行弯折1000次循环测试。",
+          "source_file": "source_text",
+          "char_start": 145,
+          "char_end": 171,
+          "score": 1,
+          "kind": "prose",
+          "section": "method"
+        }
+      ]
+    }
+  ],
+  "slide_target": 12,
+  "evidence_strength_max": "direct-quantitative"
+}

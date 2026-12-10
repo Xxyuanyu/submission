@@ -1,0 +1,386 @@
+{
+  "schema": "talk-plan/v1",
+  "case_id": "deckplan-case-01",
+  "language": "en",
+  "goal": {
+    "type": "defense",
+    "label": "thesis defense",
+    "statement": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+    "source": "case.json#task",
+    "checks": [
+      {
+        "id": "C1",
+        "check": "opening states the goal and what the audience gets",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "question-method-result-conclusion present and ordered for this audience",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "every number on a slide resolves to a figure/table/char span",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 5,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "conclusion is no stronger than the evidence",
+        "needs": [
+          "strength"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "limits or unmeasured items said out loud on stage",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 6,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "anticipated questions have a page and a consistent answer",
+        "needs": [
+          "qa"
+        ],
+        "slide": 5,
+        "met": true
+      }
+    ],
+    "checks_met": 6,
+    "checks_total": 6
+  },
+  "audience": {
+    "label": "答辩委员会（评委专家）",
+    "prior_knowledge": "expert",
+    "care_about": [
+      "where the novelty sits versus prior work",
+      "whether the evidence chain closes",
+      "how far the claim generalises"
+    ],
+    "likely_challenges": [
+      "how is this different from your earlier paper?",
+      "is the control adequate?",
+      "does the claim generalise?"
+    ],
+    "evidence_depth": "deep",
+    "background_budget": "at most 1 background page, ≤ 10% of the slot",
+    "glossary": [
+      "Targeted Drug",
+      "Delivery via",
+      "Responsive Nanoparticles",
+      "Background"
+    ]
+  },
+  "time": {
+    "total_minutes": 8.0,
+    "qa_reserve_minutes": 1.2,
+    "speaking_seconds": 408,
+    "allocated_seconds": 405,
+    "underfill_seconds": 3,
+    "underfill_reason": "",
+    "seconds_per_slide_avg": 50.6,
+    "max_seconds_per_slide": 150,
+    "note": "slide count derives from the slot; no page may swallow the slot",
+    "actual_slide_count": 10
+  },
+  "stage": [
+    {
+      "beat": "open",
+      "role": "title",
+      "claims": [],
+      "purpose": "state in one sentence what this talk settles",
+      "transition": "move to the gap, then the question.",
+      "seconds": 20
+    },
+    {
+      "beat": "gap",
+      "role": "background",
+      "claims": [
+        {
+          "role": "background",
+          "text": "Conventional chemotherapy distributes systemically and causes severe off-target toxicity, so achieving selective accumulation at the tumour site remains a challenge.",
+          "source_file": "source_text",
+          "char_start": 67,
+          "char_end": 232,
+          "score": 1,
+          "kind": "prose",
+          "section": null
+        }
+      ],
+      "purpose": "move the audience's known boundary up to the study's start",
+      "transition": "land on one testable question.",
+      "seconds": 45
+    },
+    {
+      "beat": "question",
+      "role": "question",
+      "claims": [
+        {
+          "role": "question",
+          "text": "We asked whether pH-responsive nanoparticles could selectively release doxorubicin in the acidic tumour microenvironment while sparing healthy tissue.",
+          "source_file": "source_text",
+          "char_start": 252,
+          "char_end": 402,
+          "score": 2,
+          "kind": "prose",
+          "section": "question"
+        }
+      ],
+      "purpose": "narrow the background to one falsifiable question",
+      "transition": "now show why this method can answer it.",
+      "seconds": 50
+    },
+    {
+      "beat": "approach",
+      "role": "method",
+      "claims": [
+        {
+          "role": "method",
+          "text": "We developed a poly(lactic-co-glycolic acid) nanoparticle conjugated with doxorubicin through a hydrazone bond.",
+          "source_file": "source_text",
+          "char_start": 411,
+          "char_end": 522,
+          "score": 1,
+          "kind": "prose",
+          "section": "method"
+        }
+      ],
+      "purpose": "let the audience restate the design and the key control",
+      "transition": "design settled, go straight to the main result.",
+      "seconds": 80
+    },
+    {
+      "beat": "evidence",
+      "role": "result",
+      "claims": [
+        {
+          "role": "result",
+          "text": "Drug release at pH 5.5 reached 78 percent within 24 hours, compared with only 22 percent at pH 7.4, indicating pH-triggered cleavage.",
+          "source_file": "source_text",
+          "char_start": 898,
+          "char_end": 1031,
+          "score": 2,
+          "kind": "prose",
+          "section": "result"
+        }
+      ],
+      "purpose": "give the headline number with its condition",
+      "transition": "straight from the number to the condition it holds under.",
+      "seconds": 100
+    },
+    {
+      "beat": "boundary",
+      "role": "limitation",
+      "claims": [
+        {
+          "role": "limitation",
+          "text": "However, the murine model does not fully recapitulate human tumour physiology, and long-term toxicity was not addressed.",
+          "source_file": "source_text",
+          "char_start": 1504,
+          "char_end": 1624,
+          "score": 1,
+          "kind": "prose",
+          "section": "limitation"
+        }
+      ],
+      "purpose": "draw the boundary before the audience does",
+      "transition": "inside that boundary, one sentence remains.",
+      "seconds": 40
+    },
+    {
+      "beat": "takeaway",
+      "role": "conclusion",
+      "claims": [
+        {
+          "role": "conclusion",
+          "text": "These results suggest that pH-responsive hydrazone-linked nanoparticles improve the therapeutic window by concentrating drug release in the tumour microenvironment.",
+          "source_file": "source_text",
+          "char_start": 1244,
+          "char_end": 1408,
+          "score": 3,
+          "kind": "prose",
+          "section": "conclusion"
+        }
+      ],
+      "purpose": "leave the one sentence to remember, no stronger than the evidence",
+      "transition": "stop here and take questions.",
+      "seconds": 50
+    },
+    {
+      "beat": "close",
+      "role": "closing",
+      "claims": [],
+      "purpose": "route questions to a page instead of re-telling the talk",
+      "transition": "",
+      "seconds": 20
+    }
+  ],
+  "cuts": [
+    {
+      "claim": "The particles were characterised by dynamic light scattering and transmission electron microscopy.",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[523:621]"
+    },
+    {
+      "claim": "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours.",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[622:683]"
+    },
+    {
+      "claim": "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group).",
+      "role": "method",
+      "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+      "destination": "backup",
+      "evidence": "source_text[684:799]"
+    },
+    {
+      "claim": "The nanoparticles had an average diameter of 120 nm with a polydispersity index of 0.18.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[809:897]"
+    },
+    {
+      "claim": "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[1032:1120]"
+    },
+    {
+      "claim": "Tumour inhibition was significant (p<0.01).",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[1121:1164]"
+    },
+    {
+      "claim": "Body weight loss was significantly lower than the free-drug group.",
+      "role": "result",
+      "why": "same class of result already on stage; detail kept for Q&A",
+      "destination": "backup",
+      "evidence": "source_text[1165:1231]"
+    },
+    {
+      "claim": "This approach could provide a generalisable strategy for acid-triggered delivery.",
+      "role": "conclusion",
+      "why": "same class of statement as the chosen one; one is enough",
+      "destination": "omit",
+      "evidence": "source_text[1409:1490]"
+    }
+  ],
+  "backup_specs": [
+    {
+      "id": "BQ1",
+      "key": "data",
+      "role": "result",
+      "title": "Backup | Result detail",
+      "purpose": "open this if asked about controls, repeats or conditions",
+      "claims": [
+        {
+          "role": "result",
+          "text": "The nanoparticles had an average diameter of 120 nm with a polydispersity index of 0.18.",
+          "source_file": "source_text",
+          "char_start": 809,
+          "char_end": 897,
+          "score": 0,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "text": "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin.",
+          "source_file": "source_text",
+          "char_start": 1032,
+          "char_end": 1120,
+          "score": 2,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "text": "Tumour inhibition was significant (p<0.01).",
+          "source_file": "source_text",
+          "char_start": 1121,
+          "char_end": 1164,
+          "score": 1,
+          "kind": "prose",
+          "section": "result"
+        },
+        {
+          "role": "result",
+          "text": "Body weight loss was significantly lower than the free-drug group.",
+          "source_file": "source_text",
+          "char_start": 1165,
+          "char_end": 1231,
+          "score": 1,
+          "kind": "prose",
+          "section": "result"
+        }
+      ]
+    },
+    {
+      "id": "BQ2",
+      "key": "method",
+      "role": "method",
+      "title": "Backup | Method & controls",
+      "purpose": "open this for protocol detail; keep the same wording as the method page",
+      "claims": [
+        {
+          "role": "method",
+          "text": "The particles were characterised by dynamic light scattering and transmission electron microscopy.",
+          "source_file": "source_text",
+          "char_start": 523,
+          "char_end": 621,
+          "score": 3,
+          "kind": "prose",
+          "section": "method"
+        },
+        {
+          "role": "method",
+          "text": "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours.",
+          "source_file": "source_text",
+          "char_start": 622,
+          "char_end": 683,
+          "score": 0,
+          "kind": "prose",
+          "section": "method"
+        },
+        {
+          "role": "method",
+          "text": "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group).",
+          "source_file": "source_text",
+          "char_start": 684,
+          "char_end": 799,
+          "score": 3,
+          "kind": "prose",
+          "section": "method"
+        }
+      ]
+    }
+  ],
+  "slide_target": 8,
+  "evidence_strength_max": "direct-quantitative"
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "result/v2",
+  "case_id": "deckplan-case-01",
+  "status": "complete",
+  "status_reason": "advisory warnings only: ['G19_page_diff']",
+  "presentation": "presentation.pptx",
+  "slide_count": 10,
+  "stage_slide_count": 8,
+  "backup_slide_count": 2,
+  "audience": "答辩委员会（评委专家）",
+  "time_minutes": 8,
+  "goal": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+  "narrative_coverage": {
+    "roles_present": [
+      "background",
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 6,
+      "indirect": 1,
+      "direct-quantitative": 1,
+      "inferred": 2
+    }
+  },
+  "plan": {
+    "goal_type": "defense",
+    "goal_statement": "Goal of this thesis defense: make the committee accept the novelty of the method and see exactly where it stops holding.",
+    "checks_met": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "id": "C1",
+        "check": "opening states the goal and what the audience gets",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "question-method-result-conclusion present and ordered for this audience",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "every number on a slide resolves to a figure/table/char span",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 5,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "conclusion is no stronger than the evidence",
+        "needs": [
+          "strength"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "limits or unmeasured items said out loud on stage",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 6,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "anticipated questions have a page and a consistent answer",
+        "needs": [
+          "qa"
+        ],
+        "slide": 5,
+        "met": true
+      }
+    ],
+    "audience": {
+      "label": "答辩委员会（评委专家）",
+      "prior_knowledge": "expert",
+      "care_about": [
+        "where the novelty sits versus prior work",
+        "whether the evidence chain closes",
+        "how far the claim generalises"
+      ],
+      "evidence_depth": "deep",
+      "background_budget": "at most 1 background page, ≤ 10% of the slot"
+    },
+    "time": {
+      "total_minutes": 8.0,
+      "qa_reserve_minutes": 1.2,
+      "allocated_seconds": 405,
+      "actual_slide_count": 10
+    },
+    "beats": [
+      {
+        "beat": "open",
+        "role": "title",
+        "seconds": 20,
+        "claims": 0
+      },
+      {
+        "beat": "gap",
+        "role": "background",
+        "seconds": 45,
+        "claims": 1
+      },
+      {
+        "beat": "question",
+        "role": "question",
+        "seconds": 50,
+        "claims": 1
+      },
+      {
+        "beat": "approach",
+        "role": "method",
+        "seconds": 80,
+        "claims": 1
+      },
+      {
+        "beat": "evidence",
+        "role": "result",
+        "seconds": 100,
+        "claims": 1
+      },
+      {
+        "beat": "boundary",
+        "role": "limitation",
+        "seconds": 40,
+        "claims": 1
+      },
+      {
+        "beat": "takeaway",
+        "role": "conclusion",
+        "seconds": 50,
+        "claims": 1
+      },
+      {
+        "beat": "close",
+        "role": "closing",
+        "seconds": 20,
+        "claims": 0
+      }
+    ],
+    "cuts": [
+      {
+        "claim": "The particles were characterised by dynamic light scattering and transmission electron microscopy.",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[523:621]"
+      },
+      {
+        "claim": "Drug release was measured at pH 7.4 and pH 5.5 over 48 hours.",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[622:683]"
+      },
+      {
+        "claim": "We evaluated antitumour efficacy in a murine xenograft model with a randomised, controlled design (n=10 per group).",
+        "role": "method",
+        "why": "method detail kept for Q&A; stage keeps only the restatable backbone",
+        "destination": "backup",
+        "evidence": "source_text[684:799]"
+      },
+      {
+        "claim": "The nanoparticles had an average diameter of 120 nm with a polydispersity index of 0.18.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[809:897]"
+      },
+      {
+        "claim": "In vivo, the treatment reduced tumour volume by 65 percent relative to free doxorubicin.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[1032:1120]"
+      },
+      {
+        "claim": "Tumour inhibition was significant (p<0.01).",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[1121:1164]"
+      },
+      {
+        "claim": "Body weight loss was significantly lower than the free-drug group.",
+        "role": "result",
+        "why": "same class of result already on stage; detail kept for Q&A",
+        "destination": "backup",
+        "evidence": "source_text[1165:1231]"
+      },
+      {
+        "claim": "This approach could provide a generalisable strategy for acid-triggered delivery.",
+        "role": "conclusion",
+        "why": "same class of statement as the chosen one; one is enough",
+        "destination": "omit",
+        "evidence": "source_text[1409:1490]"
+      }
+    ],
+    "cut_count": 8,
+    "backup_count": 2,
+    "evidence_strength_max": "direct-quantitative"
+  },
+  "qa": {
+    "counts": {
+      "total": 6,
+      "answerable": 5,
+      "unanswerable": 1,
+      "categories": [
+        "control",
+        "data",
+        "limitation",
+        "mechanism",
+        "method",
+        "novelty"
+      ],
+      "with_page": 6,
+      "with_backup": 5
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "data",
+        "question": "Under what condition was that number obtained, what were the repeats and controls?",
+        "answered_on_slide": 5,
+        "backup_slide": "BQ1",
+        "answerable": true
+      },
+      {
+        "id": "Q2",
+        "category": "mechanism",
+        "question": "Why does this method support the conclusion, and what is the key assumption?",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      },
+      {
+        "id": "Q3",
+        "category": "control",
+        "question": "How was the control set up, and which confounders remain?",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      },
+      {
+        "id": "Q4",
+        "category": "limitation",
+        "question": "Does this hold outside the tested system or condition?",
+        "answered_on_slide": 6,
+        "backup_slide": null,
+        "answerable": true
+      },
+      {
+        "id": "Q5",
+        "category": "novelty",
+        "question": "How is this different from your earlier or the existing approach?",
+        "answered_on_slide": 7,
+        "backup_slide": "BQ1",
+        "answerable": false
+      },
+      {
+        "id": "Q6",
+        "category": "method",
+        "question": "What were the exact parameters, sample sizes and protocol steps?",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      }
+    ],
+    "unhandled_challenges": [],
+    "policy": "Answers reuse numbers already on the page and sentences locatable in the material; if the material is silent, say 'not measured' and add no number."
+  },
+  "artifacts": {
+    "editable_presentation": "presentation.pptx.b64.txt",
+    "slides": "deck.json",
+    "evidence_map": "sources.json",
+    "speaker_notes": "presentation.pptx.b64.txt",
+    "narrative_plan": "plan.json",
+    "qa_prep": "qa.json",
+    "preview": "deck-preview.png.b64.txt",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "narrative_plan",
+    "qa_prep",
+    "script",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 27,
+    "warn": 1,
+    "fail": 0
+  },
+  "mode": "apply_template",
+  "template": {
+    "file": "template.pptx.b64.txt",
+    "slide_size_emu": {
+      "cx": 12192120,
+      "cy": 6858000,
+      "type": "screen16x9"
+    },
+    "theme_colors": {
+      "dk1": "1A2430",
+      "lt1": "FFFFFF",
+      "dk2": "4A5568",
+      "lt2": "E7E6E6",
+      "accent1": "B5651D",
+      "accent2": "2C5F7C",
+      "accent3": "A5A5A5",
+      "accent4": "FFC000",
+      "accent5": "5B9BD5",
+      "accent6": "70AD47",
+      "hlink": "0563C1",
+      "folHlink": "954F72"
+    },
+    "theme_fonts": {
+      "major": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "minor": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      }
+    },
+    "layouts": [
+      "Title Slide",
+      "Title and Content",
+      "Two Content",
+      "Section Header",
+      "Closing"
+    ],
+    "masters": 1,
+    "template_valid": true
+  },
+  "page_diff": null,
+  "uncertainty": {
+    "notes": [
+      "Every on-slide claim is grounded to a char span, data cell or figure/table label in sources.json.",
+      "Speaker notes are a talk track (purpose / timing / transition), not a copy of the slide text.",
+      "Pages cut from the stage are kept as hidden backup pages; the cut list is in plan.json.",
+      "PDF/PNG preview backend and effective DPI are recorded in export_report.json."
+    ],
+    "missing_inputs": [],
+    "not_measured": []
+  },
+  "example_notice": "Example output produced by a real local run on the bundled demo material. Not an official case answer and not a platform score.",
+  "packaging": {
+    "bundle_format": "text files only (skill resource cap)",
+    "binaries": "presentation*.pptx and deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, with no .b64 suffix",
+    "template": "template.pptx / starting-deck.pptx ship the same way; ingest decodes them before use"
+  }
+}

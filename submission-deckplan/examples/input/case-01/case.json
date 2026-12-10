@@ -1,0 +1,17 @@
+{
+  "case_id": "deckplan-case-01",
+  "task": "学位答辩：8 分钟陈述，评委最关心方法的新颖性，以及结论在什么条件下成立，必须沿用学院模板 template.pptx，不得改动母版配色与字体。",
+  "audience": "答辩委员会（评委专家）",
+  "venue": "学位答辩",
+  "time_minutes": 8,
+  "max_slides": 9,
+  "language": "en",
+  "title": "pH-Responsive Nanoparticles for Targeted Drug Delivery",
+  "template_file": "template.pptx.b64.txt",
+  "material": ["paper.md"],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "narrative_plan", "qa_prep", "script", "preview", "export_report",
+    "change_log", "result"
+  ]
+}

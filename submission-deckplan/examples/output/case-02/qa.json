@@ -1,0 +1,153 @@
+{
+  "schema": "qa-prep/v1",
+  "case_id": "deckplan-case-02",
+  "language": "en",
+  "counts": {
+    "total": 4,
+    "answerable": 4,
+    "unanswerable": 0,
+    "categories": [
+      "data",
+      "limitation",
+      "mechanism",
+      "method"
+    ],
+    "with_page": 4,
+    "with_backup": 3
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "data",
+      "label": "numbers",
+      "short": "numbers",
+      "question": "Under what condition was that number obtained, what were the repeats and controls?",
+      "why_asked": "reviewers check comparability before the claim",
+      "answer_points": [
+        "Cu-CHA-1wt：formulation = Cu-CHA-1wt",
+        "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor.",
+        "However, the long-term stability under fluctuating feed was not addressed."
+      ],
+      "answered_on_slide": 4,
+      "backup_slide": "BQ1",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "data_cell",
+          "source_file": "results.csv",
+          "column": "formulation",
+          "row": 0,
+          "value": "Cu-CHA-1wt",
+          "unit": ""
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 348,
+          "char_end": 426,
+          "quote": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+        },
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1039,
+          "char_end": 1113,
+          "quote": "However, the long-term stability under fluctuating feed was not addressed."
+        }
+      ],
+      "backup_key": "data",
+      "page_strength": "direct-quantitative",
+      "answer_verb": "shows",
+      "backup_page": 9
+    },
+    {
+      "id": "Q2",
+      "category": "mechanism",
+      "label": "mechanism",
+      "short": "mechanism",
+      "question": "Why does this method support the conclusion, and what is the key assumption?",
+      "why_asked": "the method page shows the design; the assumption still needs stating",
+      "answer_points": [
+        "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+      ],
+      "answered_on_slide": 3,
+      "backup_slide": "BQ2",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 348,
+          "char_end": 426,
+          "quote": "We synthesised a Cu-CHA zeolite catalyst and tested it in a fixed-bed reactor."
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    },
+    {
+      "id": "Q3",
+      "category": "limitation",
+      "label": "generalisation",
+      "short": "scope",
+      "question": "Does this hold outside the tested system or condition?",
+      "why_asked": "both defense and review ask where it stops",
+      "answer_points": [
+        "However, the long-term stability under fluctuating feed was not addressed."
+      ],
+      "answered_on_slide": 6,
+      "backup_slide": null,
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 1039,
+          "char_end": 1113,
+          "quote": "However, the long-term stability under fluctuating feed was not addressed."
+        }
+      ],
+      "backup_key": "limit",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows"
+    },
+    {
+      "id": "Q4",
+      "category": "method",
+      "label": "method detail",
+      "short": "detail",
+      "question": "What were the exact parameters, sample sizes and protocol steps?",
+      "why_asked": "detail kept off-stage is exactly what gets asked",
+      "answer_points": [
+        "Catalytic tests were performed at 250 degrees Celsius and 20 bar."
+      ],
+      "answered_on_slide": 3,
+      "backup_slide": "BQ2",
+      "answerable": true,
+      "evidence": [
+        {
+          "type": "text_span",
+          "source_file": "source_text",
+          "char_start": 427,
+          "char_end": 492,
+          "quote": "Catalytic tests were performed at 250 degrees Celsius and 20 bar."
+        }
+      ],
+      "backup_key": "method",
+      "page_strength": "direct-qualitative",
+      "answer_verb": "shows",
+      "backup_page": 10
+    }
+  ],
+  "unhandled_challenges": [
+    {
+      "challenge": "was that control necessary?",
+      "category": "control",
+      "handled": false,
+      "why": "no matching evidence; say it was not done"
+    }
+  ],
+  "policy": "Answers reuse numbers already on the page and sentences locatable in the material; if the material is silent, say 'not measured' and add no number."
+}

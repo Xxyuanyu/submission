@@ -1,0 +1,310 @@
+{
+  "schema": "result/v2",
+  "case_id": "deckplan-case-03",
+  "status": "complete",
+  "status_reason": "advisory warnings only: ['G17_template_fidelity', 'G18_layout_binding', 'G19_page_diff']",
+  "presentation": "presentation.pptx",
+  "slide_count": 10,
+  "stage_slide_count": 9,
+  "backup_slide_count": 1,
+  "audience": "项目评审专家",
+  "time_minutes": 15,
+  "goal": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+  "narrative_coverage": {
+    "roles_present": [
+      "background",
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 6,
+      "direct-quantitative": 2,
+      "inferred": 2
+    }
+  },
+  "plan": {
+    "goal_type": "review",
+    "goal_statement": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+    "checks_met": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "id": "C1",
+        "check": "开场一句话说清这次汇报的目标与听众收益",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "问题—方法—结果—结论主线齐全，且顺序服务听众",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 8,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "页面上的数字都能回到材料位置（图/表/字符区间）",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 5,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "结论强度不超过证据强度",
+        "needs": [
+          "strength"
+        ],
+        "slide": 8,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "局限或未测量项在台上明确说出",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "预判追问有对应页与口径一致的答法",
+        "needs": [
+          "qa"
+        ],
+        "slide": 5,
+        "met": true
+      }
+    ],
+    "audience": {
+      "label": "项目评审专家",
+      "prior_knowledge": "expert",
+      "care_about": [
+        "每个结论的证据等级",
+        "可复现性",
+        "未测量与不确定项"
+      ],
+      "evidence_depth": "deep",
+      "background_budget": "最多 1 页背景，占比 ≤ 15%"
+    },
+    "time": {
+      "total_minutes": 15.0,
+      "qa_reserve_minutes": 2.2,
+      "allocated_seconds": 765,
+      "actual_slide_count": 10
+    },
+    "beats": [
+      {
+        "beat": "open",
+        "role": "title",
+        "seconds": 35,
+        "claims": 0
+      },
+      {
+        "beat": "gap",
+        "role": "background",
+        "seconds": 65,
+        "claims": 1
+      },
+      {
+        "beat": "question",
+        "role": "question",
+        "seconds": 70,
+        "claims": 1
+      },
+      {
+        "beat": "approach",
+        "role": "method",
+        "seconds": 125,
+        "claims": 1
+      },
+      {
+        "beat": "evidence",
+        "role": "result",
+        "seconds": 150,
+        "claims": 1
+      },
+      {
+        "beat": "extend-result",
+        "role": "result",
+        "seconds": 150,
+        "claims": 1
+      },
+      {
+        "beat": "boundary",
+        "role": "limitation",
+        "seconds": 60,
+        "claims": 1
+      },
+      {
+        "beat": "takeaway",
+        "role": "conclusion",
+        "seconds": 80,
+        "claims": 1
+      },
+      {
+        "beat": "close",
+        "role": "closing",
+        "seconds": 30,
+        "claims": 0
+      }
+    ],
+    "cuts": [
+      {
+        "claim": "界面缺陷被认为是主要限制因素。",
+        "role": "question",
+        "why": "与已选页重复，避免背景挤占结果时间",
+        "destination": "omit",
+        "evidence": "source_text[91:106]"
+      },
+      {
+        "claim": "设置未钝化的对照器件，并进行弯折1000次循环测试。",
+        "role": "method",
+        "why": "方法细节留作答问，台上只留能复述的主干",
+        "destination": "backup",
+        "evidence": "source_text[145:171]"
+      },
+      {
+        "claim": "这一方法为可穿戴光伏提供了可能。",
+        "role": "conclusion",
+        "why": "结论/局限同类表述只保留一条，避免重复强调",
+        "destination": "omit",
+        "evidence": "source_text[244:260]"
+      }
+    ],
+    "cut_count": 3,
+    "backup_count": 1,
+    "evidence_strength_max": "direct-quantitative"
+  },
+  "qa": {
+    "counts": {
+      "total": 6,
+      "answerable": 5,
+      "unanswerable": 1,
+      "categories": [
+        "control",
+        "data",
+        "limitation",
+        "mechanism",
+        "method",
+        "novelty"
+      ],
+      "with_page": 6,
+      "with_backup": 3
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "data",
+        "question": "这个数字是在什么条件下得到的？重复了几次、对照是什么？",
+        "answered_on_slide": 5,
+        "backup_slide": null,
+        "answerable": true
+      },
+      {
+        "id": "Q2",
+        "category": "mechanism",
+        "question": "为什么这个方法能支撑这个结论？关键假设是什么？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ1",
+        "answerable": true
+      },
+      {
+        "id": "Q3",
+        "category": "control",
+        "question": "对照是怎么设的？有没有混杂因素没排除？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ1",
+        "answerable": true
+      },
+      {
+        "id": "Q4",
+        "category": "limitation",
+        "question": "这个结论能外推到别的体系或条件吗？",
+        "answered_on_slide": 7,
+        "backup_slide": null,
+        "answerable": true
+      },
+      {
+        "id": "Q5",
+        "category": "novelty",
+        "question": "和你之前或已有的方法比，差别在哪里？",
+        "answered_on_slide": 8,
+        "backup_slide": null,
+        "answerable": false
+      },
+      {
+        "id": "Q6",
+        "category": "method",
+        "question": "具体参数、样品量或流程细节是什么？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ1",
+        "answerable": true
+      }
+    ],
+    "unhandled_challenges": [],
+    "policy": "答问只用本页已讲的数字与材料里能定位的句子；材料没有的，说“未测量”，不补数字。"
+  },
+  "artifacts": {
+    "slides": "deck.json",
+    "evidence_map": "sources.json",
+    "narrative_plan": "plan.json",
+    "qa_prep": "qa.json",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "narrative_plan",
+    "qa_prep",
+    "script",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "check": {
+    "pass": 25,
+    "warn": 3,
+    "fail": 0
+  },
+  "mode": "build",
+  "template": null,
+  "page_diff": null,
+  "uncertainty": {
+    "notes": [
+      "Every on-slide claim is grounded to a char span, data cell or figure/table label in sources.json.",
+      "Speaker notes are a talk track (purpose / timing / transition), not a copy of the slide text.",
+      "Pages cut from the stage are kept as hidden backup pages; the cut list is in plan.json.",
+      "PDF/PNG preview backend and effective DPI are recorded in export_report.json."
+    ],
+    "missing_inputs": [],
+    "not_measured": []
+  },
+  "example_notice": "Example output produced by a real local run on the bundled demo material. Not an official case answer and not a platform score.",
+  "packaging": {
+    "bundle_format": "text files only (skill resource cap)",
+    "binaries": "presentation*.pptx and deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, with no .b64 suffix",
+    "template": "template.pptx / starting-deck.pptx ship the same way; ingest decodes them before use"
+  }
+}
