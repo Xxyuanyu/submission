@@ -1,0 +1,20 @@
+{
+  "case_id": "slidefit-case-01",
+  "task": "学位答辩：8 分钟，必须沿用学院模板 template.pptx（不得改动母版配色与字体）。标题是论文全名，较长；第 5 页要放论文 Figure 1 的释放曲线并保留图注与图号。",
+  "audience": "答辩委员会",
+  "venue": "学位答辩",
+  "time_minutes": 8,
+  "max_slides": 9,
+  "language": "en",
+  "title": "pH-Responsive Hydrazone-Linked Nanoparticles for Tumour-Selective Doxorubicin Delivery: Mechanism, Biodistribution and Therapeutic Window",
+  "template_file": "template.pptx.b64.txt",
+  "material": ["paper.md"],
+  "figures": [
+    {"file": "figure1.png", "role": "result", "caption": "Doxorubicin release at pH 5.5 vs pH 7.4 (mean of 3 repeats)"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "narrative_plan", "qa_prep", "fit_report", "figure_registry",
+    "template_map", "preview", "export_report", "change_log", "result"
+  ]
+}

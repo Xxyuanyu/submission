@@ -1,0 +1,16 @@
+{
+  "case_id": "slidefit-case-02",
+  "task": "组会进度汇报：12 分钟，没有模板，请自带母版与版式。结果页要用 results.csv 的数据画一张可编辑柱状图，并保证整册页码、标题位置、字号层级一致。",
+  "audience": "课题组组会",
+  "venue": "课题组组会",
+  "time_minutes": 12,
+  "max_slides": 11,
+  "language": "en",
+  "title": "Catalytic CO2 Conversion over Cu-Zeolite: Loading, Selectivity and Stability",
+  "material": ["paper.md", "results.csv"],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "narrative_plan", "qa_prep", "fit_report", "figure_registry",
+    "preview", "export_report", "change_log", "result"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "figure-registry/v1",
+  "case_id": "slidefit-case-03",
+  "count": 1,
+  "figures": [
+    {
+      "number": 1,
+      "page": 5,
+      "kind": "picture",
+      "caption": "弯折循环后的效率保持率（三次重复）",
+      "source": "figure1.png",
+      "aspect_preserved": true,
+      "scale": 1.0
+    }
+  ],
+  "images_available": [
+    "figure1.png"
+  ],
+  "note": "figures are numbered in page order; every page-level citation must use the number recorded here"
+}

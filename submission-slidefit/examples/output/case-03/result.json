@@ -1,0 +1,521 @@
+{
+  "schema": "result/v2",
+  "case_id": "slidefit-case-03",
+  "status": "complete",
+  "status_reason": "advisory warnings only: ['G19_page_diff', 'G35_export_parity']",
+  "presentation": "presentation.pptx",
+  "slide_count": 10,
+  "stage_slide_count": 8,
+  "backup_slide_count": 2,
+  "audience": "项目评审专家",
+  "time_minutes": 12,
+  "goal": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+  "narrative_coverage": {
+    "roles_present": [
+      "background",
+      "backup",
+      "closing",
+      "conclusion",
+      "limitation",
+      "method",
+      "question",
+      "result",
+      "title"
+    ],
+    "content_pages": 9,
+    "with_evidence": 8,
+    "with_notes": 10,
+    "strengths": {
+      "direct-qualitative": 7,
+      "direct-quantitative": 1,
+      "inferred": 2
+    }
+  },
+  "plan": {
+    "goal_type": "review",
+    "goal_statement": "本次项目评审的目标：让评审判断结论的证据强度与可复现性，而不是被叙事说服。",
+    "checks_met": 6,
+    "checks_total": 6,
+    "checks": [
+      {
+        "id": "C1",
+        "check": "开场一句话说清这次汇报的目标与听众收益",
+        "needs": [
+          "title",
+          "statement"
+        ],
+        "slide": 1,
+        "met": true
+      },
+      {
+        "id": "C2",
+        "check": "问题—方法—结果—结论主线齐全，且顺序服务听众",
+        "needs": [
+          "backbone"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C3",
+        "check": "页面上的数字都能回到材料位置（图/表/字符区间）",
+        "needs": [
+          "numbers"
+        ],
+        "slide": 5,
+        "met": true
+      },
+      {
+        "id": "C4",
+        "check": "结论强度不超过证据强度",
+        "needs": [
+          "strength"
+        ],
+        "slide": 7,
+        "met": true
+      },
+      {
+        "id": "C5",
+        "check": "局限或未测量项在台上明确说出",
+        "needs": [
+          "limitation"
+        ],
+        "slide": 6,
+        "met": true
+      },
+      {
+        "id": "C6",
+        "check": "预判追问有对应页与口径一致的答法",
+        "needs": [
+          "qa"
+        ],
+        "slide": 5,
+        "met": true
+      }
+    ],
+    "audience": {
+      "label": "项目评审专家",
+      "prior_knowledge": "expert",
+      "care_about": [
+        "每个结论的证据等级",
+        "可复现性",
+        "未测量与不确定项"
+      ],
+      "evidence_depth": "deep",
+      "background_budget": "最多 1 页背景，占比 ≤ 15%"
+    },
+    "time": {
+      "total_minutes": 12.0,
+      "qa_reserve_minutes": 1.8,
+      "allocated_seconds": 615,
+      "actual_slide_count": 10
+    },
+    "beats": [
+      {
+        "beat": "open",
+        "role": "title",
+        "seconds": 35,
+        "claims": 0
+      },
+      {
+        "beat": "gap",
+        "role": "background",
+        "seconds": 65,
+        "claims": 1
+      },
+      {
+        "beat": "question",
+        "role": "question",
+        "seconds": 70,
+        "claims": 1
+      },
+      {
+        "beat": "approach",
+        "role": "method",
+        "seconds": 125,
+        "claims": 1
+      },
+      {
+        "beat": "evidence",
+        "role": "result",
+        "seconds": 150,
+        "claims": 1
+      },
+      {
+        "beat": "boundary",
+        "role": "limitation",
+        "seconds": 60,
+        "claims": 1
+      },
+      {
+        "beat": "takeaway",
+        "role": "conclusion",
+        "seconds": 80,
+        "claims": 1
+      },
+      {
+        "beat": "close",
+        "role": "closing",
+        "seconds": 30,
+        "claims": 0
+      }
+    ],
+    "cuts": [
+      {
+        "claim": "界面缺陷被认为是主要限制因素。",
+        "role": "question",
+        "why": "与已选页重复，避免背景挤占结果时间",
+        "destination": "omit",
+        "evidence": "source_text[91:106]"
+      },
+      {
+        "claim": "设置未钝化的对照器件，并进行弯折1000次循环测试。",
+        "role": "method",
+        "why": "方法细节留作答问，台上只留能复述的主干",
+        "destination": "backup",
+        "evidence": "source_text[145:171]"
+      },
+      {
+        "claim": "器件的光电转换效率达到23.4%。",
+        "role": "result",
+        "why": "同类结果已上页，细节数字留作答问备用",
+        "destination": "backup",
+        "evidence": "source_text[175:192]"
+      },
+      {
+        "claim": "这一方法为可穿戴光伏提供了可能。",
+        "role": "conclusion",
+        "why": "结论/局限同类表述只保留一条，避免重复强调",
+        "destination": "omit",
+        "evidence": "source_text[244:260]"
+      }
+    ],
+    "cut_count": 4,
+    "backup_count": 2,
+    "evidence_strength_max": "direct-quantitative"
+  },
+  "qa": {
+    "counts": {
+      "total": 6,
+      "answerable": 5,
+      "unanswerable": 1,
+      "categories": [
+        "control",
+        "data",
+        "limitation",
+        "mechanism",
+        "method",
+        "novelty"
+      ],
+      "with_page": 6,
+      "with_backup": 5
+    },
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "data",
+        "question": "这个数字是在什么条件下得到的？重复了几次、对照是什么？",
+        "answered_on_slide": 5,
+        "backup_slide": "BQ1",
+        "answerable": true
+      },
+      {
+        "id": "Q2",
+        "category": "mechanism",
+        "question": "为什么这个方法能支撑这个结论？关键假设是什么？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      },
+      {
+        "id": "Q3",
+        "category": "control",
+        "question": "对照是怎么设的？有没有混杂因素没排除？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      },
+      {
+        "id": "Q4",
+        "category": "limitation",
+        "question": "这个结论能外推到别的体系或条件吗？",
+        "answered_on_slide": 6,
+        "backup_slide": null,
+        "answerable": true
+      },
+      {
+        "id": "Q5",
+        "category": "novelty",
+        "question": "和你之前或已有的方法比，差别在哪里？",
+        "answered_on_slide": 7,
+        "backup_slide": "BQ1",
+        "answerable": false
+      },
+      {
+        "id": "Q6",
+        "category": "method",
+        "question": "具体参数、样品量或流程细节是什么？",
+        "answered_on_slide": 4,
+        "backup_slide": "BQ2",
+        "answerable": true
+      }
+    ],
+    "unhandled_challenges": [],
+    "policy": "答问只用本页已讲的数字与材料里能定位的句子；材料没有的，说“未测量”，不补数字。"
+  },
+  "formatting": {
+    "fit": {
+      "rule": "largest size in the ladder whose wrapped text fits 97% of the placeholder box; never below 12 pt; overflow splits the page",
+      "ladder": [
+        24,
+        22,
+        20,
+        18,
+        16,
+        14,
+        12
+      ],
+      "min_pt": 12,
+      "splits": 0,
+      "stepped_pages": 0,
+      "body_sizes_used": [
+        24
+      ],
+      "max_fill_ratio": 0.1,
+      "pages": [
+        {
+          "page": 2,
+          "title": "背景与缺口",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 3,
+          "title": "研究问题",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 4,
+          "title": "方法",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 5,
+          "title": "核心结果",
+          "box_mm": [
+            151.3,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 6,
+          "title": "局限与展望",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 7,
+          "title": "结论",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.1,
+          "status": "fits"
+        },
+        {
+          "page": 8,
+          "title": "提问与追问",
+          "box_mm": [
+            302.7,
+            140.5
+          ],
+          "title_pt": 28,
+          "body_pt": 24,
+          "ratio": 0.0,
+          "status": "fits"
+        }
+      ]
+    },
+    "figures": {
+      "count": 1,
+      "figures": [
+        {
+          "number": 1,
+          "page": 5,
+          "kind": "picture",
+          "caption": "弯折循环后的效率保持率（三次重复）",
+          "source": "figure1.png",
+          "aspect_preserved": true,
+          "scale": 1.0
+        }
+      ],
+      "images_available": [
+        "figure1.png"
+      ]
+    },
+    "parity": "backend=matplotlib carries no CJK glyphs: latin coverage=1.00, page count 10/10; a CJK-capable office renderer is required for a faithful export",
+    "template_map": {
+      "file": "template.pptx.b64.txt",
+      "slide_size_emu": {
+        "cx": 12192120,
+        "cy": 6858000,
+        "type": "screen16x9"
+      },
+      "theme_colors": {
+        "dk1": "1A2430",
+        "lt1": "FFFFFF",
+        "dk2": "4A5568",
+        "lt2": "E7E6E6",
+        "accent1": "B5651D",
+        "accent2": "2C5F7C",
+        "accent3": "A5A5A5",
+        "accent4": "FFC000",
+        "accent5": "5B9BD5",
+        "accent6": "70AD47",
+        "hlink": "0563C1",
+        "folHlink": "954F72"
+      },
+      "theme_fonts": {
+        "major": {
+          "latin": "Georgia",
+          "ea": "Microsoft YaHei"
+        },
+        "minor": {
+          "latin": "Georgia",
+          "ea": "Microsoft YaHei"
+        }
+      },
+      "layouts": [
+        "Title Slide",
+        "Title and Content",
+        "Two Content",
+        "Section Header",
+        "Closing"
+      ],
+      "masters": 1,
+      "template_valid": true
+    }
+  },
+  "artifacts": {
+    "editable_presentation": "presentation.pptx.b64.txt",
+    "speaker_notes": "presentation.pptx.b64.txt",
+    "fit_report": "fit_report.json",
+    "figure_registry": "figures.json",
+    "template_map": "result.json",
+    "result": "result.json"
+  },
+  "output_contract": [
+    "editable_presentation",
+    "slides",
+    "evidence_map",
+    "speaker_notes",
+    "narrative_plan",
+    "qa_prep",
+    "fit_report",
+    "figure_registry",
+    "template_map",
+    "preview",
+    "export_report",
+    "change_log",
+    "result"
+  ],
+  "unmapped_contract_fields": {},
+  "check": {
+    "pass": 33,
+    "warn": 2,
+    "fail": 0
+  },
+  "mode": "apply_template",
+  "template": {
+    "file": "template.pptx.b64.txt",
+    "slide_size_emu": {
+      "cx": 12192120,
+      "cy": 6858000,
+      "type": "screen16x9"
+    },
+    "theme_colors": {
+      "dk1": "1A2430",
+      "lt1": "FFFFFF",
+      "dk2": "4A5568",
+      "lt2": "E7E6E6",
+      "accent1": "B5651D",
+      "accent2": "2C5F7C",
+      "accent3": "A5A5A5",
+      "accent4": "FFC000",
+      "accent5": "5B9BD5",
+      "accent6": "70AD47",
+      "hlink": "0563C1",
+      "folHlink": "954F72"
+    },
+    "theme_fonts": {
+      "major": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      },
+      "minor": {
+        "latin": "Georgia",
+        "ea": "Microsoft YaHei"
+      }
+    },
+    "layouts": [
+      "Title Slide",
+      "Title and Content",
+      "Two Content",
+      "Section Header",
+      "Closing"
+    ],
+    "masters": 1,
+    "template_valid": true
+  },
+  "page_diff": null,
+  "uncertainty": {
+    "notes": [
+      "Every on-slide claim is grounded to a char span, data cell or figure/table label in sources.json.",
+      "Speaker notes are a talk track (purpose / timing / transition), not a copy of the slide text.",
+      "Pages cut from the stage are kept as hidden backup pages; the cut list is in plan.json.",
+      "PDF/PNG preview backend and effective DPI are recorded in export_report.json."
+    ],
+    "missing_inputs": [],
+    "not_measured": []
+  },
+  "example_notice": "Example output from a real local run on the bundled demo material. Not an official case answer and not a platform score.",
+  "packaging": {
+    "bundle_format": "text files only (skill resource cap)",
+    "binaries": "presentation.pptx / deck-preview.png ship as <name>.b64.txt (base64 of the byte-identical artefact); sha256 recorded per file",
+    "runtime_output_dir": "a real run writes every artefact named in output_contract as a live file, with no .b64 suffix",
+    "template_and_figure": "template.pptx and figure1.png ship the same way; ingest and media decode them before use"
+  }
+}

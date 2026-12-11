@@ -1,0 +1,18 @@
+{
+  "schema": "figure-registry/v1",
+  "case_id": "slidefit-case-02",
+  "count": 1,
+  "figures": [
+    {
+      "number": 1,
+      "page": 4,
+      "kind": "chart",
+      "caption": "Conversion percent by formulation",
+      "source": "table",
+      "aspect_preserved": null,
+      "scale": 1.0
+    }
+  ],
+  "images_available": [],
+  "note": "figures are numbered in page order; every page-level citation must use the number recorded here"
+}

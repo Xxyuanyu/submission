@@ -1,0 +1,138 @@
+{
+  "schema": "fit-report/v1",
+  "case_id": "slidefit-case-01",
+  "rule": "largest size in the ladder whose wrapped text fits 97% of the placeholder box; never below 12 pt; overflow splits the page",
+  "ladder": [
+    24,
+    22,
+    20,
+    18,
+    16,
+    14,
+    12
+  ],
+  "min_pt": 12,
+  "splits": 0,
+  "stepped_pages": 0,
+  "pages": [
+    {
+      "page": 2,
+      "title": "Background & Gap",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 3,
+      "title": "The Question",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 4,
+      "title": "Approach",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 5,
+      "title": "Key Result",
+      "box_mm": [
+        151.3,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 18,
+      "hero_pt": 22,
+      "ratio": 0.07,
+      "status": "fits",
+      "ladder": [
+        18
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 6,
+      "title": "Limits & Outlook",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 7,
+      "title": "Conclusion",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 8,
+      "title": "Questions",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": null,
+      "ratio": 0.0,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    }
+  ]
+}

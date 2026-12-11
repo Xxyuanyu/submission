@@ -1,0 +1,186 @@
+{
+  "schema": "check-report/v1",
+  "case_id": "slidefit-case-01",
+  "gates": [
+    {
+      "gate": "G01_pptx_valid",
+      "status": "pass",
+      "detail": "valid OOXML presentation package"
+    },
+    {
+      "gate": "G02_parts_present",
+      "status": "pass",
+      "detail": "core parts present=True"
+    },
+    {
+      "gate": "G03_master_layouts",
+      "status": "pass",
+      "detail": "masters=1 layouts=5"
+    },
+    {
+      "gate": "G04_editable_text",
+      "status": "pass",
+      "detail": "editable <a:t> runs=49"
+    },
+    {
+      "gate": "G05_notes_present",
+      "status": "pass",
+      "detail": "notes slides=12 text runs=24"
+    },
+    {
+      "gate": "G06_page_claims",
+      "status": "pass",
+      "detail": "titled pages=11/11"
+    },
+    {
+      "gate": "G07_evidence_mapping",
+      "status": "pass",
+      "detail": "pages with evidence=9/11"
+    },
+    {
+      "gate": "G08_narrative_coverage",
+      "status": "pass",
+      "detail": "roles present=['conclusion', 'method', 'question', 'result']"
+    },
+    {
+      "gate": "G09_slide_budget",
+      "status": "pass",
+      "detail": "stage slides=8 cap=9 (backup=3)"
+    },
+    {
+      "gate": "G10_preview_pdf",
+      "status": "pass",
+      "detail": "pdf exists=True bytes=53943"
+    },
+    {
+      "gate": "G11_preview_png",
+      "status": "pass",
+      "detail": "preview png exists=True"
+    },
+    {
+      "gate": "G12_source_edit",
+      "status": "pass",
+      "detail": "structural/notes preserved=True"
+    },
+    {
+      "gate": "G13_grounding_span",
+      "status": "pass",
+      "detail": "prose claims with in-range spans=15/15"
+    },
+    {
+      "gate": "G14_units_preserved",
+      "status": "pass",
+      "detail": "data claims=0 (unit inferred from column)"
+    },
+    {
+      "gate": "G15_determinism",
+      "status": "pass",
+      "detail": "pptx sha stable across two runs=True"
+    },
+    {
+      "gate": "G16_contract_fields",
+      "status": "pass",
+      "detail": "all mapped fields present; unrecognised names passed through=[]"
+    },
+    {
+      "gate": "G17_template_fidelity",
+      "status": "pass",
+      "detail": "template parts preserved 13/13",
+      "changed": []
+    },
+    {
+      "gate": "G18_layout_binding",
+      "status": "pass",
+      "detail": "slides bound to template layouts: 11, unbound 0",
+      "unbound": []
+    },
+    {
+      "gate": "G19_page_diff",
+      "status": "warn",
+      "detail": "no starting deck; per-page diff not required"
+    },
+    {
+      "gate": "G20_inplace_edit_safety",
+      "status": "pass",
+      "detail": "no in-place deck edit on a template; nothing to damage"
+    },
+    {
+      "gate": "G21_goal_checks",
+      "status": "pass",
+      "detail": "goal=defense checks met 6/6"
+    },
+    {
+      "gate": "G22_one_claim_per_page",
+      "status": "pass",
+      "detail": "pages violating=[]"
+    },
+    {
+      "gate": "G23_notes_not_repeat",
+      "status": "pass",
+      "detail": "pages where notes echo the slide=[]"
+    },
+    {
+      "gate": "G24_time_budget",
+      "status": "pass",
+      "detail": "allocated=405s speaking=408s longest_page=100s"
+    },
+    {
+      "gate": "G25_qa_coverage",
+      "status": "pass",
+      "detail": "questions=6 (need 4) categories=['control', 'data', 'limitation', 'mechanism', 'method', 'novelty'] with_page=6 with_evidence=6"
+    },
+    {
+      "gate": "G26_audience_fit",
+      "status": "pass",
+      "detail": "prior=expert background_pages=1 glossary=4"
+    },
+    {
+      "gate": "G27_cuts_trace",
+      "status": "pass",
+      "detail": "cuts=8 backup_pages=3 unexplained=0"
+    },
+    {
+      "gate": "G28_strength_honesty",
+      "status": "pass",
+      "detail": "max_evidence=direct-quantitative offenders=[]"
+    },
+    {
+      "gate": "G29_placeholder_binding",
+      "status": "pass",
+      "detail": "placeholders checked=22 orphan=[]"
+    },
+    {
+      "gate": "G30_text_fits",
+      "status": "pass",
+      "detail": "pages=7 overfull=0 below_min=0 splits=0"
+    },
+    {
+      "gate": "G31_title_fits",
+      "status": "pass",
+      "detail": "titles over 3 lines=[]"
+    },
+    {
+      "gate": "G32_figure_aspect",
+      "status": "pass",
+      "detail": "pictures=1 distorted=[]"
+    },
+    {
+      "gate": "G33_figure_citation",
+      "status": "pass",
+      "detail": "figures=[1] cited=[] dangling=[]"
+    },
+    {
+      "gate": "G34_batch_consistency",
+      "status": "pass",
+      "detail": "title geometries=1 page_numbers=[1, 2, 3, 4, 5, 6] missing=[]"
+    },
+    {
+      "gate": "G35_export_parity",
+      "status": "pass",
+      "detail": "text coverage=0.82 pdf_pages=11 slides=11 backend=matplotlib"
+    }
+  ],
+  "pass": 34,
+  "warn": 1,
+  "fail": 0
+}

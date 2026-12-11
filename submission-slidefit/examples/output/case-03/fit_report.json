@@ -1,0 +1,138 @@
+{
+  "schema": "fit-report/v1",
+  "case_id": "slidefit-case-03",
+  "rule": "largest size in the ladder whose wrapped text fits 97% of the placeholder box; never below 12 pt; overflow splits the page",
+  "ladder": [
+    24,
+    22,
+    20,
+    18,
+    16,
+    14,
+    12
+  ],
+  "min_pt": 12,
+  "splits": 0,
+  "stepped_pages": 0,
+  "pages": [
+    {
+      "page": 2,
+      "title": "背景与缺口",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 3,
+      "title": "研究问题",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 4,
+      "title": "方法",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 5,
+      "title": "核心结果",
+      "box_mm": [
+        151.3,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 6,
+      "title": "局限与展望",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 7,
+      "title": "结论",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": 30,
+      "ratio": 0.1,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    },
+    {
+      "page": 8,
+      "title": "提问与追问",
+      "box_mm": [
+        302.7,
+        140.5
+      ],
+      "title_pt": 28,
+      "body_pt": 24,
+      "hero_pt": null,
+      "ratio": 0.0,
+      "status": "fits",
+      "ladder": [
+        24
+      ],
+      "title_lines": 1
+    }
+  ]
+}

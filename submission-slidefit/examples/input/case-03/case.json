@@ -1,0 +1,20 @@
+{
+  "case_id": "slidefit-case-03",
+  "task": "项目评审：12 分钟，中文材料，沿用 template.pptx。第 5 页要放弯折稳定性图（figure1.png），图号与图注统一，页码与标题位置整册一致。",
+  "audience": "项目评审专家",
+  "venue": "项目评审会",
+  "time_minutes": 12,
+  "max_slides": 10,
+  "language": "zh",
+  "title": "柔性钙钛矿太阳能电池的界面工程与弯折稳定性",
+  "template_file": "template.pptx.b64.txt",
+  "material": ["paper_zh.md"],
+  "figures": [
+    {"file": "figure1.png", "role": "result", "caption": "弯折循环后的效率保持率（三次重复）"}
+  ],
+  "output_contract": [
+    "editable_presentation", "slides", "evidence_map", "speaker_notes",
+    "narrative_plan", "qa_prep", "fit_report", "figure_registry",
+    "template_map", "preview", "export_report", "change_log", "result"
+  ]
+}

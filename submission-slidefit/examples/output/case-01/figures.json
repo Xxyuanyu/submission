@@ -1,0 +1,20 @@
+{
+  "schema": "figure-registry/v1",
+  "case_id": "slidefit-case-01",
+  "count": 1,
+  "figures": [
+    {
+      "number": 1,
+      "page": 5,
+      "kind": "picture",
+      "caption": "Doxorubicin release at pH 5.5 vs pH 7.4 (mean of 3 repeats)",
+      "source": "figure1.png",
+      "aspect_preserved": true,
+      "scale": 1.0
+    }
+  ],
+  "images_available": [
+    "figure1.png"
+  ],
+  "note": "figures are numbered in page order; every page-level citation must use the number recorded here"
+}
