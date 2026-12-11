@@ -67,6 +67,33 @@ def _shape_geom(xml: bytes, name: str):
             "cx": int(ext.group(1)), "cy": int(ext.group(2))}
 
 
+def _pdf_structure(data: bytes) -> dict:
+    """Header, xref entries that point at real objects, trailer, and page count."""
+    if data[:5] != b"%PDF-":
+        return {"ok": False, "pages": 0, "xref_ok": False, "trailer_ok": False,
+                "bad_offsets": -1}
+    xref_pos = data.rfind(b"startxref")
+    xref_ok = xref_pos > 0
+    bad = 0
+    if xref_ok:
+        m = re.search(rb"startxref\s+(\d+)", data[xref_pos:xref_pos + 40])
+        if not m:
+            xref_ok = False
+        else:
+            start = int(m.group(1))
+            xref_ok = data[start:start + 4] == b"xref"
+            body = data[start:start + 400000]
+            for om in re.finditer(rb"(\d{10}) (\d{5}) n", body):
+                off = int(om.group(1))
+                if not data[off:off + 40].split(b" ")[0].isdigit():
+                    bad += 1
+    trailer_ok = b"trailer" in data and b"/Root" in data
+    pages = max(0, data.count(b"/Type /Page") - data.count(b"/Type /Pages"))
+    return {"ok": xref_ok and trailer_ok and bad == 0 and pages > 0,
+            "pages": pages, "xref_ok": xref_ok, "trailer_ok": trailer_ok,
+            "bad_offsets": bad}
+
+
 def _png_size(data: bytes):
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("not a png")
@@ -188,11 +215,19 @@ def check(work: Path, out: Path) -> dict:
           "stage slides=%d cap=%s (backup=%d)"
           % (stage_n, mx, n_slides - stage_n))
 
-    # G10: preview pdf
+    # G10: the PDF must be a structurally sound document, not just ".pdf" bytes
     pdf = out / "deck.pdf"
-    pdf_ok = pdf.exists() and pdf.stat().st_size > 1000 and pdf.read_bytes()[:4] == b"%PDF"
-    _gate(results, "G10_preview_pdf", pdf_ok,
-          "pdf exists=%s bytes=%d" % (pdf.exists(), pdf.stat().st_size if pdf.exists() else 0))
+    pdf_ok, pdf_detail = False, "missing"
+    if pdf.exists():
+        try:
+            doc = _pdf_structure(pdf.read_bytes())
+            pdf_ok = doc["ok"] and doc["pages"] == n_slides
+            pdf_detail = ("pages=%d/%d xref=%s trailer=%s dangling_offsets=%d bytes=%d"
+                          % (doc["pages"], n_slides, doc["xref_ok"], doc["trailer_ok"],
+                             doc["bad_offsets"], len(pdf.read_bytes())))
+        except Exception as exc:
+            pdf_detail = "unreadable: %s" % str(exc)[:60]
+    _gate(results, "G10_preview_pdf", pdf_ok, pdf_detail)
 
     # G11: preview png - right canvas, right aspect, and actual ink
     png = out / "deck-preview.png"

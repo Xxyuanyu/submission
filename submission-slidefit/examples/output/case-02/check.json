@@ -50,7 +50,7 @@
     {
       "gate": "G10_preview_pdf",
       "status": "pass",
-      "detail": "pdf exists=True bytes=512708"
+      "detail": "pages=10/10 xref=True trailer=True dangling_offsets=0 bytes=512708"
     },
     {
       "gate": "G11_preview_png",
