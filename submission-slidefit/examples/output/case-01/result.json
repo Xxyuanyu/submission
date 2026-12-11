@@ -309,6 +309,7 @@
       "stepped_pages": 0,
       "body_sizes_used": [
         18,
+        22,
         24
       ],
       "max_fill_ratio": 0.1,
@@ -369,8 +370,8 @@
             140.5
           ],
           "title_pt": 28,
-          "body_pt": 24,
-          "ratio": 0.1,
+          "body_pt": 22,
+          "ratio": 0.09,
           "status": "fits"
         },
         {
@@ -381,8 +382,8 @@
             140.5
           ],
           "title_pt": 28,
-          "body_pt": 24,
-          "ratio": 0.1,
+          "body_pt": 22,
+          "ratio": 0.09,
           "status": "fits"
         },
         {
@@ -416,7 +417,7 @@
         "figure1.png"
       ]
     },
-    "parity": "text coverage=0.82 pdf_pages=11 slides=11 backend=matplotlib",
+    "parity": "raster export from pptx: pages=11/11 pdf_images=11 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc",
     "template_map": {
       "file": "template.pptx.b64.txt",
       "slide_size_emu": {

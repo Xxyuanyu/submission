@@ -58,7 +58,7 @@
       ],
       "title_pt": 28,
       "body_pt": 24,
-      "hero_pt": 30,
+      "hero_pt": 28,
       "ratio": 0.1,
       "status": "fits",
       "ladder": [
@@ -91,12 +91,12 @@
         140.5
       ],
       "title_pt": 28,
-      "body_pt": 24,
-      "hero_pt": 30,
-      "ratio": 0.1,
+      "body_pt": 22,
+      "hero_pt": 26,
+      "ratio": 0.09,
       "status": "fits",
       "ladder": [
-        24
+        22
       ],
       "title_lines": 1
     },
@@ -108,12 +108,12 @@
         140.5
       ],
       "title_pt": 28,
-      "body_pt": 24,
-      "hero_pt": 30,
-      "ratio": 0.1,
+      "body_pt": 22,
+      "hero_pt": 26,
+      "ratio": 0.09,
       "status": "fits",
       "ladder": [
-        24
+        22
       ],
       "title_lines": 1
     },

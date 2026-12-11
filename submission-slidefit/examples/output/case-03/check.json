@@ -50,12 +50,12 @@
     {
       "gate": "G10_preview_pdf",
       "status": "pass",
-      "detail": "pdf exists=True bytes=107781"
+      "detail": "pdf exists=True bytes=436586"
     },
     {
       "gate": "G11_preview_png",
       "status": "pass",
-      "detail": "preview png exists=True"
+      "detail": "size=1600x900 ratio=1.778 ink=0.047"
     },
     {
       "gate": "G12_source_edit",
@@ -176,11 +176,11 @@
     },
     {
       "gate": "G35_export_parity",
-      "status": "warn",
-      "detail": "backend=matplotlib carries no CJK glyphs: latin coverage=1.00, page count 10/10; a CJK-capable office renderer is required for a faithful export"
+      "status": "pass",
+      "detail": "raster export from pptx: pages=10/10 pdf_images=10 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc"
     }
   ],
-  "pass": 33,
-  "warn": 2,
+  "pass": 34,
+  "warn": 1,
   "fail": 0
 }

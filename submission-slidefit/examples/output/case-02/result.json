@@ -322,8 +322,8 @@
             94.5
           ],
           "title_pt": 28,
-          "body_pt": 20,
-          "ratio": 0.13,
+          "body_pt": 18,
+          "ratio": 0.12,
           "status": "fits"
         },
         {
@@ -358,8 +358,8 @@
             94.5
           ],
           "title_pt": 28,
-          "body_pt": 24,
-          "ratio": 0.15,
+          "body_pt": 20,
+          "ratio": 0.13,
           "status": "fits"
         },
         {
@@ -403,7 +403,7 @@
       ],
       "images_available": []
     },
-    "parity": "text coverage=0.89 pdf_pages=10 slides=10 backend=matplotlib",
+    "parity": "raster export from pptx: pages=10/10 pdf_images=10 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc",
     "template_map": null
   },
   "artifacts": {

@@ -229,6 +229,26 @@ def _try_matplotlib(deck, out_dir):
     return {"backend": "matplotlib"}
 
 
+def _try_pptx_raster(pptx_path, out_dir):
+    """Paint the finished .pptx back to images and build the PDF from them.
+
+    This is the honest fallback when no office renderer exists: the preview is
+    derived from the deliverable (shape positions, run sizes/colours, embedded
+    media, real CJK glyphs), not from a second interpretation of the deck spec.
+    """
+    try:
+        import pptx_render
+    except Exception:
+        return None
+    try:
+        rep = pptx_render.render_pages(Path(pptx_path), Path(out_dir))
+    except Exception:
+        return None
+    if not rep.get("ok"):
+        return None
+    return rep
+
+
 def _stdlib_pdf(deck, out_dir):
     p = _PDF(W_PT, H_PT)
     for i, s in enumerate(deck.get("slides") or [], 1):
@@ -309,6 +329,11 @@ def render(deck, pptx_path, work_dir, out_dir):
     pages = deck.get("slide_count") or len(deck.get("slides") or [])
 
     info = _try_libreoffice(pptx_path, out_dir)
+    raster = None
+    if info is None:
+        raster = _try_pptx_raster(pptx_path, out_dir)
+        if raster is not None:
+            info = {"backend": raster["backend"]}
     if info is None:
         info = _try_matplotlib(deck, out_dir)
     if info is None:
@@ -325,8 +350,11 @@ def render(deck, pptx_path, work_dir, out_dir):
     )
     cjk_family = _cjk_family() if info["backend"] in ("libreoffice", "matplotlib") else None
     report = {
-        "schema": "export-report/v2",
+        "schema": "export-report/v3",
         "backend": info["backend"],
+        "export_source": ("rendered from the written .pptx (shape geometry, runs, media)"
+                          if raster else
+                          "rendered by an office/matplotlib renderer from the deck spec"),
         "page_size_mm": {"width": W_MM, "height": H_MM},
         "slide_count": pages,
         "stage_slide_count": deck.get("stage_slide_count") or pages,
@@ -336,11 +364,32 @@ def render(deck, pptx_path, work_dir, out_dir):
         "pdf": "deck.pdf",
         "pdf_bytes": pdf.stat().st_size if pdf.exists() else 0,
         "pdf_sha256": _sha(pdf) if pdf.exists() else "",
-        "font_embedded": info["backend"] in ("libreoffice", "matplotlib"),
+        "font_embedded": info["backend"] in ("libreoffice", "matplotlib", "pptx-raster"),
+        "cjk_glyphs_available": raster is not None and bool(raster.get("font")),
+        "raster_font": (raster or {}).get("font"),
+        "raster_scale_px": (raster or {}).get("slide_px"),
+        "text_layer": (None if raster else "vector"),
         "png_pages": 0,
         "needs_cjk_glyphs": needs_cjk,
         "cjk_font_family": cjk_family,
     }
+    if raster:
+        first = out_dir / (raster["pages"][0]["png"] if raster.get("pages") else "")
+        if first.exists():
+            shutil.copyfile(first, out_dir / "deck-preview.png")
+            report["preview_png"] = "deck-preview.png"
+            report["preview_png_bytes"] = (out_dir / "deck-preview.png").stat().st_size
+            report["preview_png_sha256"] = _sha(out_dir / "deck-preview.png")
+            report["preview_png_size"] = "x".join(str(v) for v in raster["slide_px"])
+            report["png_pages"] = len(raster.get("pages") or [])
+            report["page_pngs"] = [p["png"] for p in raster.get("pages") or []]
+            report["pages"] = raster.get("pages")
+            report["png_note"] = ("One PNG per slide, rasterised from presentation.pptx; "
+                                  "page 1 is copied to deck-preview.png.")
+            report["pdf_from_pages"] = True
+            report["pdf_pages"] = len(raster.get("pages") or [])
+            dump_json(out_dir / "export_report.json", report)
+            return report
     # Real PNG preview of slide 1 drawn from deck content.
     made_png = _pil_preview(deck, out_dir)
     if made_png:

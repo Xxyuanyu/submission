@@ -554,17 +554,22 @@ def build_pptx(spec: dict, out_path: Path) -> dict:
         accent = s.get("accent") or colors["accent1"]
         shapes = []
         if layout in ("title", "section"):
-            t = s.get("title", "")
-            shapes.append(_shape(sid, "Title", mm_to_emu(20),
-                                 mm_to_emu(50 if layout == "title" else 60),
-                                 W - mm_to_emu(40), mm_to_emu(45),
-                                 _txbody(wrap_lines(t, 250, 36, True), size_pt=36,
-                                         color=accent, bold=True, anchor="ctr"), ph="title"))
+            t = str(s.get("title") or "")
+            cov = s.get("cover") or {}
+            top = float(cov.get("title_top_mm") or (50 if layout == "title" else 60))
+            box_h = float(cov.get("title_box_h_mm") or 45)
+            pt = int(cov.get("title_pt") or s.get("title_pt") or 36)
+            tw_mm = (W - mm_to_emu(40)) / float(mm_to_emu(1))
+            shapes.append(_shape(sid, "Title", mm_to_emu(20), mm_to_emu(top),
+                                 W - mm_to_emu(40), mm_to_emu(box_h),
+                                 _txbody(wrap_lines(t, tw_mm, pt, True), size_pt=pt,
+                                         color=accent, bold=True), ph="title"))
             sid += 1
             if s.get("subtitle"):
-                shapes.append(_shape(sid, "Subtitle", mm_to_emu(20), mm_to_emu(100),
+                sub_top = float(cov.get("subtitle_top_mm") or (top + box_h + 6))
+                shapes.append(_shape(sid, "Subtitle", mm_to_emu(20), mm_to_emu(sub_top),
                                      W - mm_to_emu(40), mm_to_emu(30),
-                                     _txbody(wrap_lines(s["subtitle"], 250, 20),
+                                     _txbody(wrap_lines(s["subtitle"], tw_mm, 20),
                                              size_pt=20, color=colors["dk2"]), ph="subTitle"))
                 sid += 1
             shapes.append(_shape(sid, "PageNo", W - mm_to_emu(28), H - mm_to_emu(13),
@@ -645,6 +650,9 @@ def build_pptx(spec: dict, out_path: Path) -> dict:
                                          color=colors["dk2"], align="r")))
             sid += 1
             ev = s.get("evidence") or []
+            if any(str(b).startswith(("Evidence:", "证据："))
+                   for b in (" ".join(str(x) for x in (s.get("bullets") or [])),)):
+                ev = []  # already stated as a bullet; a footer copy is noise
             if ev:
                 shapes.append(_shape(sid, "Evidence", mm_to_emu(18), H - mm_to_emu(20),
                                      W - mm_to_emu(36), mm_to_emu(12),

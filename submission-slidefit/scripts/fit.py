@@ -21,21 +21,80 @@ import re
 
 from _common import MM_PER_PT, text_width_mm
 
+# One measuring engine for the plan and for the export renderer: if the plan
+# wraps at a different width than the renderer, the "measured fit" is fiction.
+_PX_PER_PT = 10.0
+_MM_TO_PX = _PX_PER_PT * 72.0 / 25.4
+_FONT_CACHE = {}
+_FONT_PATHS = {}
+
+
+def _fonts():
+    if _FONT_PATHS:
+        return _FONT_PATHS.get("reg"), _FONT_PATHS.get("bold")
+    cands = (("C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/msyhbd.ttc"),
+             ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf"),
+             ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+             ("/System/Library/Fonts/Supplemental/Arial.ttf",
+              "/System/Library/Fonts/Supplemental/Arial Bold.ttf"))
+    try:
+        from PIL import ImageFont
+    except Exception:
+        _FONT_PATHS.update({"reg": None, "bold": None})
+        return None, None
+    for reg, bold in cands:
+        try:
+            ImageFont.truetype(reg, 12)
+        except Exception:
+            continue
+        try:
+            ImageFont.truetype(bold, 12)
+        except Exception:
+            bold = reg
+        _FONT_PATHS.update({"reg": reg, "bold": bold})
+        return reg, bold
+    _FONT_PATHS.update({"reg": None, "bold": None})
+    return None, None
+
+
+def text_width_mm_measured(text: str, size_pt: float, bold: bool = False) -> float:
+    """Width of `text` in mm, measured with the font the deck will be drawn in."""
+    reg, bpath = _fonts()
+    path = bpath if bold else reg
+    if not path:
+        return text_width_mm(text, size_pt)
+    try:
+        from PIL import ImageFont
+        key = (path, int(round(size_pt * _PX_PER_PT)))
+        font = _FONT_CACHE.get(key)
+        if font is None:
+            font = ImageFont.truetype(path, key[1])
+            _FONT_CACHE[key] = font
+        return font.getlength(str(text)) / _MM_TO_PX
+    except Exception:
+        return text_width_mm(text, size_pt)
+
 BODY_LADDER = (24, 22, 20, 18, 16, 14, 12)
 HERO_LADDER = (30, 28, 26, 24, 22)
 TITLE_LADDER = (28, 26, 24, 22, 20)
 MIN_PT = 12
+# PowerPoint's text engine fits slightly fewer characters per line than a pure
+# width estimate. Measuring at 94% of the box keeps the plan on the safe side of
+# that error, so the deck never silently relies on "shrink text on overflow".
+WIDTH_SAFETY = 0.94
 LINE_SPACING = 1.2
 PARA_GAP_RATIO = 0.55  # extra space between bullets, in em
 
 _CJK = re.compile(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]")
 
 
-def wrap_text(text: str, size_pt: float, width_mm: float) -> list:
+def wrap_text(text: str, size_pt: float, width_mm: float, bold: bool = False) -> list:
     """Greedy wrap by measured width; CJK breaks per character, latin per word."""
     text = re.sub(r"\s+", " ", str(text)).strip()
     if not text:
         return [""]
+    width_mm = max(4.0, float(width_mm) * WIDTH_SAFETY)
     lines, cur = [], ""
     i = 0
     while i < len(text):
@@ -46,7 +105,7 @@ def wrap_text(text: str, size_pt: float, width_mm: float) -> list:
             m = re.match(r"[^\s\u4e00-\u9fff]+", text[i:])
             token = m.group(0) if m else ch
         cand = cur + token
-        if text_width_mm(cand, size_pt) <= width_mm or not cur:
+        if text_width_mm_measured(cand, size_pt, bold) <= width_mm or not cur:
             cur = cand
             i += len(token)
             continue
@@ -60,7 +119,7 @@ def wrap_text(text: str, size_pt: float, width_mm: float) -> list:
             lines.append(cur)
             cur = token
             i += len(token)
-        while text_width_mm(cur, size_pt) > width_mm and len(cur) > 1:
+        while text_width_mm_measured(cur, size_pt, bold) > width_mm and len(cur) > 1:
             # A single token wider than the box: split it hard.
             k = max(1, int(width_mm / (size_pt * MM_PER_PT)))
             lines.append(cur[:k])
@@ -103,14 +162,46 @@ def fit_items(items, box_w_mm, box_h_mm, *, ladder=BODY_LADDER, min_pt=MIN_PT):
 def fit_title(text, box_w_mm, box_h_mm, *, ladder=TITLE_LADDER):
     items = [text]
     for pt in ladder:
-        lines = wrap_text(text, pt, max(10.0, box_w_mm - 4))
+        lines = wrap_text(text, pt, max(10.0, box_w_mm - 4), bold=True)
         h = _height_mm(lines, pt, line_spacing=1.1, gap_ratio=0.0)
         ratio = h / box_h_mm if box_h_mm else 99.0
         if ratio <= 0.98:
             return {"pt": pt, "lines": lines, "height_mm": round(h, 1),
                     "ratio": round(ratio, 2), "status": "fits"}
-    return {"pt": ladder[-1], "lines": wrap_text(text, ladder[-1], box_w_mm - 4),
+    return {"pt": ladder[-1], "lines": wrap_text(text, ladder[-1], box_w_mm - 4, bold=True),
             "height_mm": 0, "ratio": 1.0, "status": "overflow"}
+
+
+COVER_LADDER = (36, 32, 30, 28, 26, 24, 22, 20)
+
+
+def cover_layout(title, subtitle, box_w_mm, box_h_mm, top_mm=50.0):
+    """Place the cover title so a long title never runs into the subtitle.
+
+    The title box grows downward when the text needs more than the placeholder
+    height, and the subtitle is pushed by exactly that growth - so the two can
+    never collide, whatever the title length.
+    """
+    title = str(title or "")
+    lines, pt, h = [], COVER_LADDER[-1], 0.0
+    for cand in COVER_LADDER:
+        ls = wrap_text(title, cand, max(10.0, box_w_mm - 4), bold=True)
+        hh = _height_mm(ls, cand, line_spacing=1.1, gap_ratio=0.0)
+        lines, pt, h = ls, cand, hh
+        if hh <= box_h_mm:
+            break
+    used_h = max(box_h_mm, round(h, 1))
+    sub_top = round(top_mm + used_h + (9.0 if subtitle else 0.0), 1)
+    return {
+        "title_pt": pt,
+        "title_lines": len(lines),
+        "title_top_mm": round(top_mm, 1),
+        "title_box_h_mm": used_h,
+        "title_height_mm": round(h, 1),
+        "grew_mm": round(used_h - box_h_mm, 1),
+        "subtitle_top_mm": sub_top if subtitle else None,
+        "status": "fits" if h <= box_h_mm else "box_grown",
+    }
 
 
 def body_box_mm(ctx: dict, layout_name: str | None, role: str) -> tuple:
@@ -176,7 +267,9 @@ def title_box_mm(ctx: dict, layout_name: str | None = None) -> tuple:
         w = int(sz.get("cx", 0)) / 36000.0
     except (TypeError, ValueError):
         w = 338.7
-    return (max(80.0, (w or 338.7) - 40.0), 18.0)
+    # No template: the built-in master gives the cover a tall title box and
+    # content pages a shallower one.
+    return (max(80.0, (w or 338.7) - 40.0), 45.0 if want == "title" else 18.0)
 
 
 def plan_page(slide: dict, ctx: dict) -> dict:

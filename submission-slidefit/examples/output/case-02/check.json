@@ -20,7 +20,7 @@
     {
       "gate": "G04_editable_text",
       "status": "pass",
-      "detail": "editable <a:t> runs=64"
+      "detail": "editable <a:t> runs=63"
     },
     {
       "gate": "G05_notes_present",
@@ -50,12 +50,12 @@
     {
       "gate": "G10_preview_pdf",
       "status": "pass",
-      "detail": "pdf exists=True bytes=49866"
+      "detail": "pdf exists=True bytes=512708"
     },
     {
       "gate": "G11_preview_png",
       "status": "pass",
-      "detail": "preview png exists=True"
+      "detail": "size=1600x900 ratio=1.778 ink=0.048"
     },
     {
       "gate": "G12_source_edit",
@@ -175,7 +175,7 @@
     {
       "gate": "G35_export_parity",
       "status": "pass",
-      "detail": "text coverage=0.89 pdf_pages=10 slides=10 backend=matplotlib"
+      "detail": "raster export from pptx: pages=10/10 pdf_images=10 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc"
     }
   ],
   "pass": 31,

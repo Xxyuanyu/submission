@@ -77,12 +77,35 @@ def _pretty_col(col, zh):
     return c
 
 
+def _split_metric(col):
+    """('Conversion', '%') - the unit belongs to the number, not to the name."""
+    c = _pretty_col(col, None)
+    m = re.match(r"^(.*?)\s*(%|‰)$", c)
+    if m:
+        return m.group(1).strip(), m.group(2)
+    m = re.match(r"^(.*?)\s+(h|s|ms|min|K|nm|mm|μm|mg|mL)$", c)
+    if m:
+        return m.group(1).strip(), m.group(2)
+    return c.strip(), ""
+
+
+def _join_num(val, unit):
+    if not unit:
+        return val
+    return val + unit if unit in ("%", "‰") else "%s %s" % (val, unit)
+
+
 def _data_claim(c, zh):
+    """A measured cell read out loud, e.g. 'Cu-CHA-2wt · Conversion 48.2%'."""
     label = str(c.get("label") or "").strip()
-    col = _pretty_col(c.get("column"), zh)
+    name, col_unit = _split_metric(c.get("column"))
     val = str(c.get("value") or "").strip()
-    unit = str(c.get("unit") or "").strip()
-    body = "%s %s = %s%s" % (label, col, val, (" " + unit) if unit else "")
+    unit = str(c.get("unit") or "").strip() or col_unit
+    num = _join_num(val, unit)
+    if zh:
+        body = ("%s 的%s为 %s" % (label, name, num)) if label else ("%s %s" % (name, num))
+    else:
+        body = ("%s · %s %s" % (label, name, num)) if label else ("%s %s" % (name, num))
     return re.sub(r"\s+", " ", body).strip()
 
 
@@ -232,13 +255,15 @@ def build(ctx: dict, ledger: dict, plan: dict, work_dir: Path) -> dict:
             import fit as fit_mod
             ttl = _title_of(ctx, plan, zh)
             box_w, box_h = fit_mod.title_box_mm(ctx, "title")
-            tfit = fit_mod.fit_title(ttl, box_w, box_h)
+            sub = _subtitle(ctx, zh)
+            cov = fit_mod.cover_layout(ttl, sub, box_w, box_h)
             slides.append({
                 "layout": "title",
-                "title_pt": tfit["pt"],
-                "title_lines": len(tfit["lines"]),
+                "title_pt": cov["title_pt"],
+                "title_lines": cov["title_lines"],
+                "cover": cov,
                 "title": _title_of(ctx, plan, zh),
-                "subtitle": _subtitle(ctx, zh),
+                "subtitle": sub,
                 "claim": plan["goal"]["statement"],
                 "bullets": [],
                 "evidence": [],
@@ -342,7 +367,8 @@ def _cite(c, zh, default="source"):
     if m:
         return (m.group(1) or m.group(2)).strip()
     if c.get("kind") == "data":
-        return "%s!%s" % (c.get("source_file") or "table", c.get("column") or "")
+        return "%s · %s" % (str(c.get("source_file") or "table").split("/")[-1],
+                            _split_metric(c.get("column"))[0] or "value")
     sec = c.get("section")
     if sec in SECTION_EN:
         return "§ " + ((SECTION_ZH if zh else SECTION_EN)[sec])

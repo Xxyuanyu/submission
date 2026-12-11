@@ -40,12 +40,12 @@
         94.5
       ],
       "title_pt": 28,
-      "body_pt": 20,
-      "hero_pt": 24,
-      "ratio": 0.13,
+      "body_pt": 18,
+      "hero_pt": 22,
+      "ratio": 0.12,
       "status": "fits",
       "ladder": [
-        20
+        18
       ],
       "title_lines": 1
     },
@@ -91,12 +91,12 @@
         94.5
       ],
       "title_pt": 28,
-      "body_pt": 24,
-      "hero_pt": 28,
-      "ratio": 0.15,
+      "body_pt": 20,
+      "hero_pt": 24,
+      "ratio": 0.13,
       "status": "fits",
       "ladder": [
-        24
+        20
       ],
       "title_lines": 1
     },

@@ -67,6 +67,25 @@ def _shape_geom(xml: bytes, name: str):
             "cx": int(ext.group(1)), "cy": int(ext.group(2))}
 
 
+def _png_size(data: bytes):
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a png")
+    return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+
+
+def _png_ink(path) -> float:
+    """Fraction of non-white pixels - catches a blank canvas passed off as a preview."""
+    try:
+        from PIL import Image
+    except Exception:
+        return 1.0
+    img = Image.open(str(path)).convert("L")
+    img.thumbnail((320, 320))
+    px = list(img.getdata())
+    dark = sum(1 for v in px if v < 235)
+    return dark / float(len(px) or 1)
+
+
 def _ph_list(xml: bytes) -> list:
     """(type, idx) for every placeholder shape in a slide or layout part."""
     text = xml.decode("utf-8", "replace")
@@ -175,11 +194,22 @@ def check(work: Path, out: Path) -> dict:
     _gate(results, "G10_preview_pdf", pdf_ok,
           "pdf exists=%s bytes=%d" % (pdf.exists(), pdf.stat().st_size if pdf.exists() else 0))
 
-    # G11: preview png (advisory)
+    # G11: preview png - right canvas, right aspect, and actual ink
     png = out / "deck-preview.png"
     png_ok = png.exists() and png.stat().st_size > 1000
-    _gate(results, "G11_preview_png", png_ok,
-          "preview png exists=%s" % png_ok, warn_only=True)
+    png_detail = "missing"
+    if png_ok:
+        png_detail = "bytes=%d" % png.stat().st_size
+        try:
+            w, h = _png_size(png.read_bytes())
+            ratio = (w / float(h)) if h else 0
+            ink = _png_ink(png)
+            png_ok = abs(ratio - 16 / 9.0) < 0.02 and ink > 0.02
+            png_detail = "size=%dx%d ratio=%.3f ink=%.3f" % (w, h, ratio, ink)
+        except Exception as exc:
+            png_ok = False
+            png_detail = "unreadable: %s" % str(exc)[:50]
+    _gate(results, "G11_preview_png", png_ok, png_detail, warn_only=True)
 
     # G12: source-preserving edit
     vp = work / "edit_verify.json"
@@ -637,47 +667,58 @@ def check(work: Path, out: Path) -> dict:
           "title geometries=%d page_numbers=%s missing=%s"
           % (len(set(geoms)), seq[:6], missing_pn[:4]))
 
-    # G35: the rendered PDF must carry the slide text (export parity, measured).
+    # G35: the export must be the deliverable, page for page.
+    # Raster backend: the PDF is built from per-page images painted out of the
+    # .pptx, so parity is checked as page count + every shape drawn + no blank page.
+    # Vector backend: fall back to measuring how much deck text survives in the PDF.
     parity_ok, parity_detail = False, "no pdf"
     pdf_path = out / "deck.pdf"
+    ep = out / "export_report.json"
+    er = load_json(ep) if ep.exists() else {}
+    n = deck.get("slide_count") or len(deck.get("slides") or [])
     if pdf_path.exists():
+        raw = pdf_path.read_bytes()
+        pdf_pages = raw.count(b"/Type /Page") - raw.count(b"/Type /Pages")
         try:
-            import ingest as ing
-            pdf_text = ing._pdf_text(pdf_path) or ""
-            deck_text = " ".join(
-                str(x) for s in (deck.get("slides") or [])
-                for x in [s.get("title") or ""] + list(s.get("bullets") or [])
-                + [s.get("caption") or ""])
-            a, b = _tokens(deck_text), _tokens(pdf_text)
-            cov = len(a & b) / float(len(a) or 1)
-            raw = pdf_path.read_bytes()
-            pdf_pages = raw.count(b"/Type /Page") - raw.count(b"/Type /Pages")
-            n = deck.get("slide_count") or 0
-            backend = ""
-            ep = out / "export_report.json"
-            if ep.exists():
-                backend = (load_json(ep).get("backend") or "")
-            has_cjk = bool(re.search(r"[\u4e00-\u9fff]", deck_text))
-            cjk_in_pdf = bool(re.search(r"[\u4e00-\u9fff]", pdf_text))
-            if has_cjk and not cjk_in_pdf:
-                # The raster/text backend in use has no CJK glyphs. Report what
-                # the export CAN carry (latin + page count) and name the gap,
-                # instead of pretending the Chinese pages exported faithfully.
-                latin = {t for t in a if re.match(r"[a-z0-9]+$", t)}
-                cov_latin = len(latin & b) / float(len(latin) or 1)
-                parity_ok = cov_latin >= 0.85 and pdf_pages == n
-                parity_detail = ("backend=%s carries no CJK glyphs: latin coverage=%.2f, "
-                                 "page count %d/%d; a CJK-capable office renderer is "
-                                 "required for a faithful export"
-                                 % (backend or "unknown", cov_latin, pdf_pages, n))
-                if parity_ok:
-                    results.append({"gate": "G35_export_parity", "status": "warn",
-                                    "detail": parity_detail})
-                    parity_detail = None
+            pages = er.get("pages") or []
+            if er.get("pdf_from_pages") and pages:
+                images = raw.count(b"/Subtype /Image")
+                unrendered = [p.get("page") for p in pages
+                              if p.get("shapes_drawn") != p.get("shapes_in_pptx")]
+                blank = [p.get("page") for p in pages if (p.get("png_bytes") or 0) < 6000]
+                parity_ok = (len(pages) == n and pdf_pages == n and images == n
+                             and not unrendered and not blank)
+                parity_detail = ("raster export from pptx: pages=%d/%d pdf_images=%d "
+                                 "shapes_unrendered=%s blank_pages=%s cjk_font=%s"
+                                 % (len(pages), n, images, unrendered[:3], blank[:3],
+                                    er.get("raster_font") or "none"))
             else:
-                parity_ok = cov >= 0.80 and pdf_pages == n
-                parity_detail = ("text coverage=%.2f pdf_pages=%d slides=%d backend=%s"
-                                 % (cov, pdf_pages, n, backend or "unknown"))
+                import ingest as ing
+                pdf_text = ing._pdf_text(pdf_path) or ""
+                deck_text = " ".join(
+                    str(x) for s in (deck.get("slides") or [])
+                    for x in [s.get("title") or ""] + list(s.get("bullets") or [])
+                    + [s.get("caption") or ""])
+                a, b = _tokens(deck_text), _tokens(pdf_text)
+                cov = len(a & b) / float(len(a) or 1)
+                backend = er.get("backend") or "unknown"
+                has_cjk = bool(re.search(r"[\u4e00-\u9fff]", deck_text))
+                cjk_in_pdf = bool(re.search(r"[\u4e00-\u9fff]", pdf_text))
+                if has_cjk and not cjk_in_pdf:
+                    latin = {t for t in a if re.match(r"[a-z0-9]+$", t)}
+                    cov_latin = len(latin & b) / float(len(latin) or 1)
+                    parity_ok = cov_latin >= 0.85 and pdf_pages == n
+                    parity_detail = ("backend=%s has no CJK glyphs: latin coverage=%.2f, "
+                                     "pages %d/%d - the Chinese text is not in the PDF"
+                                     % (backend, cov_latin, pdf_pages, n))
+                    if parity_ok:
+                        results.append({"gate": "G35_export_parity", "status": "warn",
+                                        "detail": parity_detail})
+                        parity_detail = None
+                else:
+                    parity_ok = cov >= 0.80 and pdf_pages == n
+                    parity_detail = ("text coverage=%.2f pdf_pages=%d slides=%d backend=%s"
+                                     % (cov, pdf_pages, n, backend))
         except Exception as exc:
             parity_detail = "read error: %s" % str(exc)[:60]
     if parity_detail is not None:

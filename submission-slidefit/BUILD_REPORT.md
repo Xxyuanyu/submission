@@ -59,4 +59,35 @@
 - 只支持 PNG/JPEG 图片；EMF/WMF 会跳过并在 `figures.json` 记为未使用。
 - 原生图表只做柱状（单系列）；折线/多系列需要扩展 `chart_shapes`。
 - 模板版式过少时（例如只有 Title Slide + 一个 Content）会复用同一 layout，视觉上重复但绑定仍真实。
-- CJK 导出质量依赖后端；本机无 soffice，因此中文案例的 PDF 缺字形，已如实标注。
+- 光栅导出没有文字层：页面不可选中/搜索（`export_report.text_layer=null`）；需要矢量 PDF 时装 soffice。
+
+## 5. 第二轮：把「导出」从重画改成回读（同一批门控重新计时）
+
+第一版导出是**按 deck 规格另画一张图**：只画标题和 bullet，图、柱状图、图注、页码一律没有；
+标准库 PDF 后端还用 Helvetica，中文全变控制字符（PDF 里能抽出 `\x00\x01\x02` 这种东西）。
+这正是题面点名的失败模式，因此重做：
+
+1. **PDF 丢图丢字**：旧后端 `_page_ops` 只写文本行。新增 `scripts/pptx_render.py`，把**写好的 pptx**
+   解包，逐 `<p:sp>/<p:pic>` 读位置/大小/填充/描边/字号/字重/颜色/嵌入媒体，再用 Pillow 画成页图，
+   PDF 由这些页图组成（JPEG/DCTDecode）。PNG 与 PDF 同源，中文走系统字体（本机 `msyh.ttc`）。
+2. **图片贴到了自己身上**：`_draw_shape` 里把打开的图重新赋给变量 `img`，`img.paste(pic)` 实际是
+   往图片自身贴，页面上什么都不出现。改成 `src` 局部变量、目标固定为页画布。
+3. **柱状图整片消失**：`_colour()` 用 `<srgbClr val=...>` 匹配，真实 XML 是 `<a:srgbClr .../>`，
+   带命名空间前缀 → 所有填充返回 None。正则改成 `<(?:a:)?srgbClr`，并单独解析 `<a:ln>` 取描边与线宽。
+4. **数字上台像电子表格**：`Cu-CHA-2wt Conversion % = 48.2 %` 双份单位、`=` 号，证据行还是
+   `results.csv!Conversion_percent:r1` 这种调试串。改为 `Cu-CHA-2wt · Conversion 48.2%` 与
+   `results.csv · Conversion`（精确字符区间仍留在 `sources.json`）。
+5. **同一页两条证据**：内容页既画 bullet 里的 "Evidence:"，又在页脚画一遍原始证据串（带 `:r1`）。
+   内容分支补上与封面分支一致的去重条件。
+6. **无模板时封面标题只有 22 pt**：`title_box_mm()` 的兜底高度是内容页的 18 mm，被封面也用了。
+   改为按 `want == "title"` 返回 45 mm，封面才用得上字号阶梯。
+7. **「测量通过」但渲染溢出**：`fit.wrap_text` 用估算字宽，Pillow 用真实字体度量；同一句标题
+   fit 认为 3 行、渲染出来 4 行（多出的一行压到副标题上）。现在两者共用一套度量：
+   `text_width_mm_measured()` 走 PIL 字体，宽度再乘 0.94 安全系数（PowerPoint 也略宽于纯估算）。
+8. **模板路径封面仍重叠**：planner 用「名字含 title 的版式」估框，写入时 `_pick_layout_part`
+   却可能选到别的版式，两个框不是同一个。改为**写前按真实占位符重测**（`cover_layout` 就地重算），
+   并把标题框向下增长的量同步到副标题，二者不可能再撞。
+
+重跑结果：case-01 `34/1/0`、case-02 `31/4/0`、case-03 `34/1/0`（中文案例的缺字 warn 已消失）。
+导出对账实测 `pages=11/11`、`10/10`、`10/10`，`pdf_images` 与页数一致、`shapes_unrendered=[]`、
+`blank_pages=[]`。G11 也从「文件存在」升级为「1600×900 比例 + 实际墨迹占比」。

@@ -2,7 +2,7 @@
   "schema": "result/v2",
   "case_id": "slidefit-case-03",
   "status": "complete",
-  "status_reason": "advisory warnings only: ['G19_page_diff', 'G35_export_parity']",
+  "status_reason": "advisory warnings only: ['G19_page_diff']",
   "presentation": "presentation.pptx",
   "slide_count": 10,
   "stage_slide_count": 8,
@@ -386,7 +386,7 @@
         "figure1.png"
       ]
     },
-    "parity": "backend=matplotlib carries no CJK glyphs: latin coverage=1.00, page count 10/10; a CJK-capable office renderer is required for a faithful export",
+    "parity": "raster export from pptx: pages=10/10 pdf_images=10 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc",
     "template_map": {
       "file": "template.pptx.b64.txt",
       "slide_size_emu": {
@@ -454,8 +454,8 @@
   ],
   "unmapped_contract_fields": {},
   "check": {
-    "pass": 33,
-    "warn": 2,
+    "pass": 34,
+    "warn": 1,
     "fail": 0
   },
   "mode": "apply_template",

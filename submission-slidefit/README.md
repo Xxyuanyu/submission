@@ -17,7 +17,8 @@ python scripts/run.py all --input <case-dir> --work <work-dir> --out <out-dir>
 
 `presentation.pptx`（可编辑）· `fit_report.json`（逐页字号/行数/填充率/拆页）·
 `figures.json`（图号注册表）· `sources.json`（页级证据）· `check.json`（35 门控）·
-`result.json`（状态与契约字段、`formatting.parity`）· `deck.pdf` / `deck-preview.png`（真实渲染）。
+`result.json`（状态与契约字段、`formatting.parity`）· `deck.pdf`（由成稿逐页光栅化）·
+`deck-preview.png`（第 1 页）· `deck-page-NN.png`（每页一张，便于逐页核对）。
 
 ## 三种模式
 
@@ -29,7 +30,9 @@ python scripts/run.py all --input <case-dir> --work <work-dir> --out <out-dir>
 
 正文 `24→12 pt`、主张 `30→22 pt`，取填充率 ≤0.97 的最大字号；正文 ≤ 主张 −4；
 12 pt 仍溢出就拆续页；图片等比居中并让出 50% 正文宽度；数据表画原生可编辑柱状图；
-图号按页序 1..N 并与正文 `Fig. N` 对齐；内容页标题几何一致、页码递增；导出后回抽 PDF 文本对账。
+图号按页序 1..N 并与正文 `Fig. N` 对齐；内容页标题几何一致、页码递增；
+排版与导出共用同一套字体度量（PIL 实测宽度 × 0.94 安全系数），所以「测量通过」就是「渲染不溢出」；
+导出把写好的 pptx 逐形状回读，PDF/PNG 与成稿同源，逐页核对页数与形状数。
 
 完整规则、门控清单与异常处置见 `SKILL.md`。
 

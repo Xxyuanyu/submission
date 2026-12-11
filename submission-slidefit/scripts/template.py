@@ -617,10 +617,31 @@ def _slide_shapes(s: dict, lay_part, blobs: dict, colors: dict, W: int, H: int):
     d_body = (mm(20), mm(58), (W - mm(40)), (H - mm(96)), "body", 1)
 
     tx, ty, tw, th, ttype, tidx = geom(0, d_title)
+    cov = dict(s.get("cover") or {})
+    if cov and th:
+        # Measure the box we are about to write into, not the one picked earlier:
+        # the layout chosen here may differ from the one the planner assumed.
+        try:
+            import fit as fit_mod
+            box_w_mm = (tw or (W - mm(40))) / float(mm(1))
+            box_h_mm = th / float(mm(1))
+            top_mm = (ty or 0) / float(mm(1))
+            cov2 = fit_mod.cover_layout(s.get("title"), s.get("subtitle"),
+                                        box_w_mm, box_h_mm, top_mm)
+            # Only grow downward into free space, never into the body placeholder.
+            room = (H / float(mm(1))) - top_mm - 8.0
+            cov2["title_box_h_mm"] = min(cov2["title_box_h_mm"], round(room, 1))
+            cov2["subtitle_top_mm"] = (round(top_mm + cov2["title_box_h_mm"] + 9.0, 1)
+                                       if s.get("subtitle") else None)
+            cov = cov2
+        except Exception:
+            pass
+    t_h = int(mm(cov["title_box_h_mm"])) if cov.get("title_box_h_mm") else (th or mm(26))
     shapes.append(ox._shape(2, "Title", tx or mm(20), ty or mm(22),
-                            tw or (W - mm(40)), th or mm(26),
+                            tw or (W - mm(40)), t_h,
                             ox._txbody([s.get("title") or ""],
-                                       size_pt=int(s.get("title_pt") or 28),
+                                       size_pt=int(cov.get("title_pt")
+                                                   or s.get("title_pt") or 28),
                                        color=colors.get("dk1", "1A1A1A"), bold=True),
                             ph=ttype if ttype in ("title", "ctrTitle") else "title",
                             ph_idx=tidx))
@@ -628,7 +649,11 @@ def _slide_shapes(s: dict, lay_part, blobs: dict, colors: dict, W: int, H: int):
     body_start = 1
     if subtitle and len(phs) > 1:
         sx, sy, sw, sh, stype, sidx = geom(1, d_body)
-        shapes.append(ox._shape(3, "Subtitle", sx or mm(20), sy or mm(56),
+        # A grown title pushes the subtitle down by exactly its growth.
+        s_top = sy or mm(56)
+        if cov.get("subtitle_top_mm"):
+            s_top = int(sy or 0) + (t_h - (th or mm(26)))
+        shapes.append(ox._shape(3, "Subtitle", sx or mm(20), s_top,
                                 sw or (W - mm(40)), sh or mm(20),
                                 ox._txbody([subtitle], size_pt=16,
                                            color=colors.get("dk2", "44546A")),

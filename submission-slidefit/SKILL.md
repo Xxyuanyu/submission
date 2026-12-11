@@ -13,7 +13,8 @@ description: Fit research material into a real .pptx template without breaking i
   装不下就**拆页**，绝不把字压到 9 pt 硬塞；
 - 图片**等比**放入内容区，原生柱状图由数据表画成可编辑形状，图号/图注/正文引用统一；
 - 整册**批量一致性**：标题几何位置、页码、字号阶梯逐页核对；
-- 导出**对账**：从生成的 PDF 回抽文本，与页面文本比对覆盖率与页数（CJK 缺失如实报）。
+- 导出**对账**：把写好的 pptx 逐形状回读、逐页光栅化，PNG 与 PDF 都由成稿生成；
+  对账按「页数 / 每页形状数 / 有无空白页」逐页核对，而不是拿规格重画一张图。
 
 ## 1. 何时使用
 
@@ -60,7 +61,7 @@ python scripts/run.py all --input <case-dir> --work <work-dir> --out <out-dir>
 | `figures.json` | 图号注册表：编号、所在页、类型、图注、来源、是否等比 |
 | `sources.json` | 页级证据映射（字符区间 / 数据单元格 / 图表标签） |
 | `template_map`（在 result 内） | 模板清单：页面尺寸、母版数、版式名与占位符几何、主题色/字体 |
-| `export_report.json` | 导出后端、字体、PDF/PNG 字节与 SHA-256、实际像素、备用页说明 |
+| `export_report.json` | 导出后端与来源、渲染字体、逐页形状数/文本字数/图片数、PNG 与 PDF 字节与 SHA-256、备用页说明 |
 | `check.json` | **35 项门控** |
 | `result.json` | 状态、契约字段、`formatting`（fit / figures / parity）、`plan`、`qa`、`template`、`page_diff` |
 | `talk_script.md` / `plan.json` / `qa.json` | 讲稿、叙事计划、问答准备（内容组织层，本 Skill 仍保留） |
@@ -76,7 +77,8 @@ python scripts/run.py all --input <case-dir> --work <work-dir> --out <out-dir>
 7. **原生图表**：数据表 → 柱形 + 数值标签 + 类目标签 + 轴，全部是可编辑形状，不用位图。
 8. **图号唯一**：按页序编号 1..N，图注 `Figure N · …` / `图 N · …`，正文 `Fig. N` 必须能在注册表命中。
 9. **整册一致**：内容页标题几何一致、每页都有页码且顺序递增。
-10. **导出对账**：从 `deck.pdf` 回抽文本，与页面文本算覆盖率；后端无 CJK 字形时如实标注，不假装通过。
+10. **导出对账**：`deck.pdf` 由成稿逐页光栅化（或 office 渲染器）产生；核对页数、每页形状数与空页，
+    向量后端才回抽文本算覆盖率。缺字形、缺图片一律写出，不假装通过。
 
 ## 6. 35 项门控
 
@@ -95,8 +97,9 @@ G24 时间预算 · G25 问答覆盖 · G26 听众适配 · G27 取舍留痕 · 
 
 - **必需**：Python 3.8+ 标准库（`zipfile` / `xml.etree` / `re` / `hashlib` / `zlib`）。
 - **PDF 材料**：`pdftotext`（含 `pdf-text-tool`/`mutool`）→ `pypdf`/`fitz`/`pdfminer` → 纯标准库文本层抽取。
-- **导出**：`soffice`（office-renderer）优先；否则 `matplotlib` → 纯标准库 PDF；PNG 由 Pillow 或内置光栅化。
-  无 CJK 字形的后端会把中文页渲染成缺字，G35 记 warn 并写出所需替代方案。
+- **导出**：`soffice`（office-renderer）优先；否则 `pptx_render`（回读成稿逐页光栅化，PNG + PDF 同源）
+  → `matplotlib` → 纯标准库矢量 PDF。光栅后端用系统 CJK 字体绘制并记录字体名，因此中文页是真实字形；
+  它不产出可选中文本层，`export_report.text_layer=null` 如实说明这一点。
 - **字体**：主题声明 `latin` + `ea`；中文 run 打 `lang="zh-CN"`，减少回退。
 - **模板非法**：`template_info.valid=false`，G17 fail，改用内置母版成稿（`partial`），不中断。
 
@@ -109,7 +112,7 @@ G24 时间预算 · G25 问答覆盖 · G26 听众适配 · G27 取舍留痕 · 
 | 文本 12 pt 仍溢出 | 拆续页，`fit_report.splits` 记录，不压字号 |
 | 图片缺失 / 解码失败 | 不插图，`figures.json` 记 0，页面照常导出 |
 | 起始 deck 页号越界 | 记 `edits_rejected`，其余编辑继续 |
-| 渲染后端无 CJK | PDF 仍产出，G35 warn 说明缺字形；`export_report.cjk_font_family` 记录尝试的字体 |
+| 渲染后端无 CJK | 回读成稿时用系统 CJK 字体绘制（记录在 `export_report.raster_font`）；仅当字体完全缺失才退化为缺字并由 G35 warn |
 
 ## 9. 最小示例
 
@@ -125,11 +128,11 @@ python scripts/run.py all --input examples/input/case-01 \
 |---|---|---|
 | case-01 | 答辩 8 min，真实模板，160 字长标题 + 论文图 | 封面 28 pt/3 行自适应；图 1 等比 1.778；34 pass / 1 warn |
 | case-02 | 组会 12 min，无模板，CSV → 原生柱状图 | 4 根柱 + 数值标签 + 图注；31 pass / 4 warn（无模板项） |
-| case-03 | 评审 12 min，中文 + 模板 + 图 | 中文两级字号；33 pass / 2 warn（含 CJK 导出 warn） |
+| case-03 | 评审 12 min，中文 + 模板 + 图 | 中文两级字号；34 pass / 1 warn（中文页真实字形，导出无缺字 warn） |
 
 ## 10. 边界
 
 - 不生成论文没有的图；不重绘别人的数据图，只引用或按数据表画原生图表。
 - 模板没有的版式不会去造；`apply_template` 只用模板自带 layout。
 - 字号下限 12 pt 是硬约束：宁可多一页，也不交一页读不清的字。
-- 中文导出质量取决于渲染后端是否带 CJK 字形；本 Skill 无法凭空嵌入字体，只能如实报告。
+- 回读光栅导出不是矢量 PDF：页面不可选中文字（`export_report.text_layer=null`）。需要矢量/可搜索 PDF 时装 soffice。

@@ -50,12 +50,12 @@
     {
       "gate": "G10_preview_pdf",
       "status": "pass",
-      "detail": "pdf exists=True bytes=53943"
+      "detail": "pdf exists=True bytes=593726"
     },
     {
       "gate": "G11_preview_png",
       "status": "pass",
-      "detail": "preview png exists=True"
+      "detail": "size=1600x900 ratio=1.778 ink=0.065"
     },
     {
       "gate": "G12_source_edit",
@@ -177,7 +177,7 @@
     {
       "gate": "G35_export_parity",
       "status": "pass",
-      "detail": "text coverage=0.82 pdf_pages=11 slides=11 backend=matplotlib"
+      "detail": "raster export from pptx: pages=11/11 pdf_images=11 shapes_unrendered=[] blank_pages=[] cjk_font=msyh.ttc"
     }
   ],
   "pass": 34,
